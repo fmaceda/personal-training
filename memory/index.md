@@ -24,6 +24,8 @@ When starting a new study plan, check here first before writing new notes.
 | [dp-patterns.md](patterns/dp-patterns.md) | DP problem identification, top-down vs bottom-up, common sub-patterns | dynamic-programming |
 | [system-design-checklist.md](patterns/system-design-checklist.md) | Step-by-step system design interview checklist | system-design |
 | [star-storytelling.md](patterns/star-storytelling.md) | STAR method for behavioral questions + story bank template | behavioral |
+| [sql-window-functions.md](patterns/sql-window-functions.md) | Window function syntax, ranking, LAG/LEAD, running totals, frame clauses | SQL |
+| [sql-joins-pitfalls.md](patterns/sql-joins-pitfalls.md) | Join type reference, fan-out/duplicate-row traps, NULL behavior, EXISTS vs IN | SQL |
 
 ---
 
