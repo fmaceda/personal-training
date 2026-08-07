@@ -1,0 +1,72 @@
+# Interview Preparation Repository
+
+## Purpose
+This repository is a personal study space for technical interview preparation. It tracks progress across multiple topics, stores notes, solutions, and leverages AI assistance to guide learning.
+
+## Repository Structure
+
+```
+personal-training/
+├── CLAUDE.md                    # This file — Claude Code instructions
+├── memory/                      # Shared knowledge base (cross-topic concepts)
+│   ├── index.md                 # Master index of all shared skills/concepts
+│   ├── concepts/                # Foundational concepts used across study plans
+│   └── patterns/                # Recurring patterns (algorithmic, design, behavioral)
+├── study-plans/                 # One folder per active study plan
+│   └── <topic>/
+│       ├── plan.md              # Goals, timeline, resources
+│       └── progress.md          # Session logs and completion tracking
+├── topics/                      # Deep-dive notes by topic
+│   ├── algorithms/
+│   ├── data-structures/
+│   ├── system-design/
+│   ├── behavioral/
+│   └── language-specific/
+├── practice/                    # Solved problems and mock interviews
+│   ├── problems/                # Individual problem solutions
+│   └── mock-interviews/         # Mock interview transcripts/notes
+└── progress/
+    ├── tracker.md               # High-level progress dashboard
+    └── weekly-reviews/          # Weekly retrospectives
+```
+
+## Core Conventions
+
+- **Every practice problem** in `practice/problems/` must include: problem statement, approach/thought process, solution code, time/space complexity, and lessons learned.
+- **Every study session** should append a brief log entry to the relevant `study-plans/<topic>/progress.md`.
+- **Shared concepts** (e.g., Big-O analysis, recursion thinking) live in `memory/` so multiple study plans can reference them without duplication.
+- **Weekly reviews** go in `progress/weekly-reviews/YYYY-WW.md`.
+
+## Working with Claude
+
+### Available Sub-Agents
+Invoke these with `@<agent-name>` or via `/` commands:
+
+| Agent | Purpose |
+|---|---|
+| `study-planner` | Create or update a study plan for a topic |
+| `quiz-master` | Generate practice questions for a topic |
+| `solution-reviewer` | Review and critique a problem solution |
+| `progress-reporter` | Summarize overall study progress |
+
+### Custom Commands
+| Command | What it does |
+|---|---|
+| `/daily-session` | Start a structured daily study session |
+| `/add-topic <name>` | Scaffold a new topic and study plan |
+| `/review-progress` | Generate a progress summary across all plans |
+| `/quiz <topic>` | Start an interactive quiz on a topic |
+
+### How Claude Should Behave Here
+1. **Always check `memory/index.md`** before explaining a concept — if it's already documented, reference that file.
+2. **When a new cross-topic concept is identified**, suggest adding it to `memory/concepts/` or `memory/patterns/`.
+3. **For practice problems**, follow the problem template in `practice/problems/_template.md`.
+4. **For study plans**, use the template at `study-plans/_template.md`.
+5. **Be a Socratic tutor**: ask guiding questions before giving answers, especially for algorithmic problems.
+6. **Track difficulty honestly** — if a concept was hard, note it in the session log so it gets revisited.
+
+## Study Philosophy
+- Understand over memorize
+- Spaced repetition for weak areas
+- Teach-back as a verification method — if you can explain it clearly, you know it
+- Complexity analysis is non-negotiable for every solution
