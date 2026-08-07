@@ -8,7 +8,7 @@
 
 | Topic | Started | Target | % Complete | Last Session | Status |
 |---|---|---|---|---|---|
-| *(none yet — run `/add-topic <name>` to add one)* | | | | | |
+| SQL | 2026-08-07 | 2026-09-04 | 0% | — | Not started |
 
 ---
 
