@@ -1,6 +1,6 @@
 # Progress Dashboard
 
-**Last updated**: YYYY-MM-DD
+**Last updated**: 2026-08-07
 
 ---
 
@@ -8,7 +8,7 @@
 
 | Topic | Started | Target | % Complete | Last Session | Status |
 |---|---|---|---|---|---|
-| SQL | 2026-08-07 | 2026-09-04 | 0% | — | Not started |
+| SQL | 2026-08-07 | 2026-09-04 | ~10% | 2026-08-07 | In Progress |
 
 ---
 
@@ -16,10 +16,10 @@
 
 | Difficulty | Count | This Week |
 |---|---|---|
-| Easy | 0 | 0 |
-| Medium | 0 | 0 |
+| Easy | 1 | 1 |
+| Medium | 1 | 1 |
 | Hard | 0 | 0 |
-| **Total** | **0** | **0** |
+| **Total** | **2** | **2** |
 
 ---
 
@@ -38,7 +38,8 @@
 
 | Concept | First flagged | Times flagged | Memory file |
 |---|---|---|---|
-| | | | |
+| Fan-out/duplicate rows from one-to-many `LEFT JOIN` | 2026-08-07 | 1 | [sql-joins-pitfalls.md](../memory/patterns/sql-joins-pitfalls.md) |
+| `NULL` comparison semantics (`UNKNOWN` logic, `NOT IN` poisoning) | 2026-08-07 | 1 | [sql-joins-pitfalls.md](../memory/patterns/sql-joins-pitfalls.md) |
 
 ---
 

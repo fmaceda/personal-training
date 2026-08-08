@@ -1,10 +1,10 @@
 # Study Plan: SQL
 
-**Created**: 2026-08-07
-**Target completion**: 2026-09-04
-**Current level** (1–5): ?
-**Hours/week available**: ?
-**Target role/company**: ?
+**Created**: 2026-08-07<br>
+**Target completion**: 2026-09-04<br>
+**Current level** (1–5): 1<br>
+**Hours/week available**: 10<br>
+**Target role/company**: Full Stack Engineer<br>
 
 ---
 
@@ -98,7 +98,8 @@ Check `memory/index.md` — these should be understood before starting:
 
 | Date | Concept/Problem | Why it was hard | Next action |
 |---|---|---|---|
-| | | | |
+| 2026-08-07 | Fan-out/duplicate rows from one-to-many `LEFT JOIN` | Assumed the joined result is bounded by the left table's row count; didn't anticipate per-match row duplication | Revisit with a 3-table join (e.g. add `payments`) next session; quiz again in ~1 week |
+| 2026-08-07 | `NULL` comparison semantics (`NULL = NULL`, `NOT IN` poisoning) | Assumed `NULL = NULL` is `TRUE`; didn't know `UNKNOWN` is treated as `FALSE`, or that one `NULL` in a `NOT IN` subquery breaks the whole query | Drill a few more `NOT IN` vs `NOT EXISTS` examples; quiz again in ~1 week |
 
 ---
 
