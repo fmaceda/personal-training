@@ -1,10 +1,10 @@
 # Problem: <Problem Name>
 
-**Source**: LeetCode / HackerRank / etc. — [Link]()  
-**Difficulty**: Easy / Medium / Hard  
-**Topic(s)**: arrays, strings, DP, etc.  
-**Date solved**: YYYY-MM-DD  
-**Attempt**: 1st / 2nd / Nth
+**Source**: LeetCode / HackerRank / etc. — [Link]()<br>
+**Difficulty**: Easy / Medium / Hard<br>
+**Topic(s)**: arrays, strings, DP, etc.<br>
+**Date solved**: YYYY-MM-DD<br>
+**Attempt**: 1st / 2nd / Nth<br>
 
 ---
 
