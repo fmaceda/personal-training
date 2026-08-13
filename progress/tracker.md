@@ -1,6 +1,6 @@
 # Progress Dashboard
 
-**Last updated**: 2026-08-07
+**Last updated**: 2026-08-12
 
 ---
 
@@ -9,6 +9,7 @@
 | Topic | Started | Target | % Complete | Last Session | Status |
 |---|---|---|---|---|---|
 | SQL | 2026-08-07 | 2026-09-04 | ~10% | 2026-08-07 | In Progress |
+| System Design | 2026-08-12 | 2026-09-16 | 0% | — | Not started |
 
 ---
 
