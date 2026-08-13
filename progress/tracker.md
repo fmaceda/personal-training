@@ -1,6 +1,6 @@
 # Progress Dashboard
 
-**Last updated**: 2026-08-12
+**Last updated**: 2026-08-13
 
 ---
 
@@ -10,6 +10,7 @@
 |---|---|---|---|---|---|
 | SQL | 2026-08-07 | 2026-09-04 | ~10% | 2026-08-07 | In Progress |
 | System Design | 2026-08-12 | 2026-09-16 | 0% | — | Not started |
+| React | 2026-08-13 | 2026-09-10 | 0% | — | Not started |
 
 ---
 
