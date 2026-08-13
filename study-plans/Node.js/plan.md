@@ -1,0 +1,127 @@
+# Study Plan: Node.js
+
+**Created**: 2026-08-13
+**Target completion**: 2026-09-10
+**Current level** (1–5): ?
+**Hours/week available**: ?
+**Target role/company**: ? (general SWE interviews with a backend/Node.js component)
+
+**Note**: This plan overlaps in time with the active [React plan](../React/plan.md) (2026-08-13 → 2026-09-10). Running both concurrently is fine — they share JS-language fundamentals (closures, `this`, the event loop) — but be realistic about weekly hours split across both.
+
+---
+
+## Goals & Success Criteria
+By the end of this plan, I will be able to:
+- [ ] Explain the event loop in detail — phases (timers, pending callbacks, poll, check, close), call stack, `libuv`, blocking vs. non-blocking I/O, and the microtask/macrotask ordering (`process.nextTick` vs. Promises vs. `setImmediate`/`setTimeout`) — and predict console-output ordering for tricky snippets
+- [ ] Write clean async code with `async`/`await`, correctly handle errors (including unhandled rejections), and control concurrency (`Promise.all`/`allSettled`/`race`, limiting parallelism with a semaphore/queue pattern)
+- [ ] Explain CommonJS vs. ES Modules semantics (`require` vs. `import`, interop pitfalls), key `package.json` fields, and semantic versioning
+- [ ] Use core APIs correctly: `fs` (sync/async/promises), `path`, `http`/`https`, `events` (`EventEmitter`), `buffer`, and — most importantly — `streams` (readable/writable/duplex/transform) including backpressure
+- [ ] Build a small REST API from scratch, both with the raw `http` module and with a framework (Express or Fastify), including middleware, error-handling middleware, and request validation
+- [ ] Identify and fix things that block the event loop (CPU-heavy sync work, large sync loops), and explain when/how to reach for `worker_threads`, `child_process`, or clustering
+- [ ] Recognize and explain common memory-leak sources in Node (unbounded `EventEmitter` listeners, closures holding references, growing caches) and basic profiling/debugging approaches (`--inspect`, `node --trace-warnings`, heap snapshots)
+- [ ] Build a small utility live under time pressure (e.g., rate limiter, debounced file watcher, `EventEmitter`-based pub/sub, stream-based file processor) and reason about edge cases and failure modes out loud
+- [ ] Write meaningful unit/integration tests (Jest or Vitest), including mocking timers and I/O
+- [ ] Speak to security basics: input validation, avoiding `eval`/unsafe deserialization, dependency-vulnerability awareness, and safe environment-variable/secrets handling
+
+**Definition of "ready"**: I can build a small Node.js server or utility from a verbal spec within ~25-30 minutes with clean, correct code, explain the async/event-loop behavior of my own code line-by-line if asked, correctly reason about complexity and failure modes, and write at least one meaningful test for it — all without hints.
+
+---
+
+## Prerequisite Concepts
+Check `memory/index.md` — these should be understood before starting:
+- [ ] [Problem-Solving Framework](../../memory/concepts/problem-solving-framework.md) — useful for structuring the live-coding portions (clarify requirements → plan API/data flow → implement → test edge cases)
+- [ ] [Complexity Analysis](../../memory/concepts/complexity-analysis.md) — still applies to algorithmic sub-problems (stream processing, rate-limiting algorithms, in-memory cache eviction)
+- [ ] Solid JavaScript fundamentals (closures, `this`, async/event loop, array methods) — no dedicated memory file yet; same gap flagged in the [React plan](../React/plan.md). If shaky, do a short refresher before Week 1 — the event-loop mental model here is the server-side application of the same underlying concept.
+- [ ] (Loosely relevant, Week 3+) [System Design Checklist](../../memory/patterns/system-design-checklist.md) — for the backend-architecture overlap (API design, scaling, caching) called out in `topics/Node.js/README.md`
+
+**Gap note**: There is no Node.js-specific entry in `memory/` yet. As reusable concepts surface during this plan (e.g., "event loop phases & microtask/macrotask ordering", "stream backpressure", "EventEmitter memory-leak pattern"), add them to `memory/concepts/` or `memory/patterns/` and register them in `memory/index.md` so future plans (e.g., system-design backend questions) can reference them instead of re-deriving them.
+
+---
+
+## Resources
+| Resource | Type | Priority |
+|---|---|---|
+| [Node.js official docs](https://nodejs.org/en/docs) | Website | High |
+| [Node.js Event Loop, Timers, and `process.nextTick()` — official guide](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick) | Website | High |
+| [Node.js Design Patterns (Casciaro & Mammino)](https://www.nodejsdesignpatterns.com/) | Book | High |
+| [Node.js streams — official docs + "Stream Handbook"](https://nodejs.org/api/stream.html) | Website | High |
+| [Express docs](https://expressjs.com/) | Website | High |
+| [Fastify docs](https://fastify.dev/docs/latest/) | Website | Medium |
+| [Jest docs](https://jestjs.io/docs/getting-started) or [Vitest docs](https://vitest.dev/) | Website | High |
+| [Node.js `worker_threads` and `child_process` docs](https://nodejs.org/api/worker_threads.html) | Website | Medium |
+| [Latency numbers / Node.js clustering guide](https://nodejs.org/api/cluster.html) | Website | Medium |
+| GreatFrontEnd / BigFrontEnd-style backend or Node-specific interview question banks | Problem set | Medium |
+| [OWASP Node.js Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Nodejs_Security_Cheat_Sheet.html) | Website | Medium |
+
+---
+
+## Week-by-Week Plan
+
+### Week 1: Runtime Fundamentals & Async Patterns
+**Goal**: Deep, articulate grasp of the event loop, the call stack, and how async code actually executes — plus fluency with modern async patterns and their pitfalls.
+**Tasks**:
+- [ ] Read: official event-loop guide (phases, `libuv`, `process.nextTick` vs. Promise microtasks vs. `setImmediate`/`setTimeout`)
+- [ ] Practice: predict output order for 5-10 tricky snippets mixing `setTimeout`, `setImmediate`, `process.nextTick`, and Promises; verify by running them
+- [ ] Read/Watch: callbacks → Promises → `async`/`await` evolution; error-first callback convention
+- [ ] Practice: write a function with deliberate unhandled-rejection and callback-hell bugs, then refactor to clean `async`/`await` with proper error handling
+- [ ] Practice: implement concurrency control — `Promise.all` vs. `allSettled` vs. `race`, and a simple "limit N concurrent" helper (mini semaphore/queue)
+- [ ] Review: [Problem-Solving Framework](../../memory/concepts/problem-solving-framework.md) — apply it when scoping the concurrency-limiter exercise
+
+**Checkpoint**: Can I explain, without notes, the event loop phases and microtask/macrotask ordering, and correctly predict the output order of an unfamiliar mixed-async snippet?
+
+---
+
+### Week 2: Modules, Core APIs & Streams
+**Goal**: Comfortable with module systems and `package.json`, and fluent with the core APIs most likely to come up — especially streams and `EventEmitter`.
+**Tasks**:
+- [ ] Read: CommonJS vs. ES Modules semantics, `require` vs. `import` interop pitfalls, key `package.json` fields, semver basics
+- [ ] Read: `fs` (sync/async/promises variants), `path`, `buffer`, `events` (`EventEmitter`) docs
+- [ ] Read: streams docs — readable/writable/duplex/transform, and backpressure specifically
+- [ ] Practice: build a stream-based file processor (e.g., read a large file, transform lines, write output) and explain backpressure handling
+- [ ] Practice: build an `EventEmitter`-based pub/sub utility; deliberately create and then fix a listener-leak bug (`MaxListenersExceededWarning`)
+- [ ] Drill: teach-back — explain the difference between `http` raw usage and framework abstractions, and where streams fit into an HTTP request/response cycle
+
+**Checkpoint**: Can I build a working stream-based utility from a verbal spec, correctly handle backpressure, and explain an `EventEmitter` memory-leak scenario and its fix?
+
+---
+
+### Week 3: Building Servers/APIs & Practical Coding
+**Goal**: Build small, correct REST APIs live — both raw `http` and with a framework — with proper middleware, error handling, and validation.
+**Tasks**:
+- [ ] Practice: build a minimal REST API using only the raw `http` module (routing, JSON parsing, status codes) to internalize what frameworks abstract away
+- [ ] Practice: rebuild the same API in Express or Fastify with middleware (logging, auth stub, error-handling middleware) and request validation
+- [ ] Practice (timed, ~25-30 min each): implement a rate limiter, a debounced file watcher, and a simple in-memory cache with eviction — narrate requirements → design → implementation → edge cases out loud
+- [ ] Read (skim): [System Design Checklist](../../memory/patterns/system-design-checklist.md) and apply it to one of the timed builds (e.g., "how would this rate limiter scale across multiple instances?")
+- [ ] Drill: 5-10 rapid-fire "what would you use here?" scenario questions (raw `http` vs. framework, sync vs. async `fs`, `worker_threads` vs. `child_process` vs. clustering)
+
+**Checkpoint**: Can I complete at least one timed build within the time box with clean, correct code, and answer a follow-up scaling question about it using the system-design checklist?
+
+---
+
+### Week 4: Performance, Testing, Security & Mock Interviews
+**Goal**: Diagnose performance/memory issues, write meaningful tests, speak credibly to security basics, and simulate full interview conditions.
+**Tasks**:
+- [ ] Read: event-loop-blocking patterns (CPU-heavy sync work, large sync loops) and mitigations (`worker_threads`, `child_process`, clustering)
+- [ ] Practice: take a deliberately blocking piece of code, profile/diagnose it (`--inspect`, `node --trace-warnings`), and fix it with a `worker_thread` or by chunking the work
+- [ ] Read: common Node.js memory-leak sources (unbounded listeners, closures holding references, unbounded caches) — relate back to the Week 2 `EventEmitter` exercise
+- [ ] Practice: write unit/integration tests (Jest or Vitest) for one of the Week 3 API builds, including mocked timers and mocked I/O
+- [ ] Read: OWASP Node.js security cheat sheet — input validation, avoiding `eval`/unsafe deserialization, dependency-vulnerability awareness, secrets/env-var handling
+- [ ] Mock interview: 1-2 full practical-coding + follow-up-questions sessions (self-run or with a partner), timed
+- [ ] Review: consolidate all entries in the Weak Areas Log below; revisit anything flagged more than once
+- [ ] Add any recurring Node.js concepts/pitfalls surfaced this month (event loop phases, stream backpressure, EventEmitter leaks, etc.) to `memory/concepts/` or `memory/patterns/` and register them in `memory/index.md`
+
+**Checkpoint**: Can I take a server/utility build through requirements → implementation → tests → performance/security follow-up questions in one continuous session, within time, without hints?
+
+---
+
+## Weak Areas Log
+*(Updated during sessions — things to revisit)*
+
+| Date | Concept/Problem | Why it was hard | Next action |
+|---|---|---|---|
+| | | | |
+
+---
+
+## Resources Used
+*(Track what actually helped)*
