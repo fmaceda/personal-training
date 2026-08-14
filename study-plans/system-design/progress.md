@@ -69,13 +69,34 @@
 **Key takeaway**: Server sizing needs a redundancy buffer on top of autoscaling (spin-up delay isn't instant), and caches should generally hold lightweight metadata/thumbnails rather than full media.
 **To revisit**: None flagged — all warm-up items landed strong on first pass. Week 1 is now fully complete (all 5 capacity-estimation drills done, plus scaling, CAP, caching/CDN, load balancing, and consistency models). Next session should move into Week 2: SQL vs. NoSQL, sharding, replication, and cache strategies (cache-aside/write-through/write-back).
 
+### [2026-08-14] Session 5
+**Duration**: ~40 min
+**Covered**:
+- Warm-up recall: server sizing from peak QPS + redundancy buffer (strong — correct 20-server base division from 9,000÷450, plus the +1/+2 buffer with correct spin-up-delay reasoning) and cache-vs-blob-storage split for a product catalog (strong — metadata/thumbnails cached, full images left in blob storage)
+- SQL vs. NoSQL: applied the trade-off table to two contrasting scenarios — bank transfers (SQL, ACID atomicity for transfers) and IoT sensor ingestion (NoSQL, flexible schema + eventual consistency acceptable) — both correct with solid reasoning
+- Sharding: range-based hot-shard problem (sequential IDs concentrating new writes/traffic on one shard — correctly identified unprompted after a nudge), hash-based sharding's range-query trade-off, and why naively changing the modulus (N→N+1) remaps nearly all keys — introduced **consistent hashing** as the fix (only ~1/N of keys move) and directory-based sharding as the alternative
+- Replication: leader-follower replication lag and the precise term **read-after-write (read-your-own-writes) consistency** violation (initially named it generically as "eventual consistency," refined to the specific term), plus the standard mitigation (route reads-after-write to the leader/a caught-up replica); multi-leader **write-write conflicts** (initially described as a race/ordering issue, refined to the real problem — no natural cross-node "first" — and the standard resolution strategies: LWW, version vectors/CRDTs, app-level merge) and correctly reasoned when multi-leader is worth the complexity (low-latency multi-region writes)
+- Cache strategies drill (3 scenarios): write-heavy GPS pings → NoSQL + **write-behind** (correct, with correct risk framing — unflushed data lost on crash); read-heavy news homepage → SQL + cache-aside/long TTL, refined the DB justification from "rigid schema" to **read replicas** for horizontal read scaling; strong-consistency seat booking → surfaced and corrected a genuine misconception (see below)
+- Indexing trade-offs: B-tree index write cost, refined from "a full copy of the row" to the more precise model (separate structure holding indexed column + row pointer, maintained on every write)
+
+**Problems solved**:
+| Problem | Difficulty | Result | Notes |
+|---|---|---|---|
+| SQL vs. NoSQL choice: bank transfers vs. IoT sensors | Med | ✅ | Both scenarios correct with correct reasoning, no hints needed |
+| Sharding: hot-shard problem + rebalancing cost | Med | ⚠️ | Needed a nudge to move from "balancing" to the specific hot-shard mechanism; rebalancing-cost answer was correct unaided |
+| Cache-strategy drill (write-heavy / read-heavy / strong-consistency scenarios) | Med | ⚠️ | Write-heavy scenario correct after a nudge (write-behind vs. write-through); read-heavy DB justification needed redirecting from ACID to read replicas; strong-consistency scenario surfaced a genuine conceptual gap (see below) — required direct correction, not just a nudge |
+
+**Self-rating** (1–5): 4<br>
+**Key takeaway**: Consistent hashing solves the rebalancing-cost problem of naive modulus sharding; replication lag causes concrete, nameable anomalies (read-after-write violations, write-write conflicts) with standard mitigations; and — the most important one — **caching strategy and concurrency control are orthogonal concerns**. No cache strategy (cache-aside, write-through, or otherwise) prevents a race between two concurrent writes to the same record; that requires database-level mechanisms (transactions with row-level locking, e.g. `SELECT ... FOR UPDATE`, or a unique constraint).<br>
+**To revisit**: **Caching ≠ concurrency control** — this took two attempts to correct (first suggested write-through, then cache-aside, before landing on the actual mechanism of DB-level locking/transactions) and is a common, costly interview mistake; worth a cold recall check next session. Minor/lighter gaps: **leaderless replication** (Dynamo-style, quorum reads/writes) was only mentioned in passing, not drilled — worth a dedicated pass if time allows. Week 2 is otherwise functionally complete (SQL vs. NoSQL, sharding, replication, cache strategies, indexing, 3-scenario drill all covered).
+
 ---
 
 ## Milestone Tracker
 | Milestone | Target Date | Done |
 |---|---|---|
 | Week 1 complete | 2026-08-13 | [x] |
-| Week 2 complete | | [ ] |
+| Week 2 complete | 2026-08-14 | [x] |
 
 ---
 

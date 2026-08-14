@@ -61,13 +61,13 @@ Check `memory/index.md` — these are already tagged `Used By: system-design`, s
 ### Week 2: The Data Layer — SQL vs NoSQL, Sharding, Replication, Caching
 **Goal**: Be fluent in choosing and defending a data-layer strategy under given constraints.
 **Tasks**:
-- [ ] Review: SQL vs NoSQL trade-off table in the [checklist](../../memory/patterns/system-design-checklist.md) (cross-link to [SQL plan](../SQL/plan.md) for query-level mechanics if rusty)
-- [ ] Read: sharding strategies (range, hash, directory-based) and their failure modes (hot shards, rebalancing)
-- [ ] Read: replication (leader-follower, multi-leader, leaderless), replication lag, and consistency implications
-- [ ] Read: indexing at scale, and cache strategies (cache-aside, write-through, write-back, eviction policies) from the checklist's cache table
-- [ ] Drill: for 3 different scenarios (write-heavy, read-heavy, strong-consistency-required), pick and justify a database + caching strategy
+- [x] Review: SQL vs NoSQL trade-off table in the [checklist](../../memory/patterns/system-design-checklist.md) (cross-link to [SQL plan](../SQL/plan.md) for query-level mechanics if rusty)
+- [x] Read: sharding strategies (range, hash, directory-based) and their failure modes (hot shards, rebalancing)
+- [x] Read: replication (leader-follower, multi-leader, leaderless), replication lag, and consistency implications — leaderless only briefly noted, not drilled; light gap
+- [x] Read: indexing at scale, and cache strategies (cache-aside, write-through, write-back, eviction policies) from the checklist's cache table
+- [x] Drill: for 3 different scenarios (write-heavy, read-heavy, strong-consistency-required), pick and justify a database + caching strategy
 
-**Checkpoint**: Can I explain, unprompted, when I'd shard vs replicate vs cache, and what breaks in each approach under high load?
+**Checkpoint**: Can I explain, unprompted, when I'd shard vs replicate vs cache, and what breaks in each approach under high load? — Mostly yes; one corrected misconception: caching strategy alone does not solve concurrency-control problems (see Session 5 weak area).
 
 ---
 
