@@ -8,7 +8,7 @@
 
 | Topic | Started | Target | % Complete | Last Session | Status |
 |---|---|---|---|---|---|
-| SQL | 2026-08-07 | 2026-09-04 | ~10% | 2026-08-07 | In Progress |
+| SQL | 2026-08-07 | 2026-09-04 | ~20% | 2026-08-13 | In Progress |
 | System Design | 2026-08-12 | 2026-09-16 | ~20% (Week 1/5 complete) | 2026-08-13 | In Progress |
 | React | 2026-08-13 | 2026-09-10 | 0% | — | Not started |
 | Node.js | 2026-08-13 | 2026-09-10 | 0% | — | Not started |
@@ -42,8 +42,7 @@
 
 | Concept | First flagged | Times flagged | Memory file |
 |---|---|---|---|
-| Fan-out/duplicate rows from one-to-many `LEFT JOIN` | 2026-08-07 | 1 | [sql-joins-pitfalls.md](../memory/patterns/sql-joins-pitfalls.md) |
-| `NULL` comparison semantics (`UNKNOWN` logic, `NOT IN` poisoning) | 2026-08-07 | 1 | [sql-joins-pitfalls.md](../memory/patterns/sql-joins-pitfalls.md) |
+| `NULL` comparison semantics (`UNKNOWN` logic, `NOT IN` poisoning) | 2026-08-07 | 2 | [sql-joins-pitfalls.md](../memory/patterns/sql-joins-pitfalls.md) |
 
 ---
 
