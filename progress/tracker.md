@@ -9,7 +9,7 @@
 | Topic | Started | Target | % Complete | Last Session | Status |
 |---|---|---|---|---|---|
 | SQL | 2026-08-07 | 2026-09-04 | ~10% | 2026-08-07 | In Progress |
-| System Design | 2026-08-12 | 2026-09-16 | ~10% | 2026-08-13 | In Progress |
+| System Design | 2026-08-12 | 2026-09-16 | ~15% | 2026-08-13 | In Progress |
 | React | 2026-08-13 | 2026-09-10 | 0% | — | Not started |
 | Node.js | 2026-08-13 | 2026-09-10 | 0% | — | Not started |
 | databases | 2026-08-13 | 2026-09-10 | 0% | — | Not started |
@@ -32,7 +32,7 @@
 | Topic | Readiness (1–5) | Notes |
 |---|---|---|
 | Algorithms & DS | — | Not started |
-| System Design | 1 | Week 1 in progress — scaling, CAP, caching/CDN, load balancing, 2/5 capacity-estimation drills done |
+| System Design | 1 | Week 1 in progress — scaling, CAP, caching/CDN, load balancing, consistency models, 3/5 capacity-estimation drills done |
 | Behavioral | — | Not started |
 
 ---

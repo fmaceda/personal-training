@@ -32,9 +32,25 @@
 |---|---|---|---|
 | Photo-app read QPS estimate | Med | ⚠️ | Correctly derived total daily requests, but on the first pass multiplied by seconds-in-a-day instead of dividing (rate vs. total direction confusion); self-corrected after a guiding question and landed on the right answer (~2,315 QPS) |
 
-**Self-rating** (1–5): 5
-**Key takeaway**: Load balancer strategies (round-robin, least connections), L4 vs. L7 balancing, and applying a peak factor (avg × 2–3x) when sizing infrastructure from average-load estimates.
+**Self-rating** (1–5): 5<br>
+**Key takeaway**: Load balancer strategies (round-robin, least connections), L4 vs. L7 balancing, and applying a peak factor (avg × 2–3x) when sizing infrastructure from average-load estimates.<br>
 **To revisit**: Rate-vs-total direction when converting units in estimation math (divide to go from total→rate, multiply to go the other way) — worth a quick recall check next session since it tripped them up once already. CDN-vs-generic-cache distinction also worth re-confirming. Week 1 still open: consistency models (strong/eventual) beyond the CAP framing, and 3 more capacity-estimation drills (2 of 5 done).
+
+### [2026-08-13] Session 3
+**Duration**: ~25 min
+**Covered**:
+- Warm-up recall: rate-vs-total unit conversion direction (strong — correctly divided for total→rate, multiplied for rate→total, no repeat of the Session 2 error) and CDN-vs-generic-cache distinction (strong — led with the geographic/edge-vs-origin distinction unprompted)
+- Consistency models: strong vs. eventual consistency, real-world examples on both ends (decoupled async notification via message broker; classic like-count-vs-bank-balance framing), and the trade-off eventual consistency buys (latency, throughput, availability under partition) at the cost of a bounded staleness window
+- Capacity estimation drill #3: upload bandwidth for the photo app (10M DAU × 10% uploading × 2MB → 2M MB/day → ÷86,400s → ~23.15 MB/s), then converted to the industry-conventional unit of Mbps (×8 → ~185 Mbps)
+
+**Problems solved**:
+| Problem | Difficulty | Result | Notes |
+|---|---|---|---|
+| Photo-app upload bandwidth estimate (MB/s → Mbps) | Med | ✅ | Correct on first pass end-to-end, including the bytes→bits conversion — no hints needed |
+
+**Self-rating** (1–5): 5
+**Key takeaway**: Strong vs. eventual consistency and when each is appropriate; bandwidth estimates are conventionally expressed in bits (Mbps), not bytes (MB/s).
+**To revisit**: None flagged — both Session 2 gaps (unit-conversion direction, CDN distinction) resolved cleanly this session. Week 1 still open: 2 more capacity-estimation drills (3 of 5 done) before Week 1 is fully complete.
 
 ---
 
