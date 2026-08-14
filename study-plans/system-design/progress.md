@@ -52,12 +52,29 @@
 **Key takeaway**: Strong vs. eventual consistency and when each is appropriate; bandwidth estimates are conventionally expressed in bits (Mbps), not bytes (MB/s).
 **To revisit**: None flagged — both Session 2 gaps (unit-conversion direction, CDN distinction) resolved cleanly this session. Week 1 still open: 2 more capacity-estimation drills (3 of 5 done) before Week 1 is fully complete.
 
+### [2026-08-13] Session 4
+**Duration**: ~25 min
+**Covered**:
+- Warm-up recall (applied, not rote): strong vs. eventual consistency applied to a new scenario (live poll tally vs. official match result) — strong, correctly assigned both with trade-off reasoning; bandwidth estimation applied to a new scenario (video-conferencing concurrent upload → Gbps) — strong, applied the bytes→bits conversion unprompted
+- Capacity estimation drill #4: server count from peak QPS (5,000–7,000 ÷ 500 req/s/server → 10–14 servers), plus **redundancy buffering** (N+1/N+2 on top of autoscaling, since autoscaling has spin-up delay and doesn't cover instantaneous failure)
+- Capacity estimation drill #5: cache sizing for hot-set metadata (10% of 10M DAU × 5KB/user → 5 GB), contrasted against the 40 TB/day full-media storage number from Session 1 to reinforce *why* systems cache lightweight metadata/thumbnails rather than full media
+
+**Problems solved**:
+| Problem | Difficulty | Result | Notes |
+|---|---|---|---|
+| Server count from peak QPS + redundancy buffer | Med | ✅ | Correct division, plus unprompted reasoning that autoscaling alone isn't sufficient (spin-up delay) and a static buffer is still needed |
+| Cache sizing for hot metadata set | Med | ✅ | Correct on first pass, no hints needed |
+
+**Self-rating** (1–5): 5
+**Key takeaway**: Server sizing needs a redundancy buffer on top of autoscaling (spin-up delay isn't instant), and caches should generally hold lightweight metadata/thumbnails rather than full media.
+**To revisit**: None flagged — all warm-up items landed strong on first pass. Week 1 is now fully complete (all 5 capacity-estimation drills done, plus scaling, CAP, caching/CDN, load balancing, and consistency models). Next session should move into Week 2: SQL vs. NoSQL, sharding, replication, and cache strategies (cache-aside/write-through/write-back).
+
 ---
 
 ## Milestone Tracker
 | Milestone | Target Date | Done |
 |---|---|---|
-| Week 1 complete | | [ ] |
+| Week 1 complete | 2026-08-13 | [x] |
 | Week 2 complete | | [ ] |
 
 ---
