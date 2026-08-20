@@ -1,6 +1,6 @@
 # Progress Dashboard
 
-**Last updated**: 2026-08-14
+**Last updated**: 2026-08-20
 
 ---
 
@@ -13,6 +13,8 @@
 | React | 2026-08-13 | 2026-09-10 | 0% | — | Not started |
 | Node.js | 2026-08-13 | 2026-09-10 | 0% | — | Not started |
 | databases | 2026-08-13 | 2026-09-10 | 0% | — | Not started |
+| Cloud Computing | 2026-08-20 | 2026-09-24* | 0% | — | Not started |
+| AWS | 2026-08-20 | 2026-09-24* | 0% | — | Not started |
 
 ---
 
@@ -57,3 +59,4 @@
 ---
 
 ## Notes
+- \* Cloud Computing and AWS target completions (both 2026-09-24) are placeholders from their study plans — hours/week and target role are still TBD for both. Note both plans currently assume the *same* 5-week window (2026-08-20 → 2026-09-24) run independently; if studied concurrently that's effectively a double course load, so stagger or sequence them (e.g. Cloud Computing weeks 1-5, then AWS weeks 1-5) once real availability is known.
