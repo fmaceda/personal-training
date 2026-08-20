@@ -15,6 +15,7 @@
 | databases | 2026-08-13 | 2026-09-10 | 0% | — | Not started |
 | Cloud Computing | 2026-08-20 | 2026-09-24* | 0% | — | Not started |
 | AWS | 2026-08-20 | 2026-09-24* | 0% | — | Not started |
+| Azure | 2026-08-20 | 2026-09-24* | 0% | — | Not started |
 
 ---
 
@@ -59,4 +60,4 @@
 ---
 
 ## Notes
-- \* Cloud Computing and AWS target completions (both 2026-09-24) are placeholders from their study plans — hours/week and target role are still TBD for both. Note both plans currently assume the *same* 5-week window (2026-08-20 → 2026-09-24) run independently; if studied concurrently that's effectively a double course load, so stagger or sequence them (e.g. Cloud Computing weeks 1-5, then AWS weeks 1-5) once real availability is known.
+- \* Cloud Computing, AWS, and Azure all literally show the same placeholder window (2026-08-20 → 2026-09-24) for template consistency — hours/week and target role are still TBD for all three, and these dates are NOT meant to be read as concurrent. All three plans recommend sequencing: Cloud Computing (weeks 1-5) → AWS (weeks 1-5) → Azure (weeks 1-5). At a rough ~8-10 hrs/week pace that's ~15 weeks end-to-end (finishing roughly early December 2026), not 5. Rewrite these three rows with real sequential dates once actual hours/week and priority (e.g., "I only need AWS for an upcoming interview") are known.
