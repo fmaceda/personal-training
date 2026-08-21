@@ -99,7 +99,8 @@ Check `memory/index.md` — these should be understood before starting:
 | Date | Concept/Problem | Why it was hard | Next action |
 |---|---|---|---|
 | 2026-08-07 | Fan-out/duplicate rows from one-to-many `LEFT JOIN` | Assumed the joined result is bounded by the left table's row count; didn't anticipate per-match row duplication | ✅ Resolved 2026-08-13 — generalized correctly to a double-join (orders + reviews) scenario unprompted. No further action needed. |
-| 2026-08-07 | `NULL` comparison semantics (`NULL = NULL`, `NOT IN` poisoning) | Assumed `NULL = NULL` is `TRUE`; didn't know `UNKNOWN` is treated as `FALSE`, or that one `NULL` in a `NOT IN` subquery breaks the whole query | Partially resolved 2026-08-13 — now correctly ties poisoning to `NULL`s in the specific column returned by the subquery (not any `NULL` in the table), but took 2 guided passes to get there. One more recheck next session before closing out. |
+| 2026-08-07 | `NULL` comparison semantics (`NULL = NULL`, `NOT IN` poisoning) | Assumed `NULL = NULL` is `TRUE`; didn't know `UNKNOWN` is treated as `FALSE`, or that one `NULL` in a `NOT IN` subquery breaks the whole query | ✅ Resolved 2026-08-21 — reproduced the mechanism unprompted (poisoning ties to `NULL`s in the specific column the subquery *returns*) and independently applied the same `UNKNOWN`-propagation logic to a `LEFT JOIN` self-join scenario. No further action needed. |
+| 2026-08-21 | `HAVING` assumed to require its aggregate to appear in `SELECT` | Wrote a subquery+`WHERE` workaround for "Duplicate Emails" instead of a direct `HAVING COUNT(id) > 1`, reasoning that since only `email` was requested, `HAVING` on `COUNT` "wouldn't achieve that goal" | Corrected same session via direct questioning — now understands `HAVING` filters on an aggregate computed during grouping regardless of what's projected in `SELECT`. Fresh; do one unprompted recheck next session before closing out. |
 
 ---
 

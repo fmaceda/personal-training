@@ -47,6 +47,27 @@
 
 ---
 
+### [2026-08-21] Session 3
+**Duration**: ~40 min
+
+**Covered**:
+- Warm-up recall (spaced recheck): `NOT IN`/`NULL` poisoning — correctly generalized unprompted this time (no hints), confirming the mechanism depends specifically on `NULL`s in the subquery's *returned* column, not any `NULL` elsewhere in the table. `WHERE` vs `HAVING` — correctly diagnosed a query with `WHERE` referencing an aggregate alias positioned after `GROUP BY`, and precisely articulated the "`WHERE` on an already-precomputed value (via subquery) vs `HAVING` on an aggregate computed in this query" distinction.
+- Main work (Week 1 Easy problems): **Duplicate Emails** — correct `GROUP BY` + filter-on-count logic; initial subquery was missing a required alias (fixed once flagged); surfaced and corrected a misconception that `HAVING` requires its aggregate to appear in `SELECT` — realized `HAVING COUNT(id) > 1` alone (no subquery needed) is sufficient and more idiomatic here. **Employees Earning More Than Their Managers** — correct self-join with `LEFT JOIN`; on questioning, identified an `IS NOT NULL` guard as redundant since `salary > NULL` evaluates to `UNKNOWN` and gets filtered by `WHERE` regardless — tied it back to the same `UNKNOWN`-propagation mechanism as the `NOT IN` warm-up.
+
+**Problems solved**:
+| Problem | Difficulty | Result | Notes |
+|---|---|---|---|
+| Duplicate Emails (`GROUP BY`+`HAVING` vs subquery+`WHERE`) | Easy | ✅ (after 1 guided correction) | Missing subquery alias fixed; corrected the "`HAVING` needs the aggregate in `SELECT`" misconception through questioning |
+| Employees Earning More Than Their Managers (self-join) | Easy | ✅ (1 follow-up question) | Correct on first pass; self-identified a redundant `IS NOT NULL` filter when prompted to reconsider `NULL`-comparison behavior |
+
+**Self-rating** (1–5): 5
+
+**Key takeaway**: The `NOT IN`/`NULL` poisoning mechanism is now solid — reproduced unprompted and correctly generalized, closing out the item flagged in Session 2. New insight locked in: `HAVING` filters on an aggregate computed during grouping regardless of whether that aggregate is projected in `SELECT` — a subquery+`WHERE` pattern is only needed when the aggregate must be reused, further derived, or joined against another table, not just to filter on it.
+
+**To revisit**: `NOT IN`/`NULL` poisoning — resolved, no further action. New item: the "`HAVING` needs the aggregate in `SELECT`" misconception was corrected today but is fresh — worth an unprompted check next session to confirm it's retained rather than just understood in the moment.
+
+---
+
 ## Milestone Tracker
 | Milestone | Target Date | Done |
 |---|---|---|
@@ -60,3 +81,4 @@
 |---|---|---|
 | 2026-08-07 | 0/2 on warm-up (both corrected during session) | Fan-out row inflation in `LEFT JOIN`; `NULL` comparison semantics (`UNKNOWN` truth value) |
 | 2026-08-13 | 1/2 strong, 1/2 needed 2 hints | Fan-out: resolved, generalizes well to multi-join scenarios. `NOT IN`/`NULL` poisoning: mechanism now correct, but took guided correction — flag for one more recheck |
+| 2026-08-21 | 2/2 warm-up, no hints | `NOT IN`/`NULL` poisoning: resolved — reproduced and generalized unprompted. `WHERE` vs `HAVING`: precise, unprompted. New (non-warm-up) misconception surfaced during problem-solving: assumed `HAVING`'s aggregate must appear in `SELECT` — corrected same session |

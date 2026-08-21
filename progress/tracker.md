@@ -8,7 +8,7 @@
 
 | Topic | Started | Target | % Complete | Last Session | Status |
 |---|---|---|---|---|---|
-| SQL | 2026-08-07 | 2026-09-04 | ~20% | 2026-08-13 | In Progress |
+| SQL | 2026-08-07 | 2026-09-04 | ~30% (Week 1: 5/8-10 Easy problems done) | 2026-08-21 | In Progress |
 | System Design | 2026-08-12 | 2026-09-16 | ~40% (Week 2/5 complete) | 2026-08-14 | In Progress |
 | React | 2026-08-13 | 2026-09-10 | 0% | — | Not started |
 | Node.js | 2026-08-13 | 2026-09-10 | 0% | — | Not started |
@@ -27,10 +27,10 @@
 
 | Difficulty | Count | This Week |
 |---|---|---|
-| Easy | 1 | 1 |
-| Medium | 1 | 1 |
+| Easy | 3 | 2 |
+| Medium | 1 | 0 |
 | Hard | 0 | 0 |
-| **Total** | **2** | **2** |
+| **Total** | **4** | **2** |
 
 ---
 
@@ -49,8 +49,8 @@
 
 | Concept | First flagged | Times flagged | Memory file |
 |---|---|---|---|
-| `NULL` comparison semantics (`UNKNOWN` logic, `NOT IN` poisoning) | 2026-08-07 | 2 | [sql-joins-pitfalls.md](../memory/patterns/sql-joins-pitfalls.md) |
 | Caching strategy vs. concurrency control conflation (no cache strategy prevents write-write races; needs DB-level locking/transactions) | 2026-08-14 | 1 | — |
+| `HAVING` assumed to require its aggregate in `SELECT` | 2026-08-21 | 1 | — |
 
 ---
 
