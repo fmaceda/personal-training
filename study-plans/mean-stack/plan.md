@@ -15,9 +15,11 @@ This plan is the **integration layer** on top of two things that may already be 
 - **Node.js runtime fundamentals** (event loop, async/await, streams, `EventEmitter`, module system) — covered in depth in the [Node.js plan](../Node.js/plan.md). This plan assumes that ground is solid and focuses instead on **Express**-specific concerns (routing, middleware chains, REST API design conventions) built on top of it.
 - **Database theory** (ACID, isolation levels, indexing internals, normalization vs. denormalization, CAP/distributed trade-offs) — covered in depth in the [databases plan](../databases/plan.md). This plan focuses on **applying** those concepts specifically in MongoDB (document modeling, schema design trade-offs unique to a document store, aggregation pipeline, Mongo's specific indexing and transaction semantics).
 
-**Update (2026-08-21)**: Angular now has its own canonical, deep-dive plan at [study-plans/Angular/plan.md](../Angular/plan.md). This plan's former Weeks 3-4 Angular-fundamentals content has been replaced with a pointer to that plan, so Angular depth (components/lifecycle, DI, RxJS, reactive forms, routing, change detection, signals, performance, testing, architecture) is tracked there, not duplicated here. New ground unique to this plan is now: **Express/MongoDB application specifics** and **full-stack wiring** (Angular ↔ Express/Node auth flow, CORS, cross-stack testing, deployment).
+**Update (2026-08-21)**: Angular now has its own canonical, deep-dive plan at [study-plans/Angular/plan.md](../Angular/plan.md). This plan's former Weeks 3-4 Angular-fundamentals content has been replaced with a pointer to that plan, so Angular depth (components/lifecycle, DI, RxJS, reactive forms, routing, change detection, signals, performance, testing, architecture) is tracked there, not duplicated here.
 
-**Timeline warning**: This plan's own timeline (Weeks 1-2 and 4b-5) is realistic if Node.js/Express fundamentals are already solid from the Node.js plan; add the [Angular plan](../Angular/plan.md)'s own timeline on top for the Angular portion (Weeks 3-4) rather than assuming it fits in the two weeks originally estimated here.
+**Update (2026-08-21, same day)**: MongoDB also now has its own canonical, deep-dive plan at [study-plans/MongoDB/plan.md](../MongoDB/plan.md). This plan's former Week 2 MongoDB content has likewise been replaced with a pointer to that plan. New ground unique to this plan is now purely: **Express application specifics** (routing, middleware, REST conventions — not covered elsewhere) and **full-stack wiring** (Angular ↔ Express/MongoDB auth flow, CORS, cross-stack testing, deployment) — everything else is now cross-referenced rather than owned here.
+
+**Timeline warning**: This plan's own timeline (Weeks 1, 4b, and 5) is realistic if Node.js/Express fundamentals are already solid from the Node.js plan; add the [Angular plan](../Angular/plan.md)'s and [MongoDB plan](../MongoDB/plan.md)'s own timelines on top for those portions (former Weeks 2-4) rather than assuming they fit in the weeks originally estimated here.
 
 ---
 
@@ -46,7 +48,7 @@ Check `memory/index.md` — these should be understood before starting:
 - [ ] [OOP Principles](../../memory/concepts/oop-principles.md) — directly relevant to Angular: components/services as classes, dependency injection as a form of inversion of control, interfaces for typing service contracts
 - [ ] Solid JavaScript/TypeScript fundamentals (closures, `this`, async/event loop, array methods, TypeScript types/generics/decorators) — Angular is TypeScript-first and leans on decorators (`@Component`, `@Injectable`) built on these fundamentals. Same JS-fundamentals gap flagged in the [Node.js plan](../Node.js/plan.md) and [React plan](../React/plan.md) — if shaky, refresh before Week 3 at the latest.
 - [ ] (If not already covered) [Node.js plan](../Node.js/plan.md) Weeks 1–2 — event loop, async patterns, streams. This plan does not re-teach these; it assumes them going into Week 1's Express work.
-- [ ] (If not already covered) [databases plan](../databases/plan.md) Weeks 1–3 — normalization, ACID/isolation levels, indexing internals. This plan applies those ideas to MongoDB specifically rather than re-deriving them.
+- [ ] (If not already covered) [databases plan](../databases/plan.md) Weeks 1–3 — normalization, ACID/isolation levels, indexing internals — and the [MongoDB plan](../MongoDB/plan.md), which applies those ideas to MongoDB specifically. This plan no longer re-derives MongoDB content itself; see the Week 2 pointer below.
 
 **Gap note**: There is no MEAN-stack-specific or Angular-specific entry in `memory/` yet. As reusable concepts surface during this plan (e.g., "Angular change detection & `OnPush`", "RxJS subscription-leak patterns", "MongoDB embedding vs. referencing decision checklist", "JWT vs. session auth trade-offs"), add them to `memory/concepts/` or `memory/patterns/` and register them in `memory/index.md` so future plans can reference them instead of re-deriving them. The [React plan](../React/plan.md) is a useful contrast point when explaining Angular's more opinionated, batteries-included approach (modules, DI, RxJS) vs. React's more minimal core.
 
@@ -88,19 +90,13 @@ Check `memory/index.md` — these should be understood before starting:
 
 ---
 
-### Week 2: MongoDB — Schema Design, Indexing & Aggregation
-**Goal**: Model data appropriately for a document store, design effective indexes, and write non-trivial aggregation pipelines.
+### Week 2: MongoDB — see the dedicated [MongoDB plan](../MongoDB/plan.md)
+**Goal**: MongoDB now has its own canonical, deep-dive plan at `study-plans/MongoDB/plan.md` (document modeling, schema design, indexing, aggregation, transactions, replication, sharding, operational basics). Rather than duplicating that content here, this plan hands it off entirely.
 **Tasks**:
-- [ ] Read: document modeling trade-offs — embedding vs. referencing, one-to-few/one-to-many/many-to-many patterns in a document store
-- [ ] Read: MongoDB indexing — single-field, compound indexes and field order, when a query can't use an index
-- [ ] Read: aggregation pipeline stages ($match, $group, $project, $sort, $lookup, $unwind) with worked examples
-- [ ] Practice: model 2-3 schemas for realistic scenarios (e.g., blog with comments, e-commerce orders) choosing embed vs. reference, and justify each choice out loud
-- [ ] Practice: write 4-5 aggregation pipelines against a sample dataset, including at least one `$lookup` (join-equivalent) and one grouped rollup
-- [ ] Read: MongoDB multi-document transactions — when they're needed, their cost/consistency trade-offs vs. relying on document-level atomicity
-- [ ] Cross-reference: apply (don't re-derive) [databases plan](../databases/plan.md) concepts — indexing internals from Week 3, ACID/isolation levels from Week 2 — specifically to how MongoDB implements them
-- [ ] Wire the Week 1 Express API to MongoDB (via the native driver or Mongoose) for the resource built last week
+- [ ] Work through the [MongoDB plan](../MongoDB/plan.md) in full (or at minimum through its schema design, indexing, and aggregation coverage) before continuing
+- [ ] Wire the Week 1 Express API to MongoDB (via the native driver or Mongoose) for the resource built last week, using the schema/indexing decisions made while working through the MongoDB plan
 
-**Checkpoint**: Given a new scenario, can I decide embed vs. reference and justify it, design a compound index for a given query pattern, and write an aggregation pipeline that answers a "roll this up" question?
+**Checkpoint**: MongoDB plan's own checkpoints — see [study-plans/MongoDB/plan.md](../MongoDB/plan.md)
 
 ---
 
