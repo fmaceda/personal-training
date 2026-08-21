@@ -25,6 +25,7 @@ Check `memory/index.md` — these should be understood before starting:
 - [ ] [Problem-Solving Framework](../../memory/concepts/problem-solving-framework.md) — useful for structuring how you parse an ambiguous SQL prompt before writing the query
 - [ ] [Complexity Analysis](../../memory/concepts/complexity-analysis.md) — not Big-O in the classic sense, but the same "reason about cost before running it" instinct applies to query plans/indexing
 - [ ] [SQL Joins & Pitfalls](../../memory/patterns/sql-joins-pitfalls.md) — join types, fan-out traps, NULL behavior, EXISTS vs IN
+- [ ] [SQL Aggregation Pitfalls](../../memory/patterns/sql-aggregation-pitfalls.md) — WHERE vs HAVING, the "HAVING needs SELECT" misconception, double-aggregating a pre-aggregated column, COUNT(*) vs COUNT(column)
 - [ ] [SQL Window Functions](../../memory/patterns/sql-window-functions.md) — ranking, LAG/LEAD, running totals (review before Week 3)
 
 ---

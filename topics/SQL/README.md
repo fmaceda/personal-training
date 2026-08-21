@@ -27,6 +27,7 @@ relational databases. Interview coverage typically spans:
   a "does it run" skill).
 
 ## Related Memory
-- No SQL-specific entries exist in `memory/` yet. As patterns emerge (e.g., a window-function
-  template, a join-pitfalls checklist), add them to `memory/concepts/` or `memory/patterns/`
-  and link them here — see `memory/index.md`.
+- [SQL Joins & Pitfalls](../../memory/patterns/sql-joins-pitfalls.md) — join type reference, fan-out/duplicate-row traps, NULL behavior, EXISTS vs IN
+- [SQL Aggregation Pitfalls](../../memory/patterns/sql-aggregation-pitfalls.md) — WHERE vs HAVING, the "HAVING needs SELECT" misconception, double-aggregating a pre-aggregated column, COUNT(*) vs COUNT(column)
+- [SQL Window Functions](../../memory/patterns/sql-window-functions.md) — ranking, LAG/LEAD, running totals, frame clauses
+- As more patterns emerge, add them to `memory/concepts/` or `memory/patterns/` and link them here — see `memory/index.md`.

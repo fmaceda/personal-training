@@ -26,6 +26,7 @@ When starting a new study plan, check here first before writing new notes.
 | [star-storytelling.md](patterns/star-storytelling.md) | STAR method for behavioral questions + story bank template | behavioral |
 | [sql-window-functions.md](patterns/sql-window-functions.md) | Window function syntax, ranking, LAG/LEAD, running totals, frame clauses | SQL |
 | [sql-joins-pitfalls.md](patterns/sql-joins-pitfalls.md) | Join type reference, fan-out/duplicate-row traps, NULL behavior, EXISTS vs IN | SQL |
+| [sql-aggregation-pitfalls.md](patterns/sql-aggregation-pitfalls.md) | WHERE vs HAVING, the "HAVING needs SELECT" misconception, double-aggregating a pre-aggregated column, COUNT(*) vs COUNT(column) | SQL |
 
 ---
 
