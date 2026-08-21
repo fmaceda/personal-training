@@ -27,8 +27,8 @@
 |---|---|---|
 | Week 1 complete (Express & REST API design) | | [ ] |
 | Week 2 complete (MongoDB — schema, indexing, aggregation) | | [ ] |
-| Week 3 complete (Angular fundamentals, DI, RxJS) | | [ ] |
-| Week 4 complete (Angular forms/routing/change detection + integration) | | [ ] |
+| Weeks 3-4 complete (Angular — see [Angular plan](../Angular/plan.md)) | | [ ] |
+| Week 4b complete (full-stack integration — auth & CORS) | | [ ] |
 | Week 5 complete (testing, deployment, full-stack mock build) | | [ ] |
 
 ---

@@ -15,11 +15,9 @@ This plan is the **integration layer** on top of two things that may already be 
 - **Node.js runtime fundamentals** (event loop, async/await, streams, `EventEmitter`, module system) — covered in depth in the [Node.js plan](../Node.js/plan.md). This plan assumes that ground is solid and focuses instead on **Express**-specific concerns (routing, middleware chains, REST API design conventions) built on top of it.
 - **Database theory** (ACID, isolation levels, indexing internals, normalization vs. denormalization, CAP/distributed trade-offs) — covered in depth in the [databases plan](../databases/plan.md). This plan focuses on **applying** those concepts specifically in MongoDB (document modeling, schema design trade-offs unique to a document store, aggregation pipeline, Mongo's specific indexing and transaction semantics).
 
-New ground unique to this plan: **Angular** (components, modules, services/DI, RxJS, routing, forms, change detection) and **full-stack wiring** (Angular ↔ Express/Node auth flow, CORS, cross-stack testing, deployment).
+**Update (2026-08-21)**: Angular now has its own canonical, deep-dive plan at [study-plans/Angular/plan.md](../Angular/plan.md). This plan's former Weeks 3-4 Angular-fundamentals content has been replaced with a pointer to that plan, so Angular depth (components/lifecycle, DI, RxJS, reactive forms, routing, change detection, signals, performance, testing, architecture) is tracked there, not duplicated here. New ground unique to this plan is now: **Express/MongoDB application specifics** and **full-stack wiring** (Angular ↔ Express/Node auth flow, CORS, cross-stack testing, deployment).
 
-If Angular is being learned from scratch with no prior framework experience, treat Week 3 as the tightest week in this plan and consider extending it — see the timeline warning below.
-
-**Timeline warning**: Five weeks covering four technologies plus integration is realistic only if either (a) Node.js/Express fundamentals are already solid from the Node.js plan, or (b) hours/week is on the higher end. If starting from zero across the board, consider stretching Week 1 (Node/Express) and Week 3 (Angular) each to two weeks.
+**Timeline warning**: This plan's own timeline (Weeks 1-2 and 4b-5) is realistic if Node.js/Express fundamentals are already solid from the Node.js plan; add the [Angular plan](../Angular/plan.md)'s own timeline on top for the Angular portion (Weeks 3-4) rather than assuming it fits in the two weeks originally estimated here.
 
 ---
 
@@ -106,35 +104,24 @@ Check `memory/index.md` — these should be understood before starting:
 
 ---
 
-### Week 3: Angular Fundamentals — Components, Services, DI & RxJS
-**Goal**: Solid, articulate grasp of Angular's component model, dependency injection, and RxJS-based reactive patterns.
+### Weeks 3-4: Angular — see the dedicated [Angular plan](../Angular/plan.md)
+**Goal**: Angular now has its own canonical, deep-dive plan at `study-plans/Angular/plan.md` (components/lifecycle, DI, RxJS, reactive forms, routing, change detection, signals, performance, testing, architecture). Rather than duplicating that content here, this plan hands it off entirely.
 **Tasks**:
-- [ ] Read: Angular components (templates, data binding, `@Input`/`@Output`), modules (`NgModule` vs. standalone components), and the component lifecycle hooks
-- [ ] Read: dependency injection — providers, injector hierarchy, singleton vs. component-scoped services; relate to [OOP Principles](../../memory/concepts/oop-principles.md) (DI as inversion of control)
-- [ ] Read/Watch: RxJS fundamentals — Observables vs. Promises, common operators (`map`, `filter`, `switchMap`, `debounceTime`, `combineLatest`, `forkJoin`), subscription management and the `async` pipe
-- [ ] Practice: build 2-3 components with services injected for data access (mocked or hitting the Week 2 API), including a debounced search input using RxJS operators
-- [ ] Practice: deliberately create and then fix a subscription-leak bug (missing `unsubscribe`/`takeUntil`) and a stale-data bug from incorrect operator choice (e.g., `mergeMap` vs. `switchMap` in a search box)
-- [ ] Drill: teach-back — explain the DI hierarchy and Observable vs. Promise trade-offs without notes
-- [ ] Contrast (optional, if [React plan](../React/plan.md) was done): note where Angular's DI/RxJS-based approach differs from React's hooks-based approach for the same problems (data fetching, derived state)
+- [ ] Work through the [Angular plan](../Angular/plan.md) in full (or at minimum through its forms/routing/change-detection coverage) before returning to this plan's Week 5
+- [ ] While working through it, keep this app's Week 2 Express/MongoDB API in mind as the backend to build components/services against, so the Angular practice work doubles as this project's front end
 
-**Checkpoint**: Can I build a small component with an injected service and an RxJS-based data flow (e.g., debounced search) from a verbal spec, and explain a subscription-leak bug and its fix live?
+**Checkpoint**: Angular plan's own checkpoints — see [study-plans/Angular/plan.md](../Angular/plan.md)
 
 ---
 
-### Week 4: Angular Forms, Routing, Change Detection & Full-Stack Integration
-**Goal**: Build production-shaped Angular forms and routing, understand change detection well enough to debug it, and connect the Angular front end to the Express/MongoDB backend with working auth and CORS.
+### Week 4b: Full-Stack Integration (Auth & CORS)
+**Goal**: Connect the Angular front end (built via the Angular plan) to the Express/MongoDB backend with a working auth flow and correct CORS configuration. This is MEAN-specific wiring, not covered by the standalone Angular plan.
 **Tasks**:
-- [ ] Read: reactive forms (`FormGroup`/`FormControl`/`FormArray`), built-in and custom validators, async validators
-- [ ] Read: Angular Router — route params, guards (auth guards), resolvers, lazy-loaded feature modules
-- [ ] Read: change detection — zones, default vs. `OnPush` strategy, and common causes of "component won't update" or "component re-renders too much" bugs
-- [ ] Practice: build a reactive form (e.g., signup/login or a multi-field resource-creation form) with validation and error display
-- [ ] Practice: set up routing with at least one guarded route and one lazy-loaded module
 - [ ] Practice: implement an end-to-end auth flow — Express issues a JWT (or session) on login, Angular stores/attaches it (interceptor for the `Authorization` header), and a guard blocks unauthenticated access to a route
 - [ ] Read: CORS — same-origin policy, preflight requests, and correct Express CORS middleware configuration for a separate Angular dev-server origin
 - [ ] Practice: deliberately misconfigure CORS, observe the browser error, then fix it — to build a real mental model rather than copy-pasting config
-- [ ] Debug drill: take a component with an artificially introduced change-detection bug (e.g., mutating an object in place under `OnPush`) and fix it
 
-**Checkpoint**: Can I wire a login flow end to end (Angular form → Express auth endpoint → JWT/session → guarded route) with correct CORS configuration, and diagnose a change-detection bug when shown one cold?
+**Checkpoint**: Can I wire a login flow end to end (Angular form → Express auth endpoint → JWT/session → guarded route) with correct CORS configuration?
 
 ---
 
