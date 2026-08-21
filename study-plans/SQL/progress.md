@@ -90,10 +90,31 @@
 
 ---
 
+### [2026-08-21] Session 5
+**Duration**: ~30 min
+
+**Covered**:
+- Warm-up recall (unprompted rechecks of both Session 4 open items): `LEFT JOIN` fan-out (no-match vs. multiple-matches), applied to a new products/categories scenario — correct and precise, no hints: correctly separated "0 or 1 category → 1 row, no overcount" from "3 categories → 3 rows, the actual overcount driver." Exact match vs. substring `LIKE`, applied to a new tickets/status scenario — correct on the first pass (`status <> 'Resolved'`), no hints. Both Session 4 gaps now genuinely closed out, independently re-verified.
+- Main work (Week 1, final Easy problem): **Rising Temperature** (self-join + date arithmetic) — asked a strong clarifying question upfront about dates with no prior-day row, correctly reasoning that those should be excluded (tying it back to the warm-up's LEFT vs. INNER JOIN distinction: here, dropping unmatched rows is the *correct* behavior, unlike the earlier `page_views` total-count scenario). Initial query had two bugs, both self-corrected after guided questions: an ambiguous unqualified `id` column (two aliased copies of the same table both have `id`) fixed to `today.id`; and a reversed date-arithmetic direction (`today.recordDate = yesterday.recordDate - INTERVAL '1' DAY` actually placed "yesterday" a day *after* "today") fixed to `+ INTERVAL '1' DAY`.
+- Confirmed outstanding Week 1 reading tasks are done outside these sessions: Mode Analytics tutorial (Basic/Intermediate/Advanced SQL) and a join-types review (`LEFT`/`RIGHT`/`FULL`/`INNER`/`CROSS JOIN`) via the same course.
+
+**Problems solved**:
+| Problem | Difficulty | Result | Notes |
+|---|---|---|---|
+| Rising Temperature (self-join + `INTERVAL` date arithmetic) | Easy | ✅ (after 2 guided corrections) | Fixed an ambiguous `id` column reference and a reversed date-comparison direction; good upfront clarifying question about missing-data handling |
+
+**Self-rating** (1–5): 5
+
+**Key takeaway**: Both Session 4 gaps (`LEFT JOIN` fan-out, exact-match vs. `LIKE`) are now confirmed retained under independent, unprompted testing. New: self-join + `INTERVAL` arithmetic for day-over-day comparisons, and a sharper sense of *when* dropping unmatched rows is correct (no comparison data available) vs. a bug (undercounting a true total).
+
+**To revisit**: None flagged — all warm-up items closed cleanly, and both main-work bugs were self-corrected once flagged rather than requiring direct correction. **Week 1 is now complete**: reading + join-type review confirmed done, 8 of 8-10 Easy problems solved, `NULL`/`WHERE`-`HAVING` drilled thoroughly across sessions, and join pitfalls captured in `memory/patterns/`. Next session moves to Week 2: aggregation, subqueries & CTEs.
+
+---
+
 ## Milestone Tracker
 | Milestone | Target Date | Done |
 |---|---|---|
-| Week 1 complete | | [ ] |
+| Week 1 complete | 2026-08-21 | [x] |
 | Week 2 complete | | [ ] |
 
 ---
@@ -105,3 +126,4 @@
 | 2026-08-13 | 1/2 strong, 1/2 needed 2 hints | Fan-out: resolved, generalizes well to multi-join scenarios. `NOT IN`/`NULL` poisoning: mechanism now correct, but took guided correction — flag for one more recheck |
 | 2026-08-21 | 2/2 warm-up, no hints | `NOT IN`/`NULL` poisoning: resolved — reproduced and generalized unprompted. `WHERE` vs `HAVING`: precise, unprompted. New (non-warm-up) misconception surfaced during problem-solving: assumed `HAVING`'s aggregate must appear in `SELECT` — corrected same session |
 | 2026-08-21 (Session 4) | 1/2 strong, 1/2 needed direct correction | `HAVING` w/o aggregate in `SELECT`: resolved — retained unprompted on a fresh scenario. `LEFT JOIN` fan-out / unmatched-row overcount claim: genuine misdiagnosis, required direct correction — flagged as an open gap for next session's recheck |
+| 2026-08-21 (Session 5) | 2/2 warm-up, no hints | `LEFT JOIN` fan-out: resolved — independently re-verified on a new scenario, precise reasoning. Exact match vs. `LIKE`: resolved — correct on a new scenario, no hints |
