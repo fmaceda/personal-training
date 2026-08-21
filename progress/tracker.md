@@ -19,6 +19,7 @@
 | MEAN Stack | 2026-08-21 | 2026-09-25 | 0% | — | Not started |
 | Angular | 2026-08-21 | 2026-10-02 | 0% | — | Not started |
 | MongoDB | 2026-08-21 | 2026-09-18 | 0% | — | Not started |
+| Express | 2026-08-21 | 2026-09-11 | 0% | — | Not started |
 
 ---
 

@@ -17,9 +17,11 @@ This plan is the **integration layer** on top of two things that may already be 
 
 **Update (2026-08-21)**: Angular now has its own canonical, deep-dive plan at [study-plans/Angular/plan.md](../Angular/plan.md). This plan's former Weeks 3-4 Angular-fundamentals content has been replaced with a pointer to that plan, so Angular depth (components/lifecycle, DI, RxJS, reactive forms, routing, change detection, signals, performance, testing, architecture) is tracked there, not duplicated here.
 
-**Update (2026-08-21, same day)**: MongoDB also now has its own canonical, deep-dive plan at [study-plans/MongoDB/plan.md](../MongoDB/plan.md). This plan's former Week 2 MongoDB content has likewise been replaced with a pointer to that plan. New ground unique to this plan is now purely: **Express application specifics** (routing, middleware, REST conventions — not covered elsewhere) and **full-stack wiring** (Angular ↔ Express/MongoDB auth flow, CORS, cross-stack testing, deployment) — everything else is now cross-referenced rather than owned here.
+**Update (2026-08-21, same day)**: MongoDB also now has its own canonical, deep-dive plan at [study-plans/MongoDB/plan.md](../MongoDB/plan.md). This plan's former Week 2 MongoDB content has likewise been replaced with a pointer to that plan.
 
-**Timeline warning**: This plan's own timeline (Weeks 1, 4b, and 5) is realistic if Node.js/Express fundamentals are already solid from the Node.js plan; add the [Angular plan](../Angular/plan.md)'s and [MongoDB plan](../MongoDB/plan.md)'s own timelines on top for those portions (former Weeks 2-4) rather than assuming they fit in the weeks originally estimated here.
+**Update (2026-08-21, same day again)**: Express also now has its own canonical, deep-dive plan at [study-plans/Express/plan.md](../Express/plan.md). This plan's former Week 1 Express content has likewise been replaced with a pointer to that plan. **New ground unique to this plan is now purely full-stack integration**: wiring Angular ↔ Express/MongoDB together — auth flow (JWT/sessions), CORS, cross-stack testing, and deployment. Everything technology-specific (Node.js, Express, MongoDB, Angular) is now owned by its own dedicated plan; this plan is the thin integration layer on top.
+
+**Timeline warning**: This plan's own timeline (Week 4b and Week 5) is realistic on its own; add the [Node.js](../Node.js/plan.md), [Express](../Express/plan.md), [MongoDB](../MongoDB/plan.md), and [Angular](../Angular/plan.md) plans' own timelines on top for their respective portions (former Weeks 1-4) rather than assuming this plan covers them.
 
 ---
 
@@ -47,7 +49,7 @@ Check `memory/index.md` — these should be understood before starting:
 - [ ] [Complexity Analysis](../../memory/concepts/complexity-analysis.md) — applies to MongoDB query/index reasoning (why a compound index avoids a collection scan) and to any algorithmic sub-logic inside API or component code
 - [ ] [OOP Principles](../../memory/concepts/oop-principles.md) — directly relevant to Angular: components/services as classes, dependency injection as a form of inversion of control, interfaces for typing service contracts
 - [ ] Solid JavaScript/TypeScript fundamentals (closures, `this`, async/event loop, array methods, TypeScript types/generics/decorators) — Angular is TypeScript-first and leans on decorators (`@Component`, `@Injectable`) built on these fundamentals. Same JS-fundamentals gap flagged in the [Node.js plan](../Node.js/plan.md) and [React plan](../React/plan.md) — if shaky, refresh before Week 3 at the latest.
-- [ ] (If not already covered) [Node.js plan](../Node.js/plan.md) Weeks 1–2 — event loop, async patterns, streams. This plan does not re-teach these; it assumes them going into Week 1's Express work.
+- [ ] (If not already covered) [Node.js plan](../Node.js/plan.md) Weeks 1–2 — event loop, async patterns, streams — and the [Express plan](../Express/plan.md), which applies those ideas to building REST APIs specifically. This plan no longer re-derives Express content itself; see the Week 1 pointer below.
 - [ ] (If not already covered) [databases plan](../databases/plan.md) Weeks 1–3 — normalization, ACID/isolation levels, indexing internals — and the [MongoDB plan](../MongoDB/plan.md), which applies those ideas to MongoDB specifically. This plan no longer re-derives MongoDB content itself; see the Week 2 pointer below.
 
 **Gap note**: There is no MEAN-stack-specific or Angular-specific entry in `memory/` yet. As reusable concepts surface during this plan (e.g., "Angular change detection & `OnPush`", "RxJS subscription-leak patterns", "MongoDB embedding vs. referencing decision checklist", "JWT vs. session auth trade-offs"), add them to `memory/concepts/` or `memory/patterns/` and register them in `memory/index.md` so future plans can reference them instead of re-deriving them. The [React plan](../React/plan.md) is a useful contrast point when explaining Angular's more opinionated, batteries-included approach (modules, DI, RxJS) vs. React's more minimal core.
@@ -76,17 +78,14 @@ Check `memory/index.md` — these should be understood before starting:
 
 ## Week-by-Week Plan
 
-### Week 1: Express & REST API Design
-**Goal**: Build clean, well-structured REST APIs in Express, on top of Node.js fundamentals assumed from the Node.js plan.
+### Week 1: Express — see the dedicated [Express plan](../Express/plan.md)
+**Goal**: Express now has its own canonical, deep-dive plan at `study-plans/Express/plan.md` (routing, middleware chain, REST API design, validation, auth patterns, testing, production concerns). Rather than duplicating that content here, this plan hands it off entirely.
 **Tasks**:
-- [ ] Read: Express routing, router-level middleware, and the middleware chain execution model (order matters, `next()`, error-handling middleware signature)
-- [ ] Read: REST API design conventions — resource naming, HTTP verbs/status codes, pagination, versioning basics
-- [ ] Practice: build a small REST API (e.g., a "notes" or "tasks" resource) with full CRUD, input validation middleware, and centralized error handling
-- [ ] Practice: add layered middleware — request logging, a stub auth-check middleware, and a validation library (e.g., `zod`/`joi`) — and reason about ordering
-- [ ] Review: [Problem-Solving Framework](../../memory/concepts/problem-solving-framework.md) — apply it to scoping the API's routes/resources before coding
-- [ ] If Node.js fundamentals (event loop, async patterns, streams) feel shaky at any point this week, pause and do the relevant section of the [Node.js plan](../Node.js/plan.md) first rather than pushing through gaps
+- [ ] Work through the [Express plan](../Express/plan.md) in full (or at minimum through its routing, middleware, and REST API design coverage) before continuing
+- [ ] If Node.js fundamentals feel shaky while working through it, pause and do the relevant section of the [Node.js plan](../Node.js/plan.md) first
+- [ ] Build the "notes"/"tasks"-style REST resource from the Express plan's practice tasks with this project in mind, so it becomes the backend used by Weeks 2-5 here
 
-**Checkpoint**: Can I design and build a small REST resource from a verbal spec — routes, middleware chain, validation, error handling — within a reasonable time box, and explain why the middleware is ordered the way it is?
+**Checkpoint**: Express plan's own checkpoints — see [study-plans/Express/plan.md](../Express/plan.md)
 
 ---
 

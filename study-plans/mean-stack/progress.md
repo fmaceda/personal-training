@@ -25,7 +25,7 @@
 ## Milestone Tracker
 | Milestone | Target Date | Done |
 |---|---|---|
-| Week 1 complete (Express & REST API design) | | [ ] |
+| Week 1 complete (Express — see [Express plan](../Express/plan.md)) | | [ ] |
 | Week 2 complete (MongoDB — see [MongoDB plan](../MongoDB/plan.md)) | | [ ] |
 | Weeks 3-4 complete (Angular — see [Angular plan](../Angular/plan.md)) | | [ ] |
 | Week 4b complete (full-stack integration — auth & CORS) | | [ ] |
