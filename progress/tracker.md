@@ -16,7 +16,7 @@
 | Cloud Computing | 2026-08-20 | 2026-09-24* | 0% | — | Not started |
 | AWS | 2026-08-20 | 2026-09-24* | 0% | — | Not started |
 | Azure | 2026-08-20 | 2026-09-24* | 0% | — | Not started |
-| MEAN Stack | 2026-08-21 | 2026-09-25 | 0% | — | Not started |
+| MEAN Stack | 2026-08-21 | 2026-09-04** | 0% | — | Not started |
 | Angular | 2026-08-21 | 2026-10-02 | 0% | — | Not started |
 | MongoDB | 2026-08-21 | 2026-09-18 | 0% | — | Not started |
 | Express | 2026-08-21 | 2026-09-11 | 0% | — | Not started |
@@ -65,3 +65,4 @@
 
 ## Notes
 - \* Cloud Computing, AWS, and Azure all literally show the same placeholder window (2026-08-20 → 2026-09-24) for template consistency — hours/week and target role are still TBD for all three, and these dates are NOT meant to be read as concurrent. All three plans recommend sequencing: Cloud Computing (weeks 1-5) → AWS (weeks 1-5) → Azure (weeks 1-5). At a rough ~8-10 hrs/week pace that's ~15 weeks end-to-end (finishing roughly early December 2026), not 5. Rewrite these three rows with real sequential dates once actual hours/week and priority (e.g., "I only need AWS for an upcoming interview") are known.
+- \*\* MEAN Stack's 2026-09-04 target covers only its own 2 remaining integration-specific weeks (auth/CORS wiring; testing, deployment & mock build) — see [study-plans/mean-stack/plan.md](../study-plans/mean-stack/plan.md). It has been decomposed into four prerequisite plans (Node.js, Express, MongoDB, Angular, each with its own row/target above) that should be done or well underway first; treat 2026-09-04 as "2 weeks after those are ready," not as a standalone date from today.

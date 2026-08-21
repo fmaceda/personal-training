@@ -23,13 +23,12 @@
 ---
 
 ## Milestone Tracker
+*(Prerequisite plans — [Node.js](../Node.js/progress.md), [Express](../Express/progress.md), [MongoDB](../MongoDB/progress.md), [Angular](../Angular/progress.md) — track their own progress separately; this plan starts once they're done or well underway.)*
+
 | Milestone | Target Date | Done |
 |---|---|---|
-| Week 1 complete (Express — see [Express plan](../Express/plan.md)) | | [ ] |
-| Week 2 complete (MongoDB — see [MongoDB plan](../MongoDB/plan.md)) | | [ ] |
-| Weeks 3-4 complete (Angular — see [Angular plan](../Angular/plan.md)) | | [ ] |
-| Week 4b complete (full-stack integration — auth & CORS) | | [ ] |
-| Week 5 complete (testing, deployment, full-stack mock build) | | [ ] |
+| Week 1 complete (full-stack integration — auth & CORS) | | [ ] |
+| Week 2 complete (testing, deployment, full-stack mock build) | | [ ] |
 
 ---
 

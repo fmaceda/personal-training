@@ -1,43 +1,36 @@
 # Study Plan: MEAN Stack
 
 **Created**: 2026-08-21
-**Target completion**: 2026-09-25
+**Target completion**: 2026-09-04
 **Current level** (1–5): ?
 **Hours/week available**: ?
 **Target role/company**: ?
 
-> **FYI — overlapping plans**: This plan shares significant ground with the existing [Node.js plan](../Node.js/plan.md) (event loop, async patterns, streams, Express basics) and the [databases plan](../databases/plan.md) (indexing, transactions, ACID/consistency trade-offs). It deliberately does **not** re-derive that material — see the scope note below. If those plans are already done or in progress, Weeks 1–2 here should move faster than the estimates suggest.
+> **FYI**: This plan is now a thin **2-week integration layer** on top of four dedicated technology plans. The target completion above covers only this plan's own 2 weeks — it assumes the prerequisite plans below are already done or being worked in parallel. If starting all five plans from zero, expect several additional weeks before reaching this plan's Week 1.
 
 ---
 
 ## Scope note
-This plan is the **integration layer** on top of two things that may already be covered elsewhere:
-- **Node.js runtime fundamentals** (event loop, async/await, streams, `EventEmitter`, module system) — covered in depth in the [Node.js plan](../Node.js/plan.md). This plan assumes that ground is solid and focuses instead on **Express**-specific concerns (routing, middleware chains, REST API design conventions) built on top of it.
-- **Database theory** (ACID, isolation levels, indexing internals, normalization vs. denormalization, CAP/distributed trade-offs) — covered in depth in the [databases plan](../databases/plan.md). This plan focuses on **applying** those concepts specifically in MongoDB (document modeling, schema design trade-offs unique to a document store, aggregation pipeline, Mongo's specific indexing and transaction semantics).
+Each MEAN technology now has its own canonical, deep-dive plan. This plan does **not** re-derive any of that content — it owns only the seam between them: wiring the pieces together into one working full-stack application, plus the full-stack-specific concerns (auth, CORS, cross-stack testing, deployment) that don't belong to any single technology.
 
-**Update (2026-08-21)**: Angular now has its own canonical, deep-dive plan at [study-plans/Angular/plan.md](../Angular/plan.md). This plan's former Weeks 3-4 Angular-fundamentals content has been replaced with a pointer to that plan, so Angular depth (components/lifecycle, DI, RxJS, reactive forms, routing, change detection, signals, performance, testing, architecture) is tracked there, not duplicated here.
+**Prerequisite plans** (complete or substantially progress through these before this plan's Week 1):
+- [Node.js plan](../Node.js/plan.md) — runtime fundamentals (event loop, async/await, streams, module system)
+- [Express plan](../Express/plan.md) — routing, middleware chain, REST API design, validation, auth patterns, testing, production concerns
+- [MongoDB plan](../MongoDB/plan.md) — document modeling, schema design, indexing, aggregation, transactions, replication, sharding
+- [Angular plan](../Angular/plan.md) — components/lifecycle, DI, RxJS, reactive forms, routing, change detection, signals, performance, testing, architecture
 
-**Update (2026-08-21, same day)**: MongoDB also now has its own canonical, deep-dive plan at [study-plans/MongoDB/plan.md](../MongoDB/plan.md). This plan's former Week 2 MongoDB content has likewise been replaced with a pointer to that plan.
-
-**Update (2026-08-21, same day again)**: Express also now has its own canonical, deep-dive plan at [study-plans/Express/plan.md](../Express/plan.md). This plan's former Week 1 Express content has likewise been replaced with a pointer to that plan. **New ground unique to this plan is now purely full-stack integration**: wiring Angular ↔ Express/MongoDB together — auth flow (JWT/sessions), CORS, cross-stack testing, and deployment. Everything technology-specific (Node.js, Express, MongoDB, Angular) is now owned by its own dedicated plan; this plan is the thin integration layer on top.
-
-**Timeline warning**: This plan's own timeline (Week 4b and Week 5) is realistic on its own; add the [Node.js](../Node.js/plan.md), [Express](../Express/plan.md), [MongoDB](../MongoDB/plan.md), and [Angular](../Angular/plan.md) plans' own timelines on top for their respective portions (former Weeks 1-4) rather than assuming this plan covers them.
+**History**: This plan originally had 5 weeks of its own content (Express, MongoDB, Angular fundamentals, integration, testing/deployment). As each technology grew a canonical plan of its own (2026-08-21), its week here was replaced with a pointer and then removed once the corresponding plan existed — leaving the 2 integration-specific weeks below.
 
 ---
 
 ## Goals & Success Criteria
 By the end of this plan, I will be able to:
-- [ ] Design a REST API in Express with clean routing, a well-structured middleware chain (logging, auth, validation, centralized error handling), and sensible status-code/response conventions
-- [ ] Model data for MongoDB: choose embedding vs. referencing for a given access pattern, design indexes (single-field, compound, and their order), and write non-trivial aggregation pipelines ($match/$group/$lookup/$project/$sort stages)
-- [ ] Explain MongoDB's transaction support and consistency guarantees, and articulate when a document model trade-off (denormalization, embedding) is the right call vs. when it creates update anomalies
-- [ ] Build Angular components and services fluently: understand the component lifecycle, dependency injection hierarchy, and when to use a service vs. component state
-- [ ] Use RxJS confidently for common patterns (HTTP calls, debounced search, combining streams with `combineLatest`/`switchMap`/`forkJoin`) and avoid subscription-leak bugs (unsubscribe strategies, `async` pipe)
-- [ ] Explain Angular change detection (zones, `OnPush` strategy) well enough to diagnose a component that isn't updating or is re-rendering too often
-- [ ] Build Angular reactive forms with validation (including custom and async validators) and route configuration (guards, resolvers, lazy-loaded feature modules)
 - [ ] Wire a full MEAN application end to end: Angular HTTP client → Express REST API → MongoDB, with a working auth flow (JWT or session-based), correct CORS configuration, and environment-based config for dev vs. prod
 - [ ] Write meaningful tests across the stack: Jest/Mocha for the Express/Node layer, Jasmine/Karma or Jest for Angular components/services, and at least one integration test that exercises the full request path
 - [ ] Speak to deployment considerations for a MEAN app: build pipeline (Angular production build), environment/secrets configuration, and basic hosting trade-offs
 - [ ] Build a small full-stack feature (e.g., a CRUD resource with auth-gated write access) live, under time pressure, narrating design decisions at each layer
+
+**Note**: Technology-specific goals (Express API design, MongoDB modeling/indexing, Angular components/RxJS/forms/change detection) are owned by their respective prerequisite plans above rather than restated here.
 
 **Definition of "ready"**: Given a small full-stack feature spec (e.g., "authenticated users can create and list their own notes"), I can design the MongoDB schema, build the Express API, build the Angular UI consuming it, and wire auth/CORS correctly — within roughly 60–90 minutes — explaining trade-offs at each layer without hints.
 
@@ -45,72 +38,29 @@ By the end of this plan, I will be able to:
 
 ## Prerequisite Concepts
 Check `memory/index.md` — these should be understood before starting:
-- [ ] [Problem-Solving Framework](../../memory/concepts/problem-solving-framework.md) — useful for structuring both the API-design portions and the Angular component-build portions (clarify requirements → plan data/API/component shape → implement → test edge cases)
-- [ ] [Complexity Analysis](../../memory/concepts/complexity-analysis.md) — applies to MongoDB query/index reasoning (why a compound index avoids a collection scan) and to any algorithmic sub-logic inside API or component code
-- [ ] [OOP Principles](../../memory/concepts/oop-principles.md) — directly relevant to Angular: components/services as classes, dependency injection as a form of inversion of control, interfaces for typing service contracts
-- [ ] Solid JavaScript/TypeScript fundamentals (closures, `this`, async/event loop, array methods, TypeScript types/generics/decorators) — Angular is TypeScript-first and leans on decorators (`@Component`, `@Injectable`) built on these fundamentals. Same JS-fundamentals gap flagged in the [Node.js plan](../Node.js/plan.md) and [React plan](../React/plan.md) — if shaky, refresh before Week 3 at the latest.
-- [ ] (If not already covered) [Node.js plan](../Node.js/plan.md) Weeks 1–2 — event loop, async patterns, streams — and the [Express plan](../Express/plan.md), which applies those ideas to building REST APIs specifically. This plan no longer re-derives Express content itself; see the Week 1 pointer below.
-- [ ] (If not already covered) [databases plan](../databases/plan.md) Weeks 1–3 — normalization, ACID/isolation levels, indexing internals — and the [MongoDB plan](../MongoDB/plan.md), which applies those ideas to MongoDB specifically. This plan no longer re-derives MongoDB content itself; see the Week 2 pointer below.
+- [ ] [Problem-Solving Framework](../../memory/concepts/problem-solving-framework.md) — useful for structuring the integration work (clarify requirements → plan the auth/CORS wiring → implement → test edge cases)
+- [ ] [Complexity Analysis](../../memory/concepts/complexity-analysis.md) — still applies to any algorithmic sub-logic inside the integration/testing work
+- [ ] The four prerequisite plans above, in full or substantially: [Node.js](../Node.js/plan.md), [Express](../Express/plan.md), [MongoDB](../MongoDB/plan.md), [Angular](../Angular/plan.md)
 
-**Gap note**: There is no MEAN-stack-specific or Angular-specific entry in `memory/` yet. As reusable concepts surface during this plan (e.g., "Angular change detection & `OnPush`", "RxJS subscription-leak patterns", "MongoDB embedding vs. referencing decision checklist", "JWT vs. session auth trade-offs"), add them to `memory/concepts/` or `memory/patterns/` and register them in `memory/index.md` so future plans can reference them instead of re-deriving them. The [React plan](../React/plan.md) is a useful contrast point when explaining Angular's more opinionated, batteries-included approach (modules, DI, RxJS) vs. React's more minimal core.
+**Gap note**: There is no MEAN-stack-specific entry in `memory/` yet. As reusable integration concepts surface during this plan (e.g., "JWT vs. session auth trade-offs," "CORS mental model," "cross-stack testing strategy"), add them to `memory/concepts/` or `memory/patterns/` and register them in `memory/index.md`.
 
 ---
 
 ## Resources
 | Resource | Type | Priority |
 |---|---|---|
-| [MongoDB official docs](https://www.mongodb.com/docs/) | Website | High |
-| [MongoDB Schema Design Best Practices](https://www.mongodb.com/developer/products/mongodb/schema-design-best-practices/) | Website | High |
-| [MongoDB Aggregation Pipeline docs](https://www.mongodb.com/docs/manual/aggregation/) | Website | High |
-| [MongoDB Indexing docs](https://www.mongodb.com/docs/manual/indexes/) | Website | High |
-| [Express docs](https://expressjs.com/) | Website | High |
-| [Angular official docs / Angular.dev](https://angular.dev/) | Website | High |
-| [RxJS official docs](https://rxjs.dev/) | Website | High |
-| [Learn RxJS](https://www.learnrxjs.io/) | Website | Medium |
-| Angular reactive forms guide (angular.dev) | Website | High |
-| [Angular Testing guide (angular.dev)](https://angular.dev/guide/testing) | Website | Medium |
 | JWT vs. session-based auth comparison (placeholder — find a solid writeup) | Article | High |
-| [OWASP Cheat Sheet — CORS / Authentication](https://cheatsheetseries.owasp.org/) | Website | Medium |
-| MEAN stack full-project tutorial (placeholder — pick one recent, well-reviewed course) | Course | Medium |
-| GreatFrontEnd / BigFrontEnd-style Angular or full-stack question banks (placeholder) | Problem set | Medium |
+| [OWASP Cheat Sheet — CORS / Authentication](https://cheatsheetseries.owasp.org/) | Website | High |
+| [MDN — CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) | Website | High |
+| MEAN stack full-project tutorial (placeholder — pick one recent, well-reviewed course, for seeing the integration pattern end to end) | Course | Medium |
+| GreatFrontEnd / BigFrontEnd-style full-stack question banks (placeholder) | Problem set | Medium |
 
 ---
 
 ## Week-by-Week Plan
 
-### Week 1: Express — see the dedicated [Express plan](../Express/plan.md)
-**Goal**: Express now has its own canonical, deep-dive plan at `study-plans/Express/plan.md` (routing, middleware chain, REST API design, validation, auth patterns, testing, production concerns). Rather than duplicating that content here, this plan hands it off entirely.
-**Tasks**:
-- [ ] Work through the [Express plan](../Express/plan.md) in full (or at minimum through its routing, middleware, and REST API design coverage) before continuing
-- [ ] If Node.js fundamentals feel shaky while working through it, pause and do the relevant section of the [Node.js plan](../Node.js/plan.md) first
-- [ ] Build the "notes"/"tasks"-style REST resource from the Express plan's practice tasks with this project in mind, so it becomes the backend used by Weeks 2-5 here
-
-**Checkpoint**: Express plan's own checkpoints — see [study-plans/Express/plan.md](../Express/plan.md)
-
----
-
-### Week 2: MongoDB — see the dedicated [MongoDB plan](../MongoDB/plan.md)
-**Goal**: MongoDB now has its own canonical, deep-dive plan at `study-plans/MongoDB/plan.md` (document modeling, schema design, indexing, aggregation, transactions, replication, sharding, operational basics). Rather than duplicating that content here, this plan hands it off entirely.
-**Tasks**:
-- [ ] Work through the [MongoDB plan](../MongoDB/plan.md) in full (or at minimum through its schema design, indexing, and aggregation coverage) before continuing
-- [ ] Wire the Week 1 Express API to MongoDB (via the native driver or Mongoose) for the resource built last week, using the schema/indexing decisions made while working through the MongoDB plan
-
-**Checkpoint**: MongoDB plan's own checkpoints — see [study-plans/MongoDB/plan.md](../MongoDB/plan.md)
-
----
-
-### Weeks 3-4: Angular — see the dedicated [Angular plan](../Angular/plan.md)
-**Goal**: Angular now has its own canonical, deep-dive plan at `study-plans/Angular/plan.md` (components/lifecycle, DI, RxJS, reactive forms, routing, change detection, signals, performance, testing, architecture). Rather than duplicating that content here, this plan hands it off entirely.
-**Tasks**:
-- [ ] Work through the [Angular plan](../Angular/plan.md) in full (or at minimum through its forms/routing/change-detection coverage) before returning to this plan's Week 5
-- [ ] While working through it, keep this app's Week 2 Express/MongoDB API in mind as the backend to build components/services against, so the Angular practice work doubles as this project's front end
-
-**Checkpoint**: Angular plan's own checkpoints — see [study-plans/Angular/plan.md](../Angular/plan.md)
-
----
-
-### Week 4b: Full-Stack Integration (Auth & CORS)
-**Goal**: Connect the Angular front end (built via the Angular plan) to the Express/MongoDB backend with a working auth flow and correct CORS configuration. This is MEAN-specific wiring, not covered by the standalone Angular plan.
+### Week 1: Full-Stack Integration (Auth & CORS)
+**Goal**: Connect the Angular front end to the Express/MongoDB backend with a working auth flow and correct CORS configuration — the piece no single prerequisite plan owns.
 **Tasks**:
 - [ ] Practice: implement an end-to-end auth flow — Express issues a JWT (or session) on login, Angular stores/attaches it (interceptor for the `Authorization` header), and a guard blocks unauthenticated access to a route
 - [ ] Read: CORS — same-origin policy, preflight requests, and correct Express CORS middleware configuration for a separate Angular dev-server origin
@@ -120,17 +70,17 @@ Check `memory/index.md` — these should be understood before starting:
 
 ---
 
-### Week 5: Testing, Deployment & Full-Stack Mock Build
+### Week 2: Testing, Deployment & Full-Stack Mock Build
 **Goal**: Write meaningful tests across all three layers, speak to deployment considerations, and complete a full-stack feature build under time pressure.
 **Tasks**:
 - [ ] Read: testing strategy per layer — Express/Node route and middleware tests (Jest/Mocha + Supertest), Angular component/service tests (Jasmine/Karma or Jest with Angular Testing Library), and where a thin integration test (hitting a real or in-memory Mongo instance) adds value over layer-by-layer mocking
-- [ ] Practice: write tests for the auth flow built in Week 4 — an Express test for the login endpoint, an Angular test for the guarded route/component, and one integration test covering the full path
+- [ ] Practice: write tests for the Week 1 auth flow — an Express test for the login endpoint, an Angular test for the guarded route/component, and one integration test covering the full path
 - [ ] Read: build pipeline and deployment basics — Angular production build (`ng build`, budgets, environment files), Express app configuration for prod (env vars, process management), and where MongoDB fits (Atlas vs. self-hosted) at a level appropriate for interview discussion
-- [ ] Read (skim): [OWASP CORS/Auth cheat sheets](https://cheatsheetseries.owasp.org/) — sanity-check the Week 4 auth/CORS implementation against common pitfalls (token storage, secret handling, HTTPS assumptions)
+- [ ] Read (skim): [OWASP CORS/Auth cheat sheets](https://cheatsheetseries.owasp.org/) — sanity-check the Week 1 auth/CORS implementation against common pitfalls (token storage, secret handling, HTTPS assumptions)
 - [ ] Practice (timed, ~60-90 min): build one new small full-stack feature end to end from a verbal spec (e.g., "authenticated users can create and list their own notes") — schema → API → Angular UI → auth-gated access — narrating design decisions at each layer
 - [ ] Mock interview: 1 full timed full-stack build session (self-run or with a partner), covering design questions across all four technologies
 - [ ] Review: consolidate all entries in the Weak Areas Log below; revisit anything flagged more than once
-- [ ] Add any recurring MEAN-stack concepts/pitfalls surfaced this month (embedding vs. referencing checklist, RxJS operator choice pitfalls, change detection debugging steps, JWT vs. session trade-offs, CORS mental model) to `memory/concepts/` or `memory/patterns/` and register them in `memory/index.md`
+- [ ] Add any recurring MEAN-stack integration concepts/pitfalls surfaced (JWT vs. session trade-offs, CORS mental model, cross-stack testing strategy) to `memory/concepts/` or `memory/patterns/` and register them in `memory/index.md`
 - [ ] Update `topics/mean-stack/README.md` with links to any new memory files created
 
 **Checkpoint**: Can I take a full-stack feature through schema design → API → Angular UI → auth → a couple of meaningful tests, within the time box, explaining trade-offs at each layer without hints?
