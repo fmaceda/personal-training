@@ -3,7 +3,7 @@
 **Created**: 2026-08-21
 **Target completion**: 2026-09-04
 **Current level** (1–5): ?
-**Hours/week available**: ?
+**Hours/week available**: 8-12 (set 2026-08-21)
 **Target role/company**: ?
 
 > **FYI**: This plan is now a thin **2-week integration layer** on top of four dedicated technology plans. The target completion above covers only this plan's own 2 weeks — it assumes the prerequisite plans below are already done or being worked in parallel. If starting all five plans from zero, expect several additional weeks before reaching this plan's Week 1.

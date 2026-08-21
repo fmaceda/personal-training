@@ -3,7 +3,7 @@
 **Created**: 2026-08-21
 **Target completion**: 2026-09-11
 **Current level** (1–5): ?
-**Hours/week available**: ?
+**Hours/week available**: 8-12 (set 2026-08-21)
 **Target role/company**: ?
 
 > **FYI — canonical plan**: This is the canonical, deep-dive Express.js plan for this repo. The [MEAN Stack plan](../mean-stack/plan.md) previously had its own Week 1 covering Express routing/middleware/REST API design; that content now points here instead of duplicating it. This plan is self-contained — work through it directly regardless of whether the MEAN Stack plan is also active.

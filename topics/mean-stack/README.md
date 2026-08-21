@@ -27,4 +27,15 @@ Notes and resources for MEAN stack (MongoDB, Express, Angular, Node.js) intervie
 - [databases](../../study-plans/databases/plan.md) *(general relational/distributed theory; the MongoDB plan applies these ideas to MongoDB specifically)*
 
 ## Notes
-*(Add topic notes here or create subtopic files)*
+
+### Cross-plan session structure (set 2026-08-21)
+Sessions across the four prerequisite plans + this integration plan are **project-driven**: all of it builds one shared app (the same "notes"/"tasks"-style CRUD example already referenced in the Express, MongoDB, and MEAN plans), at ~8-12 hrs/week. Log each session in the specific plan's own `progress.md` (per CLAUDE.md convention) — this table is just the cross-plan checkpoint tracker.
+
+| Phase | Plan weeks covered | What gets built | Status |
+|---|---|---|---|
+| 1. Backend Foundations | [Node.js](../../study-plans/Node.js/plan.md) W1-4 | Runtime fundamentals → first crude server (W3's practical build) for the shared app | Not started |
+| 2. Real API + Data Layer (interleaved with Phase 3's first half) | [Express](../../study-plans/Express/plan.md) W1-3, [MongoDB](../../study-plans/MongoDB/plan.md) W1-4 | Proper Express REST API (routing, validation, auth patterns, tests) wired to a real MongoDB schema for the app | Not started |
+| 3. Frontend Track | [Angular](../../study-plans/Angular/plan.md) W1-6 | Angular UI for the app — W1-3 built against mocked data *while Phase 2 is still in progress*; W4-6 (routing, signals/performance, testing) done once Phase 2's real API exists, then rewired to call it | Not started |
+| 4. Full-Stack Integration | [MEAN Stack](../../study-plans/mean-stack/plan.md) W1-2 | Auth (JWT/session) + CORS wiring, cross-stack tests, deployment, timed full-stack mock build | Not started |
+
+Interleaving Phase 2 and the first half of Phase 3 doesn't shorten total study time (same total hours either way) — it just means a visible working app shows up in stages instead of only at the very end. Rough total: ~171 hrs of content across all 5 plans ÷ 8-12 hrs/week ≈ 17-18 weeks end to end.

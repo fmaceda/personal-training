@@ -3,7 +3,7 @@
 **Created**: 2026-08-21
 **Target completion**: 2026-10-02
 **Current level** (1–5): ?
-**Hours/week available**: ?
+**Hours/week available**: 8-12 (set 2026-08-21)
 **Target role/company**: ?
 
 This is the **canonical, deep-dive Angular plan** for this repo. The [MEAN Stack plan](../../study-plans/mean-stack/plan.md) points here for its Angular weeks rather than duplicating this material — this plan stands on its own from fundamentals through advanced topics.
