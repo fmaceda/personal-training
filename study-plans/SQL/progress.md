@@ -68,6 +68,28 @@
 
 ---
 
+### [2026-08-21] Session 4
+**Duration**: ~35 min
+
+**Covered**:
+- Warm-up recall #1 (unprompted recheck of Session 3's fresh misconception): `HAVING` without the aggregate in `SELECT`, applied to a new "Reservations" scenario — correct on the first pass, no hints. Confirms the Session 3 item is genuinely retained, not just understood in the moment.
+- Warm-up recall #2 (`COUNT(*)` vs `COUNT(column)` / `LEFT JOIN` fan-out): given a colleague's claim that an unmatched `session_id` causes `COUNT(*)` to overcount after a `LEFT JOIN`, initially agreed with the (incorrect) claim and proposed fixes (`INNER JOIN`, `COUNT(sessions.id)`) that would have *undercounted* by dropping legitimate unmatched rows — a genuine misdiagnosis of "no match" vs. "multiple matches." Required direct correction: unmatched rows don't cause overcounting (each `page_views` row still produces exactly one output row); real fan-out overcounting comes from the right-side join key **not being unique** (multiple matches), fixed with `COUNT(DISTINCT left_table.id)`. User asked to leave this as an open gap rather than drill further today; self-reported clarity by wind-down, but not independently re-verified this session — see "To revisit."
+- Main work (Week 1 Easy problems): **User Activity for the Past 30 Days I** — first pass solved correctly but via an unnecessarily complex double-`GROUP BY` subquery with a redundant `HAVING COUNT(session_id) > 0`; simplified, after a nudge, directly to `COUNT(DISTINCT user_id)` in a single query — applying the warm-up #2 fix to a brand-new problem within the same session. **Not Boring Movies** — initial `description NOT LIKE '%boring%'` was too broad (substring match instead of exact equality; would have wrongly excluded a movie described as `"not boring"`); corrected to `description <> 'boring'` after being shown the concrete counterexample.
+
+**Problems solved**:
+| Problem | Difficulty | Result | Notes |
+|---|---|---|---|
+| User Activity for the Past 30 Days I (`COUNT(DISTINCT)`) | Easy | ✅ (self-simplified after a nudge) | First pass correct but overcomplicated (double `GROUP BY` + redundant `HAVING`); simplified to a single `COUNT(DISTINCT user_id)` query |
+| Not Boring Movies (exact match vs. substring `LIKE`) | Easy | ✅ (after 1 guided correction) | `NOT LIKE '%boring%'` was too broad; fixed to `description <> 'boring'` once shown the `"not boring"` counterexample |
+
+**Self-rating** (1–5): 5
+
+**Key takeaway**: `COUNT(DISTINCT ...)` is the direct fix for join fan-out, and applies just as well to a fresh problem as to the original join-overcounting scenario. Also: `LIKE '%text%'` and exact equality (`<>`/`=`) are not interchangeable — a substring match can silently exclude (or include) rows an exact-match requirement wouldn't.
+
+**To revisit**: The `LEFT JOIN` fan-out / "does an unmatched row overcount?" question — user asked to leave this as an open gap mid-session rather than drill it further; self-assessed as clear by wind-down, but that wasn't re-tested independently. Flag for an **unprompted** recheck next session before calling it resolved (same pattern as the `NOT IN`/`NULL` item, which took two sessions to fully close out). Week 1: 7 of 8-10 Easy problems now done; still need the "note a recurring join pitfall for `memory/patterns/`" task (partially addressed — see `memory/patterns/sql-aggregation-pitfalls.md` update).
+
+---
+
 ## Milestone Tracker
 | Milestone | Target Date | Done |
 |---|---|---|
@@ -82,3 +104,4 @@
 | 2026-08-07 | 0/2 on warm-up (both corrected during session) | Fan-out row inflation in `LEFT JOIN`; `NULL` comparison semantics (`UNKNOWN` truth value) |
 | 2026-08-13 | 1/2 strong, 1/2 needed 2 hints | Fan-out: resolved, generalizes well to multi-join scenarios. `NOT IN`/`NULL` poisoning: mechanism now correct, but took guided correction — flag for one more recheck |
 | 2026-08-21 | 2/2 warm-up, no hints | `NOT IN`/`NULL` poisoning: resolved — reproduced and generalized unprompted. `WHERE` vs `HAVING`: precise, unprompted. New (non-warm-up) misconception surfaced during problem-solving: assumed `HAVING`'s aggregate must appear in `SELECT` — corrected same session |
+| 2026-08-21 (Session 4) | 1/2 strong, 1/2 needed direct correction | `HAVING` w/o aggregate in `SELECT`: resolved — retained unprompted on a fresh scenario. `LEFT JOIN` fan-out / unmatched-row overcount claim: genuine misdiagnosis, required direct correction — flagged as an open gap for next session's recheck |

@@ -8,7 +8,7 @@
 
 | Topic | Started | Target | % Complete | Last Session | Status |
 |---|---|---|---|---|---|
-| SQL | 2026-08-07 | 2026-09-04 | ~30% (Week 1: 5/8-10 Easy problems done) | 2026-08-21 | In Progress |
+| SQL | 2026-08-07 | 2026-09-04 | ~40% (Week 1: 7/8-10 Easy problems done) | 2026-08-21 | In Progress |
 | System Design | 2026-08-12 | 2026-09-16 | ~40% (Week 2/5 complete) | 2026-08-14 | In Progress |
 | React | 2026-08-13 | 2026-09-10 | 0% | — | Not started |
 | Node.js | 2026-08-13 | 2026-09-10 | 0% | — | Not started |
@@ -27,10 +27,10 @@
 
 | Difficulty | Count | This Week |
 |---|---|---|
-| Easy | 3 | 2 |
+| Easy | 5 | 4 |
 | Medium | 1 | 0 |
 | Hard | 0 | 0 |
-| **Total** | **4** | **2** |
+| **Total** | **6** | **4** |
 
 ---
 
@@ -50,7 +50,7 @@
 | Concept | First flagged | Times flagged | Memory file |
 |---|---|---|---|
 | Caching strategy vs. concurrency control conflation (no cache strategy prevents write-write races; needs DB-level locking/transactions) | 2026-08-14 | 1 | — |
-| `HAVING` assumed to require its aggregate in `SELECT` | 2026-08-21 | 1 | — |
+| `LEFT JOIN` fan-out — conflates "unmatched row" with "overcounting" (real fan-out risk is non-unique matches, not missing ones) | 2026-08-21 | 1 | [sql-aggregation-pitfalls.md](../memory/patterns/sql-aggregation-pitfalls.md) |
 
 ---
 

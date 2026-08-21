@@ -96,6 +96,29 @@ GROUP BY c.name;
 
 ---
 
+## `LEFT JOIN` Fan-Out: "No Match" vs. "Multiple Matches"
+
+Easy to conflate these two, but they have opposite effects on `COUNT(*)`:
+
+- **No match** (the right side has zero matching rows): the left row still produces **exactly one** output row, with `NULL`s for the right table's columns. This does **not** cause overcounting — `COUNT(*)` still correctly reflects the true number of left-side rows.
+- **Multiple matches** (the right side's join key isn't unique, so more than one row matches): the left row is duplicated once per match. **This** is what causes `COUNT(*)` to overcount.
+
+```sql
+-- If sessions.id is unique, this is fine — every page_views row produces exactly
+-- one output row (matched or not), so COUNT(*) is NOT overcounting here:
+SELECT COUNT(*) FROM page_views LEFT JOIN sessions ON page_views.session_id = sessions.id;
+
+-- Overcounting only shows up if the join key on the right ISN'T unique,
+-- so one page_views row can match multiple rows and get duplicated:
+SELECT COUNT(*) FROM page_views LEFT JOIN session_tags ON page_views.session_id = session_tags.session_id;
+-- Fix: count the left table's own identifier as DISTINCT, not COUNT(*)
+SELECT COUNT(DISTINCT page_views.id) FROM page_views LEFT JOIN session_tags ON page_views.session_id = session_tags.session_id;
+```
+
+**Don't "fix" a suspected overcount by switching to `INNER JOIN` or by `COUNT`-ing a right-table column** — both silently drop the legitimately-unmatched rows instead, undercounting whatever the left table's true total actually is. Reach for `COUNT(DISTINCT left_table.id)` when the real problem is fan-out from a non-unique match.
+
+---
+
 ## Common Mistakes
 - Trying to filter an aggregate with `WHERE` instead of `HAVING`
 - Assuming `HAVING` requires its aggregate to be in the `SELECT` list (it doesn't)
