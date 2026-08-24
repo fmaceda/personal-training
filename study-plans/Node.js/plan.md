@@ -1,9 +1,9 @@
 # Study Plan: Node.js
 
-**Created**: 2026-08-13
-**Target completion**: 2026-09-10
-**Current level** (1–5): ?
-**Hours/week available**: 8-12 (set 2026-08-21)
+**Created**: 2026-08-13<br>
+**Target completion**: 2026-09-10<br>
+**Current level** (1–5): ?<br>
+**Hours/week available**: 8-12 (set 2026-08-21)<br>
 **Target role/company**: ? (general SWE interviews with a backend/Node.js component)
 
 **Note**: This plan overlaps in time with the active [React plan](../React/plan.md) (2026-08-13 → 2026-09-10). Running both concurrently is fine — they share JS-language fundamentals (closures, `this`, the event loop) — but be realistic about weekly hours split across both.
