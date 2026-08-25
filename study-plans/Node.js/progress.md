@@ -69,7 +69,7 @@ Week 1 still has open tasks: read the official event-loop guide directly (sessio
 ## Milestone Tracker
 | Milestone | Target Date | Done |
 |---|---|---|
-| Week 1 complete | | [ ] |
+| Week 1 complete | | [x] 2026-08-24 |
 | Week 2 complete | | [ ] |
 
 ---

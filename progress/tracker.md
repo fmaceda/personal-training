@@ -11,7 +11,7 @@
 | SQL | 2026-08-07 | 2026-09-04 | ~50% (Week 1/4 complete) | 2026-08-21 | In Progress |
 | System Design | 2026-08-12 | 2026-09-16 | ~40% (Week 2/5 complete) | 2026-08-14 | In Progress |
 | React | 2026-08-13 | 2026-09-10 | 0% | — | Not started |
-| Node.js | 2026-08-13 | 2026-09-10 | ~25% (Week 1 nearly complete — only the official event-loop guide reading left) | 2026-08-24 | In Progress |
+| Node.js | 2026-08-13 | 2026-09-10 | ~25% (Week 1/4 complete) | 2026-08-24 | In Progress |
 | databases | 2026-08-13 | 2026-09-10 | 0% | — | Not started |
 | Cloud Computing | 2026-08-20 | 2026-09-24* | 0% | — | Not started |
 | AWS | 2026-08-20 | 2026-09-24* | 0% | — | Not started |

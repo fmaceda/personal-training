@@ -60,12 +60,12 @@ Check `memory/index.md` — these should be understood before starting:
 ### Week 1: Runtime Fundamentals & Async Patterns
 **Goal**: Deep, articulate grasp of the event loop, the call stack, and how async code actually executes — plus fluency with modern async patterns and their pitfalls.
 **Tasks**:
-- [ ] Read: official event-loop guide (phases, `libuv`, `process.nextTick` vs. Promise microtasks vs. `setImmediate`/`setTimeout`)
-- [ ] Practice: predict output order for 5-10 tricky snippets mixing `setTimeout`, `setImmediate`, `process.nextTick`, and Promises; verify by running them
-- [ ] Read/Watch: callbacks → Promises → `async`/`await` evolution; error-first callback convention
-- [ ] Practice: write a function with deliberate unhandled-rejection and callback-hell bugs, then refactor to clean `async`/`await` with proper error handling
-- [ ] Practice: implement concurrency control — `Promise.all` vs. `allSettled` vs. `race`, and a simple "limit N concurrent" helper (mini semaphore/queue)
-- [ ] Review: [Problem-Solving Framework](../../memory/concepts/problem-solving-framework.md) — apply it when scoping the concurrency-limiter exercise
+- [x] Read: official event-loop guide (phases, `libuv`, `process.nextTick` vs. Promise microtasks vs. `setImmediate`/`setTimeout`) — done 2026-08-24 (Session 2)
+- [x] Practice: predict output order for 5-10 tricky snippets mixing `setTimeout`, `setImmediate`, `process.nextTick`, and Promises; verify by running them — 6 done across Sessions 1-2, all verified against live `node` runs
+- [x] Read/Watch: callbacks → Promises → `async`/`await` evolution; error-first callback convention — covered via Session 1's callback-hell refactor exercise
+- [x] Practice: write a function with deliberate unhandled-rejection and callback-hell bugs, then refactor to clean `async`/`await` with proper error handling — done Session 1
+- [x] Practice: implement concurrency control — `Promise.all` vs. `allSettled` vs. `race`, and a simple "limit N concurrent" helper (mini semaphore/queue) — done Session 1 (`runWithLimit`)
+- [ ] Review: [Problem-Solving Framework](../../memory/concepts/problem-solving-framework.md) — apply it when scoping the concurrency-limiter exercise — **carried over, not blocking**: the concurrency-limiter itself is done, but this specific framework wasn't explicitly walked through during scoping; worth a quick pass before Week 3's timed builds where it matters more directly
 
 **Checkpoint**: Can I explain, without notes, the event loop phases and microtask/macrotask ordering, and correctly predict the output order of an unfamiliar mixed-async snippet?
 
