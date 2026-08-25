@@ -36,6 +36,36 @@ Week 1 still has open tasks: read the official event-loop guide directly (sessio
 
 ---
 
+### [2026-08-24] Session 2
+**Duration**: ~45 min (same-day continuation of Session 1)
+
+**Covered**:
+- Warm-up recheck (unprompted, fresh scenarios — not repeats of Session 1's exact examples) on both items flagged for retention-check:
+  - `try`/`catch` around a non-awaited `.then()` chain: correctly identified the `catch` block can never fire (try/catch only guards sync execution) and gave the right fix (`.then().catch()` or `await` inside `try`/`catch`) — no hints needed.
+  - Busy-wait/deadlock concurrency bug, new scenario (`while (active >= maxActive) {}` polling loop in a `forEach`-based queue): correctly explained the loop never yields, the call stack is never empty, so the `.then()` callback that decrements `active` never runs — genuine hang. Confirms real retention, not just recall of the prior session's specific trace.
+- 4 escalating async-ordering snippet-prediction exercises (bringing Week 1's total to 6 of the plan's 5–10 target):
+  1. Mixed `setTimeout`/`setImmediate`/`nextTick`/Promise at top level — fully correct on `nextTick` → Promise ordering; initially misstated the event-loop phase order (claimed check precedes timers — backwards) but, when asked to re-derive it, correctly identified the real reason `setImmediate` often prints before `setTimeout(fn,0)` at the top level: a timing race on whether the ~1ms clamp has elapsed by the time the loop re-reaches the timers phase, not phase order — and correctly explained why the same race doesn't exist when both are scheduled inside an I/O (poll-phase) callback.
+  2. `async function` sync-prefix + nextTick + Promise: one slip — grouped `console.log('F')` with the "call stack" bucket ahead of `foo()`'s synchronous `console.log('B')`, i.e. missed that an async function body runs synchronously up to its first `await`. Self-corrected immediately and fully once asked to trace strict line-by-line sync order.
+  3. Nested `nextTick`-inside-`.then()` with chained `.then()`s: this is where a real, if brief, misconception surfaced — **on my (Claude's) side**, not the learner's. I incorrectly told the learner Node checks the `nextTick` queue after *every individual* microtask; empirically verified against a live `node` run that this is wrong — Node drains the *entire* microtask queue to exhaustion (including newly-chained microtasks added mid-drain) before rechecking `nextTick`, only alternating at the boundary between full drains. The learner's original, unprompted answer (`1,9,7,4,8,6,5,2,3`) was correct all along; I introduced the error via a wrong stated rule and corrected it after empirical verification. Logged here so neither of us re-internalizes the wrong version.
+  4. `nextTick`-inside-`nextTick` + Promise executor timing + `setTimeout` calling an `async function`: fully correct on first attempt, including correctly applying the *corrected* nextTick-queue-drains-fully-including-newly-added rule from snippet 3 (`nextTick 1` → `nextTick 2` both before `promise then`) — verified against a live `node` run, exact match.
+
+**Problems solved**:
+| Problem | Difficulty | Result | Notes |
+|---|---|---|---|
+| Unprompted recheck: `try`/`catch` vs. non-awaited `.then()` (new scenario) | Easy/Med | ✅ no hints | Confirms retention from Session 1 |
+| Unprompted recheck: busy-wait/deadlock concurrency bug (new scenario) | Hard | ✅ no hints | Confirms retention from Session 1 — the harder of the two flagged items, held up under a genuinely different scenario |
+| 4 async-ordering snippet predictions (escalating difficulty) | Med → Hard | ✅ (2 minor self-corrected slips, 1 correction was on Claude's side) | See notes above per snippet |
+
+**Self-rating** (1–5): 5
+
+**Key takeaway**: The precise granularity of Node's tick/microtask interleaving — `process.nextTick()` gets priority only at the *boundary* between full microtask-queue drains, not preemptively between individual microtasks; a `nextTick` scheduled from inside a `.then()` callback has to wait for that entire in-progress microtask drain (including anything newly chained onto it) to finish first. Also reinforced: an `async function`'s body runs synchronously up to its first `await`, and `setImmediate` vs. `setTimeout(fn,0)` ordering at the top level of a script is a genuine timing race (non-deterministic), not a fixed phase-order fact — it's only deterministic when both are scheduled from inside an I/O (poll-phase) callback.
+
+**To revisit**:
+- Both Session 1 flagged items are now confirmed retained — no further scheduled recheck needed unless a future session surfaces a gap.
+- Week 1's official event-loop guide reading is still outstanding (reading task, better done outside a chat session) — do before formally closing out Week 1.
+
+---
+
 ## Milestone Tracker
 | Milestone | Target Date | Done |
 |---|---|---|
@@ -48,3 +78,4 @@ Week 1 still has open tasks: read the official event-loop guide directly (sessio
 | Date | Score | Weak areas flagged |
 |---|---|---|
 | 2026-08-24 | Warm-up 2/2, no hints | Event loop phases / `nextTick` vs. Promise microtask queue: no prior familiarity, explained then verified correct (1 terminology slip). `Promise.all`/`allSettled`: swapped initially, corrected cleanly on first recheck. Busy-wait/deadlock concurrency bug: required full explanation + trace — flagged for unprompted recheck next session. `try`/`catch` vs. `.then()`/`.catch()`: self-corrected via guided question — flagged for unprompted recheck next session |
+| 2026-08-24 (Session 2) | Warm-up recheck 2/2 no hints; 4/4 ordering snippets correct (2 minor self-corrected slips) | Both Session-1-flagged items now confirmed retained (unprompted, fresh scenarios). New (minor): event-loop phase order momentarily misstated, self-corrected via guided question. New (minor): async-function-body-runs-sync-until-first-`await` momentarily missed, self-corrected immediately. Noted for the record, not the learner: Claude briefly mis-stated nextTick/microtask drain granularity, caught and corrected via live `node` verification before it propagated further |
