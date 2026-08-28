@@ -1,6 +1,6 @@
 # Progress Dashboard
 
-**Last updated**: 2026-08-24
+**Last updated**: 2026-08-28
 
 ---
 
@@ -11,7 +11,7 @@
 | SQL | 2026-08-07 | 2026-09-04 | ~50% (Week 1/4 complete) | 2026-08-21 | In Progress |
 | System Design | 2026-08-12 | 2026-09-16 | ~40% (Week 2/5 complete) | 2026-08-14 | In Progress |
 | React | 2026-08-13 | 2026-09-10 | 0% | — | Not started |
-| Node.js | 2026-08-13 | 2026-09-10 | ~25% (Week 1/4 complete) | 2026-08-24 | In Progress |
+| Node.js | 2026-08-13 | 2026-09-10 | ~40% (Week 1 complete, Week 2 nearly complete) | 2026-08-28 | In Progress |
 | databases | 2026-08-13 | 2026-09-10 | 0% | — | Not started |
 | Cloud Computing | 2026-08-20 | 2026-09-24* | 0% | — | Not started |
 | AWS | 2026-08-20 | 2026-09-24* | 0% | — | Not started |
@@ -50,6 +50,7 @@
 | Concept | First flagged | Times flagged | Memory file |
 |---|---|---|---|
 | Caching strategy vs. concurrency control conflation (no cache strategy prevents write-write races; needs DB-level locking/transactions) | 2026-08-14 | 1 | — |
+| Defaulting to the permissive/inclusive reading of a restrictive-by-design mechanism (seen 2x in one session on CJS/ESM `exports` interop — guessed the more inclusive interpretation both times, actual behavior was the stricter allowlist-style one) | 2026-08-28 | 1 (session) | — |
 
 ---
 

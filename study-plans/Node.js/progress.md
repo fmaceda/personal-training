@@ -66,11 +66,55 @@ Week 1 still has open tasks: read the official event-loop guide directly (sessio
 
 ---
 
+### [2026-08-28] Session 3 — Week 1 closed out; Week 2 (Modules, Core APIs & Streams) underway
+**Duration**: Long session — covered module semantics, `fs`/`Buffer`/`EventEmitter`, and streams/backpressure with two hands-on builds
+
+**Covered**:
+- **Week 1 closeout**: read the official event-loop guide directly; clarified that the "1. pending callbacks ... 6. timers" ordering in the docs is the *same cycle* as "timers first," just enumerated from a different starting point in a loop — no actual contradiction, adjacency is what matters. Also explained *why* `setImmediate` beats `setTimeout(fn,0)` inside an I/O callback specifically (poll → check → close → back to timers, no timing race) vs. the top-level case (genuine race). Week 1 marked complete.
+- **Warm-up recheck** (fresh scenarios) on last session's corrected nextTick/microtask-drain rule and the I/O-cycle guarantee: nextTick snippet initially answered wrong (reverted to the pre-correction "nextTick has priority over any pending microtask" framing) — corrected via guided re-trace, landed on the right answer (`A, D, C, B`) with correct reasoning. I/O-cycle question (moving `setImmediate`/`setTimeout` to top level) answered correctly and precisely on first attempt.
+- **CommonJS vs. ES Modules**: `require` (sync, dynamic/conditional) vs. static `import` (hoisted, top-level-only) — correct, plus learned dynamic `import()` as ESM's conditional-loading equivalent.
+- **CJS→ESM interop — two inverted guesses, both corrected via live empirical `node` runs, not just explanation**:
+  1. Guessed `module.exports = computeExports()` (computed) would allow named imports while `module.exports.foo = 1; if (cond) module.exports.bar = 2` (conditional property assignment) wouldn't. Actual behavior is the reverse — verified live: computed/opaque assignment breaks named imports (falls back to default-export-only), while textually-matchable property-assignment patterns (even inside conditionals) are picked up by Node's static `cjs-module-lexer` scan. Mechanism: it's a *syntactic* scan of source text, not a runtime value inspection.
+  2. Guessed `exports: {"."​: ...}` would act as a wildcard covering all subpaths (e.g. `require('my-lib/package.json')`). Verified live: `"."` matches *only* the exact bare specifier; every subpath needs its own explicit entry (or an explicit wildcard pattern like `"./utils/*"`), or it throws `ERR_PACKAGE_PATH_NOT_EXPORTED` even for files that physically exist. Flagged the *general pattern* (assuming the permissive/inclusive interpretation of `exports` semantics, when Node's actual design is a deliberate, restrictive allowlist) as worth keeping in mind going forward, more than either specific fact.
+- **`package.json` fields & semver**: correctly named `type`, `dependencies`/`devDependencies`, `scripts`; needed a nudge toward the `exports` field for subpath resolution (see above). Semver `^`/`~` ranges (`^2.3.1` allows `2.3.5`/`2.4.0` not `3.0.0`; `~2.3.1` allows only `2.3.x`) answered correctly and precisely on request.
+- **`fs` sync vs. async**: initial answer over-generalized ("never a legitimate use case" for sync `fs`) — corrected via guided questions to the two real exceptions: pre-listen startup/config-loading code, and one-off CLI/build scripts with no concurrent event-loop work to protect.
+- **`Buffer`**: initial description conflated "what Buffer is" with "how streams use buffers" (data-in-motion framing). Corrected to the core definition — fixed-length raw binary data (subclass of `Uint8Array`), no character encoding, vs. a JS array's dynamic/boxed-value overhead and a string's UTF-16 text semantics.
+- **`EventEmitter` / `MaxListenersExceededWarning`**: genuine knowledge gap, explained directly (heuristic default-10 warning, not a functional limit; real bug it flags is listeners accumulating because `.on()` runs repeatedly in some code path without a matching removal).
+- **Practical build 1 — EventEmitter pub/sub with deliberate leak-and-fix** (Week 2 task): built a small `EventsHandler` wrapper; first draft had two straightforward bugs (`this.events` initialized as `{}` but `.push()`'d, and calling `.emit()` directly on the wrapper instead of `.publishMessage()`) caught via running the code. Once fixed, deliberately nested `subscribeToEvent` inside the same loop as `publishMessage`, correctly predicted *and explained* why output came out as 210 lines instead of 20 (triangular-number listener accumulation, 1+2+...+20), reproduced the real `MaxListenersExceededWarning` (fired at the 11th listener, matching Node's default), then fixed it correctly by separating "subscribe once" from "publish per iteration." Verified: exactly 20 output lines, no warning.
+- **Streams**: `Duplex` (independent read/write channels) vs. `Transform` (coupled — output derived from input) was a genuine gap, explained directly. Backpressure question answered with the right core instinct (writable-side resource exhaustion) but needed the precise mechanism filled in (`highWaterMark`, `.write()`'s boolean return, `'drain'` event, and why `pipeline()` > manual `.pipe()` chaining for error propagation/cleanup).
+- **Practical build 2 — stream-based file processor** (Week 2 task): built a custom `Transform` (`LineNumberer`) prefixing each line with a line number, using `_leftover` buffering across chunks. First version passed on a normal read but **failed under deliberate stress-testing** (forced `highWaterMark: 8`, then `3`, to guarantee lines split across multiple chunks) — surfaced a real bug: `_transform` unconditionally appended `+ "\n"` and pushed even when a chunk contained no complete line (`lines` empty after `.pop()`), injecting spurious blank lines. Correctly root-caused after two guided questions (first answer said "one incomplete record," corrected to "zero elements in `lines`"), fixed with a `lines.length > 0` guard, and re-verified clean with 3-byte chunks — 4 lines in, 4 lines out, no blank lines.
+- **Live backpressure demo**: built a `SlowWritable` (artificial 50ms per-write delay) with a small `highWaterMark` and watched `.write()` return `false` and `'drain'` fire in real output, not just in theory. Teach-back follow-up (would ignoring backpressure crash *this specific* 10KB demo) initially answered too generally ("total size vs. resources") — refined to the correct framing: it's not a fixed size-vs-resources comparison, it's whether a production/consumption rate mismatch is *sustained* over a large-or-unbounded stream (multi-GB file, live feed) rather than a small, bounded burst.
+
+**Problems solved**:
+| Problem | Difficulty | Result | Notes |
+|---|---|---|---|
+| Warm-up recheck: nextTick/microtask drain granularity (new scenario) | Hard | ⚠️ (one guided re-trace needed) | Reverted briefly to the pre-correction framing, then corrected cleanly |
+| Warm-up recheck: I/O-cycle setImmediate/setTimeout at top level | Med | ✅ no hints | |
+| CJS→ESM named-export interop (computed vs. conditional-property patterns) | Hard | ⚠️ (guess inverted, corrected via 2 live `node` verifications) | General pattern flagged: assumes the permissive reading of `exports` semantics over the actual restrictive/allowlist design |
+| `exports` field subpath/wildcard behavior (`"."` scope) | Med | ⚠️ (guess inverted, corrected via live verification) | Same general pattern as above |
+| `fs` sync vs. async legitimate use cases | Easy/Med | ⚠️ (guided correction from absolute "never") | |
+| `Buffer` core definition vs. its use in streaming | Med | ⚠️ (guided correction) | |
+| `EventEmitter` pub/sub build + deliberate leak diagnosis + fix | Med/Hard | ✅ (2 minor bugs self-fixed via running code, then correctly diagnosed and fixed the deliberate leak) | Correct triangular-number reasoning (210 = 1+...+20) |
+| Stream-based file processor (`Transform` + `_leftover` line buffering) | Hard | ✅ (real bug found via stress-testing, correctly root-caused after 1 guided nudge, fixed, verified) | Good instinct to push chunk size down as a stress test |
+| Live backpressure demo + teach-back on when it actually matters | Med | ⚠️ (teach-back needed refinement) | Refined from "size vs. resources" to "sustained rate mismatch on large/unbounded streams" |
+
+**Self-rating** (1–5): 5
+
+**Key takeaway**: Two big ones today. First, Node's CJS/ESM interop and the `exports` field are both built on *static, syntactic analysis* rather than runtime behavior — and the recurring instinct to correct was reaching for the more permissive/inclusive interpretation when Node's actual design leans deliberately restrictive (explicit allowlists, pattern-matched source text, not "does this eventually produce the right value"). Second, stress-testing stream code with artificially tiny chunk sizes is a genuinely powerful technique — the line-numberer bug (spurious blank lines) would never have surfaced on a normal-sized test file, only once chunk boundaries were forced to fall in the middle of lines.
+
+**To revisit**:
+- The "permissive-interpretation" instinct on CJS/ESM interop and `exports` semantics — worth a fresh, different scenario next time to see if it's specific to those two facts or a more general pattern.
+- Nothing carried over from the nextTick warm-up miss — one guided re-trace and it was solid again; not flagging for a dedicated recheck.
+
+Week 2 still open: the `path` module (untouched today), and the Week 2 drill — teach-back on raw `http` vs. framework abstractions and where streams fit into the HTTP request/response cycle.
+
+---
+
 ## Milestone Tracker
 | Milestone | Target Date | Done |
 |---|---|---|
 | Week 1 complete | | [x] 2026-08-24 |
-| Week 2 complete | | [ ] |
+| Week 2 complete | | [ ] (nearly — only `path` module + http/streams drill left, see 2026-08-28 log) |
 
 ---
 
@@ -79,3 +123,4 @@ Week 1 still has open tasks: read the official event-loop guide directly (sessio
 |---|---|---|
 | 2026-08-24 | Warm-up 2/2, no hints | Event loop phases / `nextTick` vs. Promise microtask queue: no prior familiarity, explained then verified correct (1 terminology slip). `Promise.all`/`allSettled`: swapped initially, corrected cleanly on first recheck. Busy-wait/deadlock concurrency bug: required full explanation + trace — flagged for unprompted recheck next session. `try`/`catch` vs. `.then()`/`.catch()`: self-corrected via guided question — flagged for unprompted recheck next session |
 | 2026-08-24 (Session 2) | Warm-up recheck 2/2 no hints; 4/4 ordering snippets correct (2 minor self-corrected slips) | Both Session-1-flagged items now confirmed retained (unprompted, fresh scenarios). New (minor): event-loop phase order momentarily misstated, self-corrected via guided question. New (minor): async-function-body-runs-sync-until-first-`await` momentarily missed, self-corrected immediately. Noted for the record, not the learner: Claude briefly mis-stated nextTick/microtask drain granularity, caught and corrected via live `node` verification before it propagated further |
+| 2026-08-28 (Session 3) | Warm-up 1/2 no hints (nextTick recheck needed 1 guided re-trace); module/core-API/streams content mostly ⚠️ (corrected via guided questions or live verification) rather than ✅ cold | Recurring pattern flagged: CJS/ESM interop and `exports`-field guesses both defaulted to the more permissive/inclusive reading of the semantics, when Node's actual design is deliberately restrictive (static syntactic allowlists). `fs` sync-usage and `Buffer` definition both started as over-generalized/conflated, corrected via guided questions. Both practical builds (EventEmitter leak fix, stream line-processor) succeeded with correct root-cause diagnosis once bugs surfaced through actually running the code |

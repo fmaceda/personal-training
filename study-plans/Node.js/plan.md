@@ -74,12 +74,12 @@ Check `memory/index.md` — these should be understood before starting:
 ### Week 2: Modules, Core APIs & Streams
 **Goal**: Comfortable with module systems and `package.json`, and fluent with the core APIs most likely to come up — especially streams and `EventEmitter`.
 **Tasks**:
-- [ ] Read: CommonJS vs. ES Modules semantics, `require` vs. `import` interop pitfalls, key `package.json` fields, semver basics
-- [ ] Read: `fs` (sync/async/promises variants), `path`, `buffer`, `events` (`EventEmitter`) docs
-- [ ] Read: streams docs — readable/writable/duplex/transform, and backpressure specifically
-- [ ] Practice: build a stream-based file processor (e.g., read a large file, transform lines, write output) and explain backpressure handling
-- [ ] Practice: build an `EventEmitter`-based pub/sub utility; deliberately create and then fix a listener-leak bug (`MaxListenersExceededWarning`)
-- [ ] Drill: teach-back — explain the difference between `http` raw usage and framework abstractions, and where streams fit into an HTTP request/response cycle
+- [x] Read: CommonJS vs. ES Modules semantics, `require` vs. `import` interop pitfalls, key `package.json` fields, semver basics — done 2026-08-28 (Session 3), including the `exports` field and its static-analysis-based interop behavior
+- [x] Read: `fs` (sync/async/promises variants), `buffer`, `events` (`EventEmitter`) docs — done 2026-08-28; **`path` still not covered — carry to next session**
+- [x] Read: streams docs — readable/writable/duplex/transform, and backpressure specifically — done 2026-08-28
+- [x] Practice: build a stream-based file processor (e.g., read a large file, transform lines, write output) and explain backpressure handling — done 2026-08-28 (`LineNumberer` Transform + live backpressure demo)
+- [x] Practice: build an `EventEmitter`-based pub/sub utility; deliberately create and then fix a listener-leak bug (`MaxListenersExceededWarning`) — done 2026-08-28
+- [ ] Drill: teach-back — explain the difference between `http` raw usage and framework abstractions, and where streams fit into an HTTP request/response cycle — **carried over to next session**
 
 **Checkpoint**: Can I build a working stream-based utility from a verbal spec, correctly handle backpressure, and explain an `EventEmitter` memory-leak scenario and its fix?
 
