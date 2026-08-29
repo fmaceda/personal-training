@@ -110,11 +110,49 @@ Week 2 still open: the `path` module (untouched today), and the Week 2 drill —
 
 ---
 
+### [2026-08-28] Session 4 — Week 2 closed out (`path` module + http/streams drill)
+**Duration**: ~30-40 min (same-day continuation of Session 3)
+
+**Covered**:
+- **Warm-up recheck** (fresh scenarios) on Session 3's two flagged items:
+  - `exports` field allowlist behavior, new scenario (nested subpath not covered by a parent entry): correct and precise on first attempt, including the fix (explicit entry or wildcard pattern). Confirms the "permissive-interpretation" slip from Session 3 was resolved, not just recalled for that one example.
+  - EventEmitter leak general takeaway (where `.on()` should live relative to a loop calling `.emit()`): correct, no hints — "move `.on()` outside the loop, ensure it only runs once."
+- **`path` module** (previously untouched, carried over from Session 3):
+  - `__dirname` misconception corrected: initially described as *relative* to the script; actual behavior is an *absolute* path fixed to the file's location (CommonJS-only; ESM needs `import.meta.url` + `fileURLToPath`). Distinguished from `process.cwd()` (the launching directory, can change via `process.chdir()`) — landed the practical implication (bare relative paths like `fs.readFile('./config.json')` resolve against cwd, not script location, so `path.join(__dirname, ...)` is the portable fix) without needing a recheck.
+  - `path.join` vs `path.resolve`: two-step correction needed. First pass, correctly predicted `resolve`'s right-to-left/absolute-path behavior conceptually but used the wrong cwd base and left the `../` unresolved; also didn't realize `join` normalizes `.`/`..` segments (assumed pure string concatenation). Second attempt after a guided nudge: `resolve` fully correct (`/home/fmaceda/project/foo/baz`); `join` reasoning correct (`bar/../baz` → `baz`) but added a spurious leading `./` not present in Node's actual output — verified live (`foo\baz` on this Windows shell, i.e. `foo/baz` POSIX-equivalent, no `./` prefix).
+  - `path.extname` and `path.parse`: genuine knowledge gap (no prior familiarity), explained directly and verified live. Immediate correct recall on the one-sentence rule for `extname` ("last dot to the end of the filename" — i.e., it doesn't understand compound extensions like `.tar.gz`, only ever returns `.gz`).
+- **Week 2 drill — raw `http` vs. framework abstractions, streams in the request/response cycle**:
+  - What raw `http` leaves manual (routing, body parsing, middleware chaining, error-handling middleware) vs. what Express/Fastify provide: correct core answer unprompted, filled in with more specifics (static files, cookies/sessions, content negotiation).
+  - `req`/`res` as stream types: correctly identified `req` as Readable, `res` as Writable, with correct reasoning (reading incoming data vs. writing the response) — no hints. Named the underlying classes (`http.IncomingMessage`, `http.ServerResponse`) as a precision add-on.
+  - Large-file-serving scenario (`fs.readFile` + `res.end(buffer)` vs. `fs.createReadStream().pipe(res)`): correctly identified the resource-usage risk and backpressure as the two benefits of piping, unprompted. Sharpened with one nuance not yet mentioned — the rate-mismatch problem exists even for a *single* slow client, not just under concurrency — and connected `.pipe()`'s automatic behavior explicitly back to the `write()`-return-value / `'drain'`-event mechanism from the Session 3 `SlowWritable` demo, rather than treating it as new magic.
+
+**Problems solved**:
+| Problem | Difficulty | Result | Notes |
+|---|---|---|---|
+| Warm-up recheck: `exports` allowlist, new nested-subpath scenario | Med | ✅ no hints | Confirms Session 3's flagged permissive-interpretation slip is resolved |
+| Warm-up recheck: EventEmitter `.on()`-in-loop general rule | Easy | ✅ no hints | |
+| `__dirname` vs. `process.cwd()` | Easy/Med | ⚠️ (`__dirname` misconception corrected: absolute, not relative) | Landed the practical implication (portable paths via `path.join(__dirname, ...)`) without a recheck |
+| `path.join` vs. `path.resolve` prediction exercise | Med | ⚠️ (2 attempts — wrong cwd base + unresolved `../` on `resolve`, missed `join`'s normalization on 1st try; 2nd try fully correct on `resolve`, minor spurious `./` on `join`) | Verified live against `node` |
+| `path.extname` / `path.parse` | Easy | ✅ (explained directly — genuine gap, not a guess) | Correct one-sentence recall on the "last dot" rule immediately after |
+| Raw `http` vs. framework abstractions teach-back | Med | ✅ no hints | Correct core list unprompted (routing, body parsing, middleware, error handling) |
+| `req`/`res` as Readable/Writable streams | Med | ✅ no hints | |
+| Large-file streaming + backpressure scenario (`readFile`+`end` vs. `createReadStream`+`pipe`) | Med/Hard | ✅ no hints, refined with added nuance | Correctly named both resource-usage and backpressure benefits unprompted; single-slow-client framing and `pipe()`'s internal mechanism added as depth, not correction |
+
+**Self-rating** (1–5): 4
+
+**Key takeaway**: `path.join`/`path.resolve` both normalize `.`/`..` segments — the real difference is `resolve` guarantees an absolute result (right-to-left, prepending `process.cwd()` if nothing else is absolute) while `join` just glues and normalizes without forcing absoluteness. Also solidified: `req`/`res` being Readable/Writable streams isn't trivia — it's *why* frameworks need body-parsing middleware at all, and `.pipe()`'s backpressure handling for a large file response is the exact same `write()`-return/`'drain'` mechanism from the manual `SlowWritable` demo, just automated — the rate-mismatch problem it solves applies even to a single slow client, not only concurrent load.
+
+**To revisit**: Nothing new flagged for dedicated recheck — the `__dirname`/`join` slips resolved within the same exchange (1 guided nudge each), not full-explanation-required gaps. Week 2 is now fully closed out.
+
+Week 3 (Building Servers/APIs & Practical Coding) starts next session: raw `http` REST API build, then the same API rebuilt in Express/Fastify with middleware, then timed builds (rate limiter, debounced file watcher, in-memory cache with eviction).
+
+---
+
 ## Milestone Tracker
 | Milestone | Target Date | Done |
 |---|---|---|
 | Week 1 complete | | [x] 2026-08-24 |
-| Week 2 complete | | [ ] (nearly — only `path` module + http/streams drill left, see 2026-08-28 log) |
+| Week 2 complete | | [x] 2026-08-28 |
 
 ---
 
@@ -124,3 +162,4 @@ Week 2 still open: the `path` module (untouched today), and the Week 2 drill —
 | 2026-08-24 | Warm-up 2/2, no hints | Event loop phases / `nextTick` vs. Promise microtask queue: no prior familiarity, explained then verified correct (1 terminology slip). `Promise.all`/`allSettled`: swapped initially, corrected cleanly on first recheck. Busy-wait/deadlock concurrency bug: required full explanation + trace — flagged for unprompted recheck next session. `try`/`catch` vs. `.then()`/`.catch()`: self-corrected via guided question — flagged for unprompted recheck next session |
 | 2026-08-24 (Session 2) | Warm-up recheck 2/2 no hints; 4/4 ordering snippets correct (2 minor self-corrected slips) | Both Session-1-flagged items now confirmed retained (unprompted, fresh scenarios). New (minor): event-loop phase order momentarily misstated, self-corrected via guided question. New (minor): async-function-body-runs-sync-until-first-`await` momentarily missed, self-corrected immediately. Noted for the record, not the learner: Claude briefly mis-stated nextTick/microtask drain granularity, caught and corrected via live `node` verification before it propagated further |
 | 2026-08-28 (Session 3) | Warm-up 1/2 no hints (nextTick recheck needed 1 guided re-trace); module/core-API/streams content mostly ⚠️ (corrected via guided questions or live verification) rather than ✅ cold | Recurring pattern flagged: CJS/ESM interop and `exports`-field guesses both defaulted to the more permissive/inclusive reading of the semantics, when Node's actual design is deliberately restrictive (static syntactic allowlists). `fs` sync-usage and `Buffer` definition both started as over-generalized/conflated, corrected via guided questions. Both practical builds (EventEmitter leak fix, stream line-processor) succeeded with correct root-cause diagnosis once bugs surfaced through actually running the code |
+| 2026-08-28 (Session 4) | Warm-up 2/2 no hints (both Session 3 flagged items confirmed retained); `path` module mostly ✅/⚠️ minor (one 2-attempt correction on `join`/`resolve`, one genuine gap on `extname`/`parse` explained directly then recalled correctly); http/streams drill 3/3 ✅ no hints | Session 3's "permissive-interpretation" pattern on `exports` semantics confirmed resolved via a fresh nested-subpath scenario. `__dirname` misconception (thought relative, is absolute) and `path.join`'s normalization behavior both needed one guided correction each, resolved within the same exchange — not flagged for dedicated recheck. Week 2 fully closed out |
