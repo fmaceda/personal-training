@@ -148,11 +148,45 @@ Week 3 (Building Servers/APIs & Practical Coding) starts next session: raw `http
 
 ---
 
+### [2026-08-29] Session 5 — Week 3 started: raw `http` REST API build
+**Duration**: ~1 hour
+
+**Covered**:
+- **Warm-up recheck** (fresh scenarios) on Session 4's `path`/http content: `__dirname` absolute-path guarantee regardless of launch-directory (correct, no hints, unprompted mention that it doesn't matter where the process is invoked from) and the manual `on('data', chunk => res.write(chunk))` vs. `.pipe()` gap (correctly named both backpressure and stream-cleanup/error-propagation as the two things `.pipe()` handles — refined with the precise mechanism: `.pipe()` watches `res.write()`'s boolean return value, same as the `SlowWritable` demo, and the fully-correct upgrade beyond `.pipe()` is `stream.pipeline()` for two-way error/destroy propagation).
+- **Planning phase (before writing code)**: routing approach (if/else on `req.method` + path segments) was reasonable, but initially proposed `req.path` (doesn't exist on `IncomingMessage` — only `req.url`, raw string incl. query string) and `path.parse()` for extracting a URL route param (a filesystem-path parser, wrong tool — doesn't strip query strings and mishandles anything with a dot, e.g. `/todos/3.5`). Corrected via guided questions (tracing `path.parse('/todos/3')` mentally, then the `/todos/3.5` edge case) to the `URL` class (`new URL(req.url, base)` → `.pathname`/`.searchParams`), landed with no further hints. Body-accumulation-to-JSON steps (`'data'`/`'end'`/`'error'` events on the `req` Readable stream) were a genuine knowledge gap — explained directly.
+- **Build**: minimal REST API (`GET /todos`, `GET /todos/:id`, `POST /todos`, `DELETE /todos/:id`) built independently in `sandbox/Node.js/week-3/server.js` — solid structural design on the first pass (routing, `id` validation via `Number.isNaN`, 404-on-not-found, JSON-parse error handling via try/catch all present unprompted). Chose manual `req.url.split("?")` + segment-splitting over the `URL` class discussed in planning — a valid, simpler alternative for this scope (no actual query-param usage needed), not a bug.
+- **Live-tested against spec** (same "run it and see" approach as Session 3's stream bugs) and surfaced 4 real issues, 3 self-fixed immediately once pointed out, 1 needed a guided question:
+  1. `POST /todos` returned `200` instead of spec's `201` — straightforward oversight, fixed immediately.
+  2. Catch-all fallback for unmatched routes/methods was leftover scaffolding (`200` + `"Hello World"`) instead of a real `404` default — meant both truly-unknown routes *and* a known route hit with the wrong method (e.g. `PUT /todos/1`) incorrectly returned `200`. Fixed immediately to a proper `404` fallback.
+  3. Dead code: parsed `queryParams` never used by any of the 4 routes; `createHandler`'s body accumulation had no `req.on('error', ...)` handler despite discussing it in the day's warm-up. Both cleaned up/added immediately.
+  4. **The interesting one**: `deleteHandler` called `res.writeHead(204, {...}); res.end(JSON.stringify({...}))` — live `curl -i` showed the body was silently absent (no `Content-Length`, nothing sent) despite the code passing one. Initial guess for *why* leaned on "res is a stream, so it should allow writing content" (true but not the actual mechanism) — corrected to the precise cause: HTTP spec (RFC 9110) forbids a body on `204`/`304`/`1xx` responses, and Node's `http` module specifically special-cases those status codes internally (an internal "no body allowed" flag on `OutgoingMessage`) so `.end(chunk)` silently discards whatever you pass it. Landed cleanly after one explanation; residual dead code (constructing a message that can never be sent) flagged and trimmed on the next pass.
+- Verified all 4 fixes live via `curl` (status codes and empty-204-body all matched spec on re-test).
+
+**Problems solved**:
+| Problem | Difficulty | Result | Notes |
+|---|---|---|---|
+| Warm-up recheck: `__dirname` absolute-path guarantee | Easy | ✅ no hints | |
+| Warm-up recheck: manual `on('data')`/`write()` vs. `.pipe()` gaps | Med | ✅ no hints, refined with precise mechanism + `pipeline()` upgrade | |
+| Planning: URL routing without a framework (`req.url`, route-param extraction) | Med | ⚠️ (2 wrong guesses — `req.path`, `path.parse()` — corrected via guided questions to the `URL` class) | |
+| Planning: body-to-JSON accumulation steps (`'data'`/`'end'`/`'error'`) | Easy/Med | Explained directly (genuine gap) | |
+| Raw `http` REST API build (4 endpoints, routing + JSON parsing + validation) | Hard | ✅ (solid structural first pass; 4 spec-conformance issues found via live testing, 3 self-fixed instantly, 1 — the 204-body mechanism — needed one explanation) | Good instinct building and structuring the whole thing unprompted before any bugs surfaced |
+
+**Self-rating** (1–5): 4
+
+**Key takeaway**: Node's `http` module silently protects you from violating HTTP spec on bodyless status codes (`204`/`304`/`1xx`) by internally discarding any body passed to `.end()` on those responses — not a general "streams behave this way" rule, a status-code-specific special case in `OutgoingMessage`. Also reinforced from planning: `path.parse()` is a filesystem-path tool (splits on OS separators/extensions) and is the wrong instrument for URL routing — `URL`/`.pathname` is the one built for that, and matters especially once IDs or route segments could contain a literal `.`.
+
+**To revisit**: Nothing flagged for a dedicated recheck — both corrections (routing-class choice, 204-body mechanism) resolved within the same exchange, one explanation/guided question each.
+
+Week 3 next: rebuild the same API in Express or Fastify with middleware (logging, auth stub, error-handling middleware) and request validation, then the three timed builds (rate limiter, debounced file watcher, in-memory cache with eviction).
+
+---
+
 ## Milestone Tracker
 | Milestone | Target Date | Done |
 |---|---|---|
 | Week 1 complete | | [x] 2026-08-24 |
 | Week 2 complete | | [x] 2026-08-28 |
+| Week 3 complete | | [ ] (raw `http` REST API build done 2026-08-29; Express/Fastify rebuild + 3 timed builds remain) |
 
 ---
 
@@ -163,3 +197,4 @@ Week 3 (Building Servers/APIs & Practical Coding) starts next session: raw `http
 | 2026-08-24 (Session 2) | Warm-up recheck 2/2 no hints; 4/4 ordering snippets correct (2 minor self-corrected slips) | Both Session-1-flagged items now confirmed retained (unprompted, fresh scenarios). New (minor): event-loop phase order momentarily misstated, self-corrected via guided question. New (minor): async-function-body-runs-sync-until-first-`await` momentarily missed, self-corrected immediately. Noted for the record, not the learner: Claude briefly mis-stated nextTick/microtask drain granularity, caught and corrected via live `node` verification before it propagated further |
 | 2026-08-28 (Session 3) | Warm-up 1/2 no hints (nextTick recheck needed 1 guided re-trace); module/core-API/streams content mostly ⚠️ (corrected via guided questions or live verification) rather than ✅ cold | Recurring pattern flagged: CJS/ESM interop and `exports`-field guesses both defaulted to the more permissive/inclusive reading of the semantics, when Node's actual design is deliberately restrictive (static syntactic allowlists). `fs` sync-usage and `Buffer` definition both started as over-generalized/conflated, corrected via guided questions. Both practical builds (EventEmitter leak fix, stream line-processor) succeeded with correct root-cause diagnosis once bugs surfaced through actually running the code |
 | 2026-08-28 (Session 4) | Warm-up 2/2 no hints (both Session 3 flagged items confirmed retained); `path` module mostly ✅/⚠️ minor (one 2-attempt correction on `join`/`resolve`, one genuine gap on `extname`/`parse` explained directly then recalled correctly); http/streams drill 3/3 ✅ no hints | Session 3's "permissive-interpretation" pattern on `exports` semantics confirmed resolved via a fresh nested-subpath scenario. `__dirname` misconception (thought relative, is absolute) and `path.join`'s normalization behavior both needed one guided correction each, resolved within the same exchange — not flagged for dedicated recheck. Week 2 fully closed out |
+| 2026-08-29 (Session 5) | Warm-up 2/2 no hints; REST API build solid on first structural pass, 4 spec-conformance issues found via live testing (3 self-fixed instantly, 1 needed one explanation) | Two wrong guesses during planning (`req.path`, `path.parse()` for URL routing) corrected via guided questions to the `URL` class. Genuine new fact: Node's `http` module silently strips any body passed to `.end()` on 204/304/1xx responses (spec-mandated bodyless codes) — not a general stream behavior, a status-code-specific internal special case. Nothing flagged for dedicated recheck |

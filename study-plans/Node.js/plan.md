@@ -88,7 +88,7 @@ Check `memory/index.md` — these should be understood before starting:
 ### Week 3: Building Servers/APIs & Practical Coding
 **Goal**: Build small, correct REST APIs live — both raw `http` and with a framework — with proper middleware, error handling, and validation.
 **Tasks**:
-- [ ] Practice: build a minimal REST API using only the raw `http` module (routing, JSON parsing, status codes) to internalize what frameworks abstract away
+- [x] Practice: build a minimal REST API using only the raw `http` module (routing, JSON parsing, status codes) to internalize what frameworks abstract away — done 2026-08-29 (Session 5), `sandbox/Node.js/week-3/server.js`: `todos` CRUD (GET all/one, POST, DELETE), correct status codes verified live via `curl`
 - [ ] Practice: rebuild the same API in Express or Fastify with middleware (logging, auth stub, error-handling middleware) and request validation
 - [ ] Practice (timed, ~25-30 min each): implement a rate limiter, a debounced file watcher, and a simple in-memory cache with eviction — narrate requirements → design → implementation → edge cases out loud
 - [ ] Read (skim): [System Design Checklist](../../memory/patterns/system-design-checklist.md) and apply it to one of the timed builds (e.g., "how would this rate limiter scale across multiple instances?")

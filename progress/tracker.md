@@ -1,6 +1,6 @@
 # Progress Dashboard
 
-**Last updated**: 2026-08-28
+**Last updated**: 2026-08-29
 
 ---
 
@@ -11,7 +11,7 @@
 | SQL | 2026-08-07 | 2026-09-04 | ~50% (Week 1/4 complete) | 2026-08-21 | In Progress |
 | System Design | 2026-08-12 | 2026-09-16 | ~40% (Week 2/5 complete) | 2026-08-14 | In Progress |
 | React | 2026-08-13 | 2026-09-10 | 0% | — | Not started |
-| Node.js | 2026-08-13 | 2026-09-10 | ~50% (Weeks 1-2 complete, Week 3 next) | 2026-08-28 | In Progress |
+| Node.js | 2026-08-13 | 2026-09-10 | ~55% (Weeks 1-2 complete, Week 3 started: raw `http` API done) | 2026-08-29 | In Progress |
 | databases | 2026-08-13 | 2026-09-10 | 0% | — | Not started |
 | Cloud Computing | 2026-08-20 | 2026-09-24* | 0% | — | Not started |
 | AWS | 2026-08-20 | 2026-09-24* | 0% | — | Not started |
@@ -40,7 +40,7 @@
 |---|---|---|
 | Algorithms & DS | — | Not started |
 | System Design | 3 | Week 2 complete (SQL vs. NoSQL, sharding, replication, cache strategies, indexing) — next up: Week 3, classic designs (URL shortener, rate limiter, web crawler) |
-| Node.js | 3 | Weeks 1-2 complete (event loop/async patterns, modules, core APIs, streams/backpressure) — next up: Week 3, building REST APIs (raw `http` + Express/Fastify) and timed practical builds |
+| Node.js | 3 | Weeks 1-2 complete; Week 3 started — raw `http` REST API built and debugged live (2026-08-29) — next up: same API rebuilt in Express/Fastify with middleware, then timed practical builds (rate limiter, file watcher, cache w/ eviction) |
 | Behavioral | — | Not started |
 
 ---
