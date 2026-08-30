@@ -1,0 +1,9 @@
+{
+  "name": "week-3-express",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "express": "^4.22.2"
+  }
+}
