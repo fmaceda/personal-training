@@ -10,4 +10,5 @@ Steps:
    - Main work: Pick up from the current milestone in the study plan
    - Wind-down: Ask the user to summarize what they learned today in 2–3 sentences
 6. Log the session to `study-plans/<topic>/progress.md` with today's date, what was covered, and a self-rating (1–5)
-7. Update `progress/tracker.md` if a milestone was completed
+7. Create `notes/<topic>/session-<N>/notes.md` (using `notes/_template.md`, `<N>` matching the session number just logged in step 6) — a concise, scannable list of the topics/concepts reviewed this session, for a later quick-recall check. Add a short example (code snippet, query, or concrete scenario) per concept whenever one would help it click
+8. Update `progress/tracker.md` if a milestone was completed

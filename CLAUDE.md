@@ -25,6 +25,11 @@ personal-training/
 ├── practice/                    # Solved problems and mock interviews
 │   ├── problems/                # Individual problem solutions
 │   └── mock-interviews/         # Mock interview transcripts/notes
+├── notes/                       # Per-session quick-recall notes
+│   ├── _template.md             # Template for a session notes file
+│   └── <study-plan>/
+│       └── session-<N>/
+│           └── notes.md         # Concise topic list for that session, for later review
 └── progress/
     ├── tracker.md               # High-level progress dashboard
     └── weekly-reviews/          # Weekly retrospectives
@@ -34,6 +39,7 @@ personal-training/
 
 - **Every practice problem** in `practice/problems/` must include: problem statement, approach/thought process, solution code, time/space complexity, and lessons learned.
 - **Every study session** should append a brief log entry to the relevant `study-plans/<topic>/progress.md`.
+- **When a daily study session ends**, also create `notes/<study-plan>/session-<N>/notes.md` (matching that session's number in `progress.md`), following `notes/_template.md`: a concise, scannable list of the topics/concepts reviewed that session, for quick recall later — not a copy of `progress.md`'s detailed narrative log. Include a short example (code snippet, query, or concrete scenario) for each concept whenever one would help it click, skipping it only for purely abstract/procedural items.
 - **Shared concepts** (e.g., Big-O analysis, recursion thinking) live in `memory/` so multiple study plans can reference them without duplication.
 - **Weekly reviews** go in `progress/weekly-reviews/YYYY-WW.md`.
 
