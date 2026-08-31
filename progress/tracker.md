@@ -1,6 +1,6 @@
 # Progress Dashboard
 
-**Last updated**: 2026-08-30
+**Last updated**: 2026-08-31
 
 ---
 
@@ -18,7 +18,7 @@
 | Azure | 2026-08-20 | 2026-09-24* | 0% | — | Not started |
 | MEAN Stack | 2026-08-21 | 2026-09-04** | 0% | — | Not started |
 | Angular | 2026-08-21 | 2026-10-02 | 0% | — | Not started |
-| MongoDB | 2026-08-21 | 2026-09-18 | 0% | — | Not started |
+| MongoDB | 2026-08-21 | 2026-09-18 | ~15% (Week 1: 6/7 tasks done — embed/reference trade-offs, bucket vs. junction-collection, extended reference & immutable-snapshot patterns, `$jsonSchema` validation & versioning, 3 practice schemas modeled; Problem-Solving Framework review + cold checkpoint still open) | 2026-08-31 | In Progress |
 | Express | 2026-08-21 | 2026-09-11 | 0% | — | Not started |
 
 ---
@@ -41,6 +41,7 @@
 | Algorithms & DS | — | Not started |
 | System Design | 3 | Week 2 complete (SQL vs. NoSQL, sharding, replication, cache strategies, indexing) — next up: Week 3, classic designs (URL shortener, rate limiter, web crawler) |
 | Node.js | 3 | Weeks 1-2 complete; Week 3 — raw `http` REST API built, then rebuilt in Express 4 with logging/auth/validation/error middleware (2026-08-29); rate limiter timed build done (2026-08-30): full UMPIRE cycle, token bucket algorithm chosen and correctly justified, 2 design bugs self-corrected pre-code, 3 real bugs found via live testing (prototype-pollution exposure, timestamp-reset starvation under polling, missing `.js` ESM import extension), wired into Express with `429`/`Retry-After`, verified end-to-end — next up: 2 remaining timed builds (debounced file watcher, in-memory cache w/ eviction) |
+| MongoDB | 2 | Week 1 nearly complete (2026-08-31): correctly reasons through embed vs. reference across 4 distinct sub-decisions (unbounded growth, display-performance duplication, correctness/immutability, true many-to-many) with only light prompting; one recurring terminology mix-up (bucket pattern vs. junction/reference collection) — see Active Weak Areas |
 | Behavioral | — | Not started |
 
 ---
@@ -54,6 +55,7 @@
 | Defaulting to the permissive/inclusive reading of a restrictive-by-design mechanism (seen 2x in one session on CJS/ESM `exports` interop — guessed the more inclusive interpretation both times, actual behavior was the stricter allowlist-style one) | 2026-08-28 | 1 (session) | — |
 | Middleware/pipeline ordering principle (which checks should run first and why — e.g., logging before everything, cheap/security checks before expensive or risky input processing) not yet self-derivable; correctly diagnoses ordering bugs once shown evidence, but needed the fix itself explained directly | 2026-08-29 | 2 (generalized correctly to a new scenario 2026-08-30 — consider resolved, not flagging further unless a future session finds a gap) | — |
 | Dimensional analysis on derived formulas — mixing units of different quantities (e.g., a millisecond timestamp plus/scaled-by a tokens/sec rate) rather than inverting a rate to get time-per-unit before combining; two wrong attempts before a direct explanation landed it | 2026-08-30 | 1 | — |
+| MongoDB "bucket pattern" vs. "junction/reference collection" conflation — both avoid embedding an unbounded array, but bucketing groups many children into one document for combined reads (comments), while a junction collection is one document per relationship queried independently via indexes (many-to-many, e.g. followers); labeled a junction-collection design as "bucket pattern" once before correcting on explanation | 2026-08-31 | 1 | — |
 
 ---
 

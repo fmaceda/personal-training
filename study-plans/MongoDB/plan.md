@@ -72,12 +72,12 @@ Check `memory/index.md` — these should be understood before starting:
 ### Week 1: Document Modeling & Schema Design
 **Goal**: Confidently choose embedding vs. referencing for a given access pattern, and design schema validation appropriate for a flexible-schema store.
 **Tasks**:
-- [ ] Read: embedding vs. referencing trade-offs — read/write patterns, document size limits (16MB), atomicity of single-document writes
-- [ ] Read: one-to-few, one-to-many, and many-to-many modeling patterns in a document store, including the "bucket pattern" for unbounded one-to-many relationships (e.g., time-series-like logs)
-- [ ] Read: schema validation with `$jsonSchema`, and strategies for versioning a document shape as it evolves over time (e.g., a `schemaVersion` field, migration-on-read)
-- [ ] Cross-reference: [databases plan](../databases/plan.md) Week 1 (normalization) — for each schema below, explicitly name which normalized relationship you are deliberately denormalizing by embedding, and why the trade-off is worth it here
-- [ ] Practice: model 3 realistic schemas from scratch (e.g., a blog with comments, an e-commerce order with line items, a social app with followers) — choose embed vs. reference for each relationship and justify out loud
-- [ ] Practice: write a `$jsonSchema` validator for one of the schemas above, covering required fields and basic type/enum constraints
+- [x] Read: embedding vs. referencing trade-offs — read/write patterns, document size limits (16MB), atomicity of single-document writes
+- [x] Read: one-to-few, one-to-many, and many-to-many modeling patterns in a document store, including the "bucket pattern" for unbounded one-to-many relationships (e.g., time-series-like logs)
+- [x] Read: schema validation with `$jsonSchema`, and strategies for versioning a document shape as it evolves over time (e.g., a `schemaVersion` field, migration-on-read)
+- [x] Cross-reference: [databases plan](../databases/plan.md) Week 1 (normalization) — for each schema below, explicitly name which normalized relationship you are deliberately denormalizing by embedding, and why the trade-off is worth it here *(covered just-in-time on 2026-08-31; databases plan Week 1 itself still not formally started — see tracker notes)*
+- [x] Practice: model 3 realistic schemas from scratch (e.g., a blog with comments, an e-commerce order with line items, a social app with followers) — choose embed vs. reference for each relationship and justify out loud
+- [x] Practice: write a `$jsonSchema` validator for one of the schemas above, covering required fields and basic type/enum constraints
 - [ ] Review: [Problem-Solving Framework](../../memory/concepts/problem-solving-framework.md) — apply it to "parse requirements → identify entities and access patterns → decide embed vs. reference"
 
 **Checkpoint**: Given a new one-paragraph product description, can I produce a document schema, name each embed/reference decision, and state the specific access pattern (read frequency, write frequency, growth pattern) that drove each choice?
