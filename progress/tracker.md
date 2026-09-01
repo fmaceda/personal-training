@@ -1,6 +1,6 @@
 # Progress Dashboard
 
-**Last updated**: 2026-08-31 (Session 8)
+**Last updated**: 2026-08-31 (Session 9)
 
 ---
 
@@ -11,7 +11,7 @@
 | SQL | 2026-08-07 | 2026-09-04 | ~50% (Week 1/4 complete) | 2026-08-21 | In Progress |
 | System Design | 2026-08-12 | 2026-09-16 | ~40% (Week 2/5 complete) | 2026-08-14 | In Progress |
 | React | 2026-08-13 | 2026-09-10 | 0% | — | Not started |
-| Node.js | 2026-08-13 | 2026-09-10 | ~70% (Weeks 1-2 complete, Week 3: raw `http` API + Express 4 rebuild done, timed builds 2/3 done — rate limiter, debounce) | 2026-08-31 | In Progress |
+| Node.js | 2026-08-13 | 2026-09-10 | ~75% (Weeks 1-2 complete; Week 3 done except the System Design Checklist skim, in progress outside session — all 3 timed builds + rapid-fire drill complete) | 2026-08-31 | In Progress |
 | databases | 2026-08-13 | 2026-09-10 | 0% | — | Not started |
 | Cloud Computing | 2026-08-20 | 2026-09-24* | 0% | — | Not started |
 | AWS | 2026-08-20 | 2026-09-24* | 0% | — | Not started |
@@ -40,7 +40,7 @@
 |---|---|---|
 | Algorithms & DS | — | Not started |
 | System Design | 3 | Week 2 complete (SQL vs. NoSQL, sharding, replication, cache strategies, indexing) — next up: Week 3, classic designs (URL shortener, rate limiter, web crawler) |
-| Node.js | 3 | Weeks 1-2 complete; Week 3 — raw `http` REST API built, then rebuilt in Express 4 with logging/auth/validation/error middleware (2026-08-29); rate limiter timed build done (2026-08-30): full UMPIRE cycle, token bucket algorithm chosen and correctly justified, 2 design bugs self-corrected pre-code, 3 real bugs found via live testing (prototype-pollution exposure, timestamp-reset starvation under polling, missing `.js` ESM import extension), wired into Express with `429`/`Retry-After`, verified end-to-end; debounced file watcher timed build done (2026-08-31): full UMPIRE cycle, `setTimeout`/`clearTimeout` + closure design, 2 design bugs (timer-variable scope, clear-before-reschedule ordering) caught pre-code, live-verified — Session 7's dimensional-analysis gap confirmed resolved via a fresh scenario — next up: 1 remaining timed build (in-memory cache w/ eviction) |
+| Node.js | 4 | Weeks 1-2 complete; Week 3 — raw `http` REST API built, then rebuilt in Express 4 with logging/auth/validation/error middleware (2026-08-29); all 3 timed builds done: rate limiter (2026-08-30, token bucket, 3 live bugs caught), debounced file watcher (2026-08-31, closure + `setTimeout`/`clearTimeout`, 2 design bugs caught pre-code), in-memory LRU cache (2026-08-31, `Map` insertion-order trick for O(1) recency, 2 edge cases caught pre-code, zero runtime bugs — cleanest build yet, self-diagnosed an O(N) design flaw unprompted); rapid-fire drill done (5/6, one `worker_threads` memory-model misconception caught) — Week 3 complete except the System Design Checklist skim (user reading outside session) |
 | MongoDB | 2 | Week 1 nearly complete (2026-08-31): correctly reasons through embed vs. reference across 4 distinct sub-decisions (unbounded growth, display-performance duplication, correctness/immutability, true many-to-many) with only light prompting; one recurring terminology mix-up (bucket pattern vs. junction/reference collection) — see Active Weak Areas |
 | Behavioral | — | Not started |
 
@@ -56,6 +56,7 @@
 | Middleware/pipeline ordering principle (which checks should run first and why — e.g., logging before everything, cheap/security checks before expensive or risky input processing) not yet self-derivable; correctly diagnoses ordering bugs once shown evidence, but needed the fix itself explained directly | 2026-08-29 | 2 (generalized correctly to a new scenario 2026-08-30 — consider resolved, not flagging further unless a future session finds a gap) | — |
 | Dimensional analysis on derived formulas — mixing units of different quantities (e.g., a millisecond timestamp plus/scaled-by a tokens/sec rate) rather than inverting a rate to get time-per-unit before combining; two wrong attempts before a direct explanation landed it | 2026-08-30 | 2 (**resolved 2026-08-31** — fresh MB/(MB/sec) scenario solved correctly with unit-cancellation reasoning stated unprompted) | — |
 | MongoDB "bucket pattern" vs. "junction/reference collection" conflation — both avoid embedding an unbounded array, but bucketing groups many children into one document for combined reads (comments), while a junction collection is one document per relationship queried independently via indexes (many-to-many, e.g. followers); labeled a junction-collection design as "bucket pattern" once before correcting on explanation | 2026-08-31 | 1 | — |
+| `worker_threads` memory-sharing misconception — believed threads share memory by default since they run in the same process; actual mechanism is message-passing (structural clone) unless `SharedArrayBuffer` is used explicitly. Surfaced ahead of schedule on a rapid-fire drill, before Week 4 formally covers `worker_threads`/`child_process`/clustering | 2026-08-31 | 1 | — |
 
 ---
 

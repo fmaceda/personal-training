@@ -89,12 +89,12 @@ Check `memory/index.md` — these should be understood before starting:
 **Goal**: Build small, correct REST APIs live — both raw `http` and with a framework — with proper middleware, error handling, and validation.
 **Tasks**:
 - [x] Practice: build a minimal REST API using only the raw `http` module (routing, JSON parsing, status codes) to internalize what frameworks abstract away — done 2026-08-29 (Session 5), `sandbox/Node.js/week-3/server.js`: `todos` CRUD (GET all/one, POST, DELETE), correct status codes verified live via `curl`
-- [ ] Practice: rebuild the same API in Express or Fastify with middleware (logging, auth stub, error-handling middleware) and request validation
-- [ ] Practice (timed, ~25-30 min each): implement a rate limiter, a debounced file watcher, and a simple in-memory cache with eviction — narrate requirements → design → implementation → edge cases out loud — rate limiter (1/3) done 2026-08-30 (Session 7): full UMPIRE cycle, token bucket algorithm, wired into Express middleware with `429`/`Retry-After`, verified end-to-end. Debounced file watcher (2/3) done 2026-08-31 (Session 8): full UMPIRE cycle, `setTimeout`/`clearTimeout` + closure design, two design bugs (scope of the timer variable, clear-before-reschedule ordering) caught pre-code, live-verified (burst + single-call cases). Remaining: in-memory cache w/ eviction
-- [ ] Read (skim): [System Design Checklist](../../memory/patterns/system-design-checklist.md) and apply it to one of the timed builds (e.g., "how would this rate limiter scale across multiple instances?")
-- [ ] Drill: 5-10 rapid-fire "what would you use here?" scenario questions (raw `http` vs. framework, sync vs. async `fs`, `worker_threads` vs. `child_process` vs. clustering)
+- [x] Practice: rebuild the same API in Express or Fastify with middleware (logging, auth stub, error-handling middleware) and request validation — done 2026-08-29 (Session 6), `sandbox/Node.js/week-3/express-server/server.js`: logging + auth-stub (`X-Api-Key`) + `express.json()` + request validation (title/ID checks) + 2 chained error-handling middleware, all live-tested
+- [x] Practice (timed, ~25-30 min each): implement a rate limiter, a debounced file watcher, and a simple in-memory cache with eviction — narrate requirements → design → implementation → edge cases out loud — rate limiter (1/3) done 2026-08-30 (Session 7): full UMPIRE cycle, token bucket algorithm, wired into Express middleware with `429`/`Retry-After`, verified end-to-end. Debounced file watcher (2/3) done 2026-08-31 (Session 8): full UMPIRE cycle, `setTimeout`/`clearTimeout` + closure design, two design bugs (scope of the timer variable, clear-before-reschedule ordering) caught pre-code, live-verified (burst + single-call cases). In-memory LRU cache (3/3) done 2026-08-31 (Session 9): full UMPIRE cycle, `Map` insertion-order trick for O(1) recency tracking, self-diagnosed an O(N) design flaw before being told, 2 edge cases caught pre-code, zero runtime bugs — cleanest of the three
+- [ ] Read (skim): [System Design Checklist](../../memory/patterns/system-design-checklist.md) and apply it to one of the timed builds (e.g., "how would this rate limiter scale across multiple instances?") — user doing this as outside-session reading, not yet done
+- [x] Drill: 5-10 rapid-fire "what would you use here?" scenario questions (raw `http` vs. framework, sync vs. async `fs`, `worker_threads` vs. `child_process` vs. clustering) — done 2026-08-31 (Session 9), 5/6 correct; `worker_threads` memory-sharing misconception caught and corrected, flagged for a Week 4 recheck
 
-**Checkpoint**: Can I complete at least one timed build within the time box with clean, correct code, and answer a follow-up scaling question about it using the system-design checklist?
+**Checkpoint**: Can I complete at least one timed build within the time box with clean, correct code, and answer a follow-up scaling question about it using the system-design checklist? — **Builds/drill done; the scaling-question checkpoint itself still needs the System Design Checklist read first.**
 
 ---
 
@@ -120,6 +120,7 @@ Check `memory/index.md` — these should be understood before starting:
 | Date | Concept/Problem | Why it was hard | Next action |
 |---|---|---|---|
 | 2026-08-30 | Dimensional analysis on derived formulas (mixing a millisecond timestamp with a tokens/sec rate when deriving `Retry-After`) | Two wrong attempts, both unit mismatches — needed the "invert the rate to flip units" explanation directly rather than self-deriving it | **Resolved 2026-08-31**: fresh MB/(MB/sec) scenario solved correctly with the "why" (unit cancellation) explained unprompted — generalized, not just recalled |
+| 2026-08-31 | `worker_threads` memory-sharing misconception (believed threads share memory by default because they run in the same process) | Surfaced on the Week 3 rapid-fire drill, ahead of Week 4's formal treatment — reasonable guess, but actual mechanism is message-passing (structural clone) unless `SharedArrayBuffer` is used explicitly | Recheck with a fresh scenario once Week 4 covers `worker_threads`/`child_process`/clustering formally |
 
 ---
 

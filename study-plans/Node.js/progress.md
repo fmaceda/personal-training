@@ -312,12 +312,50 @@ Week 3 remaining: 1 of 3 timed builds (in-memory cache with eviction), the Syste
 
 ---
 
+### [2026-08-31] Session 9 — Week 3 completed: timed build 3/3 (LRU cache) + rapid-fire drill
+**Duration**: Full UMPIRE walkthrough (Understand → Match → Plan → Implement → Review → Evaluate) + a 6-question rapid-fire drill
+
+**Covered**:
+- **Warm-up recheck** (2/2, no hints): debounce-build retention from Session 8 — correctly explained why the timer variable must live in `debounce`'s outer scope (closure, persists across calls) and what breaks if `setTimeout`'s result is assigned before `clearTimeout` is called on it (self-cancels the timer just set).
+- **Understand**: interviewer-style spec ("in-memory cache with eviction, fixed capacity"). Immediately identified "what gets evicted" as the core ambiguity unprompted, then pushed further once challenged to distinguish "oldest by insertion" (FIFO) from "oldest by last access" (LRU) — the fork that actually matters. Eviction-policy landscape beyond FIFO (LRU/LFU/random) was a genuine gap, explained directly (same shape as Session 7's rate-limiter algorithm survey) — converged on LRU correctly once given the options, since it's the standard interview default for "cache with eviction."
+- **Match**: correctly identified that a plain `Map`/object gives O(1) key lookup but no built-in recency tracking. First instinct (a `retrievalTimestamp` field per record) was reasonable, but self-diagnosed its own O(N) eviction-lookup flaw once traced through (same category as Session 7's `Array.find` O(1)-claim mismatch) — without being told the answer first. Landed on the real mechanism once shown it: `Map`'s iteration order is insertion order, and re-inserting an existing key bumps it to the end, giving O(1) access to both MRU (via re-insertion) and LRU (`map.keys().next().value`).
+- **Plan**: two real edge cases caught via guided tracing before any code was written — (1) `get()` on a miss must not attempt to delete/reinsert (nothing to reinsert); (2) `put()` must check "does this key already exist?" before checking capacity, or an update to an existing key could trigger an unneeded eviction.
+- **Implement**: clean, correct first-pass code in `sandbox/Node.js/week-3/lru-cache/lru-cache.js`. One spec-fidelity slip caught and self-fixed: method was named `set` instead of the spec's `put` — renamed consistently across the class and test file once flagged.
+- **Review**: predicted the full classic 7-step LRU trace (evictions, hits, misses, recency reordering) before running it — all seven correct, no mis-steps, confirmed live via `node test.js`. A second, previously-untested path (updating an existing key's value, including at `capacity = 1` where a naive implementation might wrongly self-evict) also predicted correctly and confirmed live. No bugs surfaced in this build at all — contrast with the rate limiter and debounce builds, which each had at least one real bug caught via live testing.
+- **Evaluate**: correctly derived O(1) time complexity for both `get`/`put` (constant number of O(1) Map operations each) and O(capacity) space complexity, unprompted. Named the one deliberately out-of-scope edge case (`capacity = 0` isn't handled correctly — the eviction check fires before there's anything to evict, silently allowing one item in).
+- **Rapid-fire drill** (6 scenario questions, raw `http` vs. framework / sync vs. async `fs` / `worker_threads` vs. `child_process`): 5/6 correct with solid reasoning. One genuine misconception caught and corrected — `worker_threads` do **not** share memory by default (each has its own V8 heap; cross-thread data is structurally cloned via message passing unless `SharedArrayBuffer` is used explicitly); the actual reason they fit a CPU-heavy task is lower overhead than a full OS process, not shared memory. This previews Week 4 material ahead of schedule.
+
+**Problems solved**:
+| Problem | Difficulty | Result | Notes |
+|---|---|---|---|
+| Warm-up recheck: debounce closure-scope + ordering-bug reasoning | Med | ✅ no hints | Confirms Session 8 retention |
+| LRU cache — Understand (eviction-ambiguity scoping, FIFO vs. LRU distinction) | Med | ✅ unprompted core question, needed direct info on policy names | Policy landscape itself was a genuine gap, correctly applied once informed |
+| LRU cache — Match (O(1) access + O(1) recency tracking mechanism) | Hard | ✅ (self-diagnosed own O(N) timestamp-scan flaw before being told) | Same "verify the O(1) claim" instinct as Session 7's `Array.find` catch |
+| LRU cache — Plan (miss-path no-op, existence-before-capacity check ordering) | Hard | ✅ (2 real edge cases caught via guided tracing pre-code) | Same discipline as the last two builds |
+| LRU cache — Implement | Easy | ✅ clean first pass (one naming slip: `set` vs. spec's `put`, self-fixed) | |
+| Review: full 7-step LRU trace prediction | Hard | ✅ all 7 correct, no hints | Matches live run exactly |
+| Review: update-existing-key edge case at capacity 1 | Med | ✅ correct prediction, confirmed live | No bugs found in this build at all |
+| Complexity analysis (`get`/`put` O(1), space O(capacity)) | Easy | ✅ no hints | |
+| Rapid-fire drill (6 scenario questions) | Med | ⚠️ 5/6 (`worker_threads` memory-sharing misconception, corrected) | Previews Week 4 material |
+
+**Self-rating** (1–5): 5
+
+**Key takeaway**: This was the cleanest build of the three Week 3 timed builds — no runtime bugs at all, because the two riskiest edge cases (the miss-path no-op, and existence-check-before-capacity-check ordering) were both caught during Plan, before any code existed, rather than discovered by testing afterward. The pattern from Session 7-8 of "verify an O(1)/design claim by tracing it through, don't just assert it" is now showing up unprompted and correctly on a brand-new problem (the `retrievalTimestamp` O(N)-scan self-catch) — that's a generalized habit, not a one-off recall.
+
+**To revisit**:
+- `worker_threads` vs. `child_process` vs. clustering — today's drill surfaced a real memory-sharing misconception ahead of Week 4's formal treatment; worth a fresh scenario when Week 4 covers this properly to confirm the correction stuck.
+- No other new gaps — eviction-policy landscape (LRU/LFU/FIFO/random) applied correctly once taught, no need for a dedicated recheck beyond normal spaced repetition.
+
+**Week 3 complete** except the System Design Checklist skim + scaling follow-up question, which the user is doing outside this session as reading.
+
+---
+
 ## Milestone Tracker
 | Milestone | Target Date | Done |
 |---|---|---|
 | Week 1 complete | | [x] 2026-08-24 |
 | Week 2 complete | | [x] 2026-08-28 |
-| Week 3 complete | | [ ] (raw `http` REST API build done 2026-08-29; Express 4 rebuild w/ middleware done 2026-08-29; timed builds 2/3 done — rate limiter 2026-08-30, debounced file watcher 2026-08-31; 1 timed build remains: in-memory cache w/ eviction) |
+| Week 3 complete | | [ ] (raw `http` REST API build, Express 4 rebuild, all 3 timed builds — rate limiter 2026-08-30, debounce 2026-08-31, LRU cache 2026-08-31 — and the rapid-fire drill all done; only the System Design Checklist skim + scaling follow-up remains, in progress outside the session) |
 
 ---
 
@@ -332,3 +370,4 @@ Week 3 remaining: 1 of 3 timed builds (in-memory cache with eviction), the Syste
 | 2026-08-29 (Session 6) | Warm-up 1/2 no hints (301 misflagged as bodyless, same-exchange correction); Express rebuild solid first pass; 2 real ordering bugs found via live testing (both self-diagnosed once shown evidence, fix itself needed direct explanation); async-crash demo + fix both correct | Middleware-ordering principle (logging first, auth before parsing) needed direct explanation rather than self-derivation — flagged for a fresh scenario next time. Sync-vs-async error-catching distinction and the crash-not-hang consequence landed correctly and precisely in the wind-down teach-back |
 | 2026-08-30 (Session 7) | Warm-up 2/2 no hints (middleware-ordering principle generalized to a new scenario — confirms Session 6 retention); rate limiter full UMPIRE cycle: Understand/Plan/Implement/Review mostly ✅ (2 design bugs self-corrected pre-code, 3 real bugs found via live testing/tracing, all self-diagnosed); Match (algorithm survey) and `Retry-After` formula (units) both explained directly as genuine gaps | Rate-limiter algorithm survey beyond sliding-window-log was a genuine gap, explained directly — token bucket choice/justification sound once informed. Dimensional-analysis confusion (mixing a timestamp with a rate) surfaced twice on the `Retry-After` formula — flagged as the session's main recurring gap, worth a fresh scenario next time. Timestamp-reset starvation bug under repeated polling was a strong, unprompted catch — real, non-obvious correctness issue found by testing the refill path instead of only a tight burst |
 | 2026-08-31 (Session 8) | Warm-up: dimensional-analysis recheck ✅ no hints (fresh MB/(MB/sec) scenario, unit-cancellation reasoning stated unprompted — Session 7 gap resolved); starvation-mechanism recall ⚠️ (1 guided retrace to precise causal explanation). Debounce build: Understand/Match/Implement ✅ no hints; Plan caught 2 real design points (timer scope, clear-before-reschedule ordering) via guided tracing pre-code; Review self-identified missing export, 1 wrong burst-timing prediction (50ms → corrected to 250ms) | No new gaps — clean session. Burst-timing miscalculation (forgetting the debounce delay resets from the *last* call's timestamp, not the first) self-corrected immediately once retraced; same "anchor point" reasoning as Session 7's starvation bug, now generalizing rather than needing a fresh explanation each time |
+| 2026-08-31 (Session 9) | Warm-up recheck 2/2 no hints (debounce closure-scope + ordering-bug reasoning, confirms Session 8 retention); LRU cache full UMPIRE cycle: Understand/Plan/Implement/Review/Evaluate all ✅ (eviction-policy landscape a genuine gap, explained directly; self-diagnosed own O(N) timestamp-scan flaw unprompted; 2 real edge cases caught pre-code; zero runtime bugs — cleanest of the 3 timed builds); rapid-fire drill 5/6 | Eviction-policy names (LRU/LFU/FIFO/random) were a genuine gap, applied correctly once informed. `worker_threads` memory-sharing misconception caught on the rapid-fire drill (threads don't share memory by default, contra what was said) — previews Week 4, flag for a fresh recheck once that week is covered formally |
