@@ -90,7 +90,7 @@ Check `memory/index.md` — these should be understood before starting:
 **Tasks**:
 - [x] Practice: build a minimal REST API using only the raw `http` module (routing, JSON parsing, status codes) to internalize what frameworks abstract away — done 2026-08-29 (Session 5), `sandbox/Node.js/week-3/server.js`: `todos` CRUD (GET all/one, POST, DELETE), correct status codes verified live via `curl`
 - [ ] Practice: rebuild the same API in Express or Fastify with middleware (logging, auth stub, error-handling middleware) and request validation
-- [x] Practice (timed, ~25-30 min each): implement a rate limiter, a debounced file watcher, and a simple in-memory cache with eviction — narrate requirements → design → implementation → edge cases out loud — rate limiter (1/3) done 2026-08-30 (Session 7): full UMPIRE cycle, token bucket algorithm, wired into Express middleware with `429`/`Retry-After`, verified end-to-end. Remaining: debounced file watcher, in-memory cache w/ eviction
+- [ ] Practice (timed, ~25-30 min each): implement a rate limiter, a debounced file watcher, and a simple in-memory cache with eviction — narrate requirements → design → implementation → edge cases out loud — rate limiter (1/3) done 2026-08-30 (Session 7): full UMPIRE cycle, token bucket algorithm, wired into Express middleware with `429`/`Retry-After`, verified end-to-end. Debounced file watcher (2/3) done 2026-08-31 (Session 8): full UMPIRE cycle, `setTimeout`/`clearTimeout` + closure design, two design bugs (scope of the timer variable, clear-before-reschedule ordering) caught pre-code, live-verified (burst + single-call cases). Remaining: in-memory cache w/ eviction
 - [ ] Read (skim): [System Design Checklist](../../memory/patterns/system-design-checklist.md) and apply it to one of the timed builds (e.g., "how would this rate limiter scale across multiple instances?")
 - [ ] Drill: 5-10 rapid-fire "what would you use here?" scenario questions (raw `http` vs. framework, sync vs. async `fs`, `worker_threads` vs. `child_process` vs. clustering)
 
@@ -119,7 +119,7 @@ Check `memory/index.md` — these should be understood before starting:
 
 | Date | Concept/Problem | Why it was hard | Next action |
 |---|---|---|---|
-| 2026-08-30 | Dimensional analysis on derived formulas (mixing a millisecond timestamp with a tokens/sec rate when deriving `Retry-After`) | Two wrong attempts, both unit mismatches — needed the "invert the rate to flip units" explanation directly rather than self-deriving it | Fresh rate-based calculation scenario next session to check if the "invert the rate" technique generalizes |
+| 2026-08-30 | Dimensional analysis on derived formulas (mixing a millisecond timestamp with a tokens/sec rate when deriving `Retry-After`) | Two wrong attempts, both unit mismatches — needed the "invert the rate to flip units" explanation directly rather than self-deriving it | **Resolved 2026-08-31**: fresh MB/(MB/sec) scenario solved correctly with the "why" (unit cancellation) explained unprompted — generalized, not just recalled |
 
 ---
 

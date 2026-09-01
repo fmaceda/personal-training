@@ -275,12 +275,49 @@ Week 3 remaining: 2 of 3 timed builds (debounced file watcher, in-memory cache w
 
 ---
 
+### [2026-08-31] Session 8 — Week 3 continued: timed build 2/3 (debounced file watcher), full UMPIRE cycle
+**Duration**: Full UMPIRE walkthrough (Understand → Match → Plan → Implement → Review), building on Session 7's debounce/rate-limiter scaffolding
+
+**Covered**:
+- **Warm-up recheck** (2/2, one needed one guided retrace): fresh dimensional-analysis scenario (150 MB at 8 MB/sec) — correct formula and answer (18.75s) on first try, and correctly explained *why* division works via unit cancellation (MB/MB cancels, sec remains) — confirms Session 7's flagged gap is resolved, not just recalled. Timestamp-reset starvation bug recall needed one guided retrace (initial explanation conflated "no tokens available" with the actual mechanism — resetting the anchor timestamp on every call, including rejections, discards already-accumulated elapsed time before it can cross the refill threshold) before landing precisely.
+- **Understand**: interviewer-style spec ("debounce(fn, delayMs)"). Immediately identified the leading-edge vs. trailing-edge ambiguity unprompted — the single most important clarifying question for this spec. Correctly decided trailing-edge, callback receives the *last* call's arguments. Deliberately scoped `cancel()`/`flush()` out as a stretch goal, keeping the build minimal.
+- **Match**: correctly identified `setTimeout` + `clearTimeout` as the core mechanism and explained *why* it produces "reset the clock on every call" behavior (only the last-scheduled timer survives to fire). Correctly named closures as the requirement for remembering the timer ID across multiple invocations of the returned function.
+- **Plan**: two real design points caught via guided tracing before any code was written: (1) the timer variable must live in `debounce`'s own scope, not re-declared inside the returned function, or there's nothing to compare against/clear; (2) `clearTimeout` must run before assigning a new `setTimeout` result to the same variable — traced through what happens if reversed (immediately self-cancels the timer just set). Also self-corrected a syntax slip (`fn.apply(this.args)` → recognized `apply` needs separate `(thisArg, argsArray)`, then correctly concluded no `this` binding was even needed, simplifying to `fn(...args)`).
+- **Implement**: clean first-pass code in `sandbox/Node.js/week-3/debounce/debounce.js`, matching the planned design exactly — no bugs introduced.
+- **Review**: unprompted, noticed the module had no way to be tested/imported (missing `export default`). Correctly predicted behavior for two live-tested cases before running them: (1) a two-call burst 50ms apart — correctly named which call's args survive; on the follow-up "how many ms after the first call" question, needed one guided retrace to correct 50ms → 250ms (missed that the 200ms delay counts from the *second* call's timestamp, not from t=0) — self-corrected immediately once walked through it; (2) a single isolated call — correctly reasoned it fires normally after `delayMs`, since `clearTimeout(undefined)` is a documented safe no-op. Both confirmed via `node test.js` (burst: only `call2` logged, fired ~218ms after the reset; single call: fired ~218ms after, consistent with `setTimeout`'s delay being a floor rather than an exact guarantee — a genuine new fact surfaced by the live run, not a bug).
+- **Evaluate**: correctness confirmed for in-scope behavior (trailing-edge, last-call args, single-call case). Known, deliberately out-of-scope gaps named: no `cancel()`/`flush()`, no handling of `fn` throwing inside the `setTimeout` callback (would surface as an uncaught exception).
+
+**Problems solved**:
+| Problem | Difficulty | Result | Notes |
+|---|---|---|---|
+| Warm-up recheck: dimensional analysis, fresh scenario (MB/(MB/sec)) | Med | ✅ no hints, "why" explained unprompted | Confirms Session 7's flagged gap resolved |
+| Warm-up recheck: timestamp-reset starvation mechanism | Med | ⚠️ (1 guided retrace to precise mechanism) | Conclusion/fix was already correct; causal explanation needed sharpening |
+| Debounce — Understand (leading/trailing-edge ambiguity, scope decision) | Med | ✅ unprompted, good scoping | |
+| Debounce — Match (`setTimeout`/`clearTimeout` + closure reasoning) | Med | ✅ no hints | |
+| Debounce — Plan (timer-variable scope, clear-before-reschedule ordering) | Hard | ✅ (2 real design points caught via guided tracing pre-code) | Same discipline as rate limiter's pre-code bug-catching |
+| Debounce — Implement | Easy | ✅ clean first pass | |
+| Review: missing `export default` for testability | Easy | ✅ self-identified unprompted | |
+| Review: burst-call timing prediction (250ms) | Med | ⚠️ (1 wrong attempt: 50ms, missed the reset shifts the anchor) | Self-corrected immediately once retraced |
+| Review: single-call edge case (`clearTimeout(undefined)` safety) | Easy | ✅ no hints | |
+
+**Self-rating** (1–5): 5
+
+**Key takeaway**: Session 7's dimensional-analysis gap is genuinely resolved — a fresh, differently-shaped rate/time conversion (MB/sec instead of tokens/sec) was solved correctly with the unit-cancellation reasoning stated unprompted. The debounce build itself had no implementation bugs at all; the two real learning moments were both about *tracing state across time* rather than syntax: catching the clear-before-reschedule self-cancellation bug at the Plan stage (before it could become a runtime bug), and correcting the burst-timing prediction (the delay resets from the *last* call's timestamp, not from the first call) — the same "anchor point" reasoning that drove last session's starvation bug, now showing up as a generalizable habit rather than a one-off fix.
+
+**To revisit**:
+- Timestamp-reset starvation mechanism (Session 7) — recall/fix are solid, but the causal explanation needed one guided sharpening today; not concerning yet (resolved same-exchange), but worth a plain "explain why this bug happens" check next time it's relevant, without walking through the trace for them.
+- No new gaps flagged from today's build — clean session across warm-up and main work alike.
+
+Week 3 remaining: 1 of 3 timed builds (in-memory cache with eviction), the System Design Checklist skim + scaling follow-up question, and the rapid-fire "what would you use here?" drill.
+
+---
+
 ## Milestone Tracker
 | Milestone | Target Date | Done |
 |---|---|---|
 | Week 1 complete | | [x] 2026-08-24 |
 | Week 2 complete | | [x] 2026-08-28 |
-| Week 3 complete | | [ ] (raw `http` REST API build done 2026-08-29; Express 4 rebuild w/ middleware done 2026-08-29; timed build 1/3 — rate limiter — done 2026-08-30; 2 timed builds remain: debounced file watcher, in-memory cache w/ eviction) |
+| Week 3 complete | | [ ] (raw `http` REST API build done 2026-08-29; Express 4 rebuild w/ middleware done 2026-08-29; timed builds 2/3 done — rate limiter 2026-08-30, debounced file watcher 2026-08-31; 1 timed build remains: in-memory cache w/ eviction) |
 
 ---
 
@@ -294,3 +331,4 @@ Week 3 remaining: 2 of 3 timed builds (debounced file watcher, in-memory cache w
 | 2026-08-29 (Session 5) | Warm-up 2/2 no hints; REST API build solid on first structural pass, 4 spec-conformance issues found via live testing (3 self-fixed instantly, 1 needed one explanation) | Two wrong guesses during planning (`req.path`, `path.parse()` for URL routing) corrected via guided questions to the `URL` class. Genuine new fact: Node's `http` module silently strips any body passed to `.end()` on 204/304/1xx responses (spec-mandated bodyless codes) — not a general stream behavior, a status-code-specific internal special case. Nothing flagged for dedicated recheck |
 | 2026-08-29 (Session 6) | Warm-up 1/2 no hints (301 misflagged as bodyless, same-exchange correction); Express rebuild solid first pass; 2 real ordering bugs found via live testing (both self-diagnosed once shown evidence, fix itself needed direct explanation); async-crash demo + fix both correct | Middleware-ordering principle (logging first, auth before parsing) needed direct explanation rather than self-derivation — flagged for a fresh scenario next time. Sync-vs-async error-catching distinction and the crash-not-hang consequence landed correctly and precisely in the wind-down teach-back |
 | 2026-08-30 (Session 7) | Warm-up 2/2 no hints (middleware-ordering principle generalized to a new scenario — confirms Session 6 retention); rate limiter full UMPIRE cycle: Understand/Plan/Implement/Review mostly ✅ (2 design bugs self-corrected pre-code, 3 real bugs found via live testing/tracing, all self-diagnosed); Match (algorithm survey) and `Retry-After` formula (units) both explained directly as genuine gaps | Rate-limiter algorithm survey beyond sliding-window-log was a genuine gap, explained directly — token bucket choice/justification sound once informed. Dimensional-analysis confusion (mixing a timestamp with a rate) surfaced twice on the `Retry-After` formula — flagged as the session's main recurring gap, worth a fresh scenario next time. Timestamp-reset starvation bug under repeated polling was a strong, unprompted catch — real, non-obvious correctness issue found by testing the refill path instead of only a tight burst |
+| 2026-08-31 (Session 8) | Warm-up: dimensional-analysis recheck ✅ no hints (fresh MB/(MB/sec) scenario, unit-cancellation reasoning stated unprompted — Session 7 gap resolved); starvation-mechanism recall ⚠️ (1 guided retrace to precise causal explanation). Debounce build: Understand/Match/Implement ✅ no hints; Plan caught 2 real design points (timer scope, clear-before-reschedule ordering) via guided tracing pre-code; Review self-identified missing export, 1 wrong burst-timing prediction (50ms → corrected to 250ms) | No new gaps — clean session. Burst-timing miscalculation (forgetting the debounce delay resets from the *last* call's timestamp, not the first) self-corrected immediately once retraced; same "anchor point" reasoning as Session 7's starvation bug, now generalizing rather than needing a fresh explanation each time |
