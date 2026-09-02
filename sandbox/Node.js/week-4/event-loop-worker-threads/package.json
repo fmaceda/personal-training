@@ -1,0 +1,6 @@
+{
+  "name": "week-4-event-loop-worker-threads",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true
+}
