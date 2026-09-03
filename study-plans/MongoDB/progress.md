@@ -37,7 +37,7 @@
 ## Milestone Tracker
 | Milestone | Target Date | Done |
 |---|---|---|
-| Week 1 complete | | [ ] (6/7 tasks done — "Review: Problem-Solving Framework" + cold end-to-end checkpoint still open) |
+| Week 1 complete | | [ ] (6.5/7 tasks done — "Review: Problem-Solving Framework" completed 2026-09-03 outside session; only the cold end-to-end checkpoint remains) |
 | Week 2 complete | | [ ] |
 
 ---

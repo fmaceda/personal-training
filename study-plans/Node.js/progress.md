@@ -471,7 +471,7 @@ Week 4 remaining: Jest/Vitest tests with mocked timers/I/O, the OWASP Node.js se
 **To revisit**:
 - A recurring, cross-session pattern is now visible across 3 different sessions and topics: a **directionally-correct-but-imprecise first-pass answer that needs one guided nudge to reach the precise mechanism** — Session 10 (call-stack-empty framing, not "sync runs first"), Session 11 (EventEmitter's internal registry, not "the listener holds itself"), Session 12 (today's test-design rationale). Each instance resolved same-exchange, but the pattern itself is now worth naming and watching for, not just the individual facts — see tracker.md's Active Weak Areas.
 
-Week 4 remaining: the OWASP Node.js security cheat sheet (self-paced, in progress outside session).
+Week 4 remaining: none — the OWASP Node.js security cheat sheet was completed 2026-09-03 outside session, closing out Week 4 entirely.
 
 ---
 
@@ -515,8 +515,8 @@ Week 4 remaining: the OWASP Node.js security cheat sheet (self-paced, in progres
 |---|---|---|
 | Week 1 complete | | [x] 2026-08-24 |
 | Week 2 complete | | [x] 2026-08-28 |
-| Week 3 complete | | [ ] (raw `http` REST API build, Express 4 rebuild, all 3 timed builds — rate limiter 2026-08-30, debounce 2026-08-31, LRU cache 2026-08-31 — and the rapid-fire drill all done; only the System Design Checklist skim + scaling follow-up remains, in progress outside the session) |
-| Week 4 complete | | [x] 2026-09-03 (event-loop blocking, memory leaks, Vitest mocked-timer/I/O tests, and the timed mock interview all done; OWASP reading is self-paced outside session, not gating this milestone) |
+| Week 3 complete | | [x] 2026-09-03 (raw `http` REST API build, Express 4 rebuild, all 3 timed builds — rate limiter 2026-08-30, debounce 2026-08-31, LRU cache 2026-08-31 — the rapid-fire drill, and the System Design Checklist skim, all done) |
+| Week 4 complete | | [x] 2026-09-03 (event-loop blocking, memory leaks, Vitest mocked-timer/I/O tests, the timed mock interview, and the OWASP Node.js security cheat sheet reading — all done) |
 
 ---
 

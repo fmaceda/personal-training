@@ -14,6 +14,7 @@ When starting a new study plan, check here first before writing new notes.
 | [problem-solving-framework.md](concepts/problem-solving-framework.md) | UMPIRE / structured approach for coding problems | all coding topics |
 | [oop-principles.md](concepts/oop-principles.md) | SOLID, encapsulation, inheritance, polymorphism, composition | system-design, OOP languages |
 | [garbage-collection-reachability.md](concepts/garbage-collection-reachability.md) | GC reachability model for memory leaks; common sources (unbounded listeners, closures, unbounded caches) | Node.js, system-design, any GC'd-language interview question |
+| [event-loop-ordering.md](concepts/event-loop-ordering.md) | Event loop phases, `nextTick`/Promise microtask drain-to-exhaustion semantics, `setTimeout` vs. `setImmediate` ordering | Node.js, any async-ordering interview question |
 
 ## Patterns (`memory/patterns/`)
 
@@ -28,6 +29,7 @@ When starting a new study plan, check here first before writing new notes.
 | [sql-window-functions.md](patterns/sql-window-functions.md) | Window function syntax, ranking, LAG/LEAD, running totals, frame clauses | SQL |
 | [sql-joins-pitfalls.md](patterns/sql-joins-pitfalls.md) | Join type reference, fan-out/duplicate-row traps, NULL behavior, EXISTS vs IN | SQL |
 | [sql-aggregation-pitfalls.md](patterns/sql-aggregation-pitfalls.md) | WHERE vs HAVING, the "HAVING needs SELECT" misconception, double-aggregating a pre-aggregated column, COUNT(*) vs COUNT(column) | SQL |
+| [stream-backpressure.md](patterns/stream-backpressure.md) | `highWaterMark`, `write()`'s boolean return, `'drain'` event, why `pipeline()` beats manual `.pipe()` chaining | Node.js, system-design (large-payload handling) |
 
 ---
 
