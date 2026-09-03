@@ -397,6 +397,44 @@ Week 4 remaining: memory-leak sources, Jest/Vitest tests with mocked timers/I/O,
 
 ---
 
+### [2026-09-02] Session 11 — Week 4 continued: memory-leak sources (same-day continuation of Session 10)
+
+**Duration**: ~45 min
+
+**Covered**:
+- **Warm-up** (2/2, both resolving/confirming Session 10 items): the async-error-crash generalization check, this time in a deliberately non-HTTP scenario (`setInterval` calling an un-awaited async `runNightlyJob()`) — correctly and **fully unprompted** identified the process crashes, resolving the flag from Session 10 (previously needed a nudge in the raw-`http` context; now generalizes cleanly away from web frameworks entirely). Worker-per-request CPU-oversubscription recall (50 concurrent `/hash` calls under the un-pooled fix) — ✅ no hints, confirms Session 10 retention.
+- **Memory-leak conceptual foundation**: asked what has to be true for an object to leak despite a running GC — correctly and unprompted derived the core idea: **the object is still reachable from somewhere**. This became the throughline for the rest of the session.
+- **Three leak sources, connected back to prior work via the reachability model**:
+  1. **`EventEmitter` listeners** (Week 2's leak-and-fix exercise): first answer ("the `.on()` listener" holds itself alive) was directionally right but imprecise; sharpened via one guided question to the actual mechanism — the `EventEmitter` instance itself maintains an internal listener registry per event name, so as long as the emitter is reachable (e.g., a long-lived event bus), every listener in that registry — and anything its closure captured — stays reachable too.
+  2. **Closures holding references**: generalized the exact same "container outlives what it holds" logic to a brand-new scenario (a long-lived singleton storing a closure that captured a large object) — ✅ no hints, correct and precise on the first attempt.
+  3. **Unbounded caches** (tied directly to Week 3's own `LRUCache`): correctly identified "never evicts, grows unbounded" unprompted; refined with the reachability framing — the `Map` itself is the long-lived container, and since nothing ever removes an old key, every entry ever inserted stays reachable forever.
+- **Live demo** (`sandbox/Node.js/week-4/memory-leak-demo/demo.js`, run with `--expose-gc`): reused Week 3's own `LRUCache` class directly rather than reimplementing it. Fed 200,000 unique "requests" through both an unbounded `Map` and the `LRUCache` (capacity 1000), forcing a full GC before each `process.memoryUsage()` reading for accuracy.
+  - **Prediction**: correctly ranked the big-picture shape (baseline < LRU < unbounded), but predicted `after-clearing > after-LRU`.
+  - **Actual results**: baseline 3.78MB → after-unbounded-cache **81.08MB** (+77MB) → after-clearing 3.97MB → after-LRU-cache 3.97MB. The two middle readings came out identical, not ordered as predicted.
+  - **Reflection on why**: first explanation ("`measure()` forces `gc()` at the end in both cases") was incorrect — GC-forcing is identical across all four measurements, so it can't be the differentiator between two of them matching and two not. Corrected directly: it's a **measurement-scale/granularity** issue — 1000 live LRU entries (~0.2-0.3MB) is too small relative to the ~4MB baseline and V8's heap-allocation granularity to reliably register at 2-decimal precision; those entries are still fully reachable (`lru` stays in scope) and were never collected, they're just too small a quantity of memory to show up against rounding/noise — a different, much smaller-scale question than the 80MB unbounded-vs-baseline gap, which was easily visible. Flagged as a useful empirical-methodology lesson: a controlled comparison can be under-powered to detect a real but small effect.
+
+**Problems solved**:
+| Problem | Difficulty | Result | Notes |
+|---|---|---|---|
+| Warm-up: async-error-crash, non-HTTP scenario | Med | ✅ fully unprompted | Resolves Session 10's flagged generalization gap |
+| Warm-up recheck: worker-per-request CPU oversubscription | Easy/Med | ✅ no hints | Confirms Session 10 retention |
+| Memory-leak core definition (reachability) | Med | ✅ unprompted, no hints | |
+| `EventEmitter` leak mechanism (Week 2 tie-back) | Med | ⚠️ (1 guided nudge from "the listener" to "the emitter's internal registry") | |
+| Closures-holding-references generalization | Med | ✅ no hints, correct on first attempt | |
+| Unbounded-cache leak mechanism (Week 3 LRU tie-back) | Easy/Med | ✅ no hints | |
+| Live demo prediction (heap usage ranking across 4 measurements) | Med | ⚠️ (big-picture order correct; fine-grained middle-two ordering wrong) | |
+| Reflection: why after-clearing ≈ after-LRU, not ordered as predicted | Hard | ⚠️ (1 incorrect attempt — blamed GC-forcing, which was controlled for; corrected directly to a scale/granularity explanation) | Genuine gap in experimental reasoning, not recall |
+
+**Self-rating** (1–5): 5
+
+**Key takeaway**: The reachability model ("a leak is just unintended reachability, not memory escaping GC's notice") transferred cleanly across all three sources today — `EventEmitter` listeners, closures, and unbounded caches are the same underlying shape, just different containers. The live demo's most valuable moment wasn't the big, obvious 77MB gap (predicted correctly) — it was the small, unpredicted one: a controlled experiment showing "no visible difference" between two conditions doesn't always mean "no real difference," it can mean the effect is real but too small for the measurement's resolution to catch, which is a distinct and important failure mode from "my hypothesis was wrong."
+
+**To revisit**: Nothing flagged as a recurring gap — the one incorrect reflection (blaming GC-forcing instead of measurement scale) resolved same-exchange with a direct explanation, worth remembering conceptually but not a dedicated recheck candidate yet.
+
+Week 4 remaining: Jest/Vitest tests with mocked timers/I/O, the OWASP Node.js security cheat sheet, and a timed mock interview.
+
+---
+
 ## Milestone Tracker
 | Milestone | Target Date | Done |
 |---|---|---|
@@ -419,3 +457,4 @@ Week 4 remaining: memory-leak sources, Jest/Vitest tests with mocked timers/I/O,
 | 2026-08-31 (Session 8) | Warm-up: dimensional-analysis recheck ✅ no hints (fresh MB/(MB/sec) scenario, unit-cancellation reasoning stated unprompted — Session 7 gap resolved); starvation-mechanism recall ⚠️ (1 guided retrace to precise causal explanation). Debounce build: Understand/Match/Implement ✅ no hints; Plan caught 2 real design points (timer scope, clear-before-reschedule ordering) via guided tracing pre-code; Review self-identified missing export, 1 wrong burst-timing prediction (50ms → corrected to 250ms) | No new gaps — clean session. Burst-timing miscalculation (forgetting the debounce delay resets from the *last* call's timestamp, not the first) self-corrected immediately once retraced; same "anchor point" reasoning as Session 7's starvation bug, now generalizing rather than needing a fresh explanation each time |
 | 2026-08-31 (Session 9) | Warm-up recheck 2/2 no hints (debounce closure-scope + ordering-bug reasoning, confirms Session 8 retention); LRU cache full UMPIRE cycle: Understand/Plan/Implement/Review/Evaluate all ✅ (eviction-policy landscape a genuine gap, explained directly; self-diagnosed own O(N) timestamp-scan flaw unprompted; 2 real edge cases caught pre-code; zero runtime bugs — cleanest of the 3 timed builds); rapid-fire drill 5/6 | Eviction-policy names (LRU/LFU/FIFO/random) were a genuine gap, applied correctly once informed. `worker_threads` memory-sharing misconception caught on the rapid-fire drill (threads don't share memory by default, contra what was said) — previews Week 4, flag for a fresh recheck once that week is covered formally |
 | 2026-09-02 (Session 10) | Warm-up: `worker_threads` fresh scenario honestly flagged as unfamiliar (expected, not yet formally taught); LRU `get()` recency recheck ✅ no hints. Event-loop-blocking mechanism ⚠️ (1 guided reframe); clustering-scoping ✅ no hints; blocking demo predicted and proved live; diagnosis tools (`--inspect`/`--prof`/`monitorEventLoopDelay`) explained directly as genuine gaps; GC-pause vs. sustained-block distinction explained directly, first live demo flawed and self-corrected; `worker_threads` fix built and live-verified | Async-error-crash consequence (Session 6, marked resolved) needed 1 guided nudge in a new context (raw `http` vs. Express) — flagged for a cleaner generalization recheck. Two of Claude's own errors caught and corrected transparently this session: a flawed GC-pause demo (conflated with its own allocation-loop blocking) and an incorrect claim about sustained blocks spanning "multiple consecutive intervals" (actual mechanism: the monitor's own timer is blocked too, so it's spike magnitude that signals a real block, not interval count) |
+| 2026-09-02 (Session 11) | Warm-up 2/2: async-error-crash generalization ✅ fully unprompted in a fresh non-HTTP scenario (resolves Session 10's flag); worker-per-request CPU-oversubscription recall ✅ no hints. Memory-leak reachability model derived unprompted; all 3 leak sources (EventEmitter listeners, closures, unbounded caches) connected correctly to prior work, one needing a precision nudge (EventEmitter). Live heap-usage demo: big-picture prediction correct (77MB gap, unbounded vs. LRU), fine-grained ordering of the two near-baseline readings wrong, with one incorrect reflection attempt before landing on the real (measurement-scale/granularity) explanation | Async-error-crash consequence now confirmed generalized (no longer flagged). New, one-off gap: attributed a "no visible difference" experimental result to the wrong cause (blamed GC-forcing instead of measurement scale/granularity) — resolved same-exchange via direct explanation, not yet a recurring pattern |

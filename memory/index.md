@@ -13,6 +13,7 @@ When starting a new study plan, check here first before writing new notes.
 | [recursion-fundamentals.md](concepts/recursion-fundamentals.md) | Recursion mechanics, base cases, call stack mental model | algorithms, trees, graphs, DP |
 | [problem-solving-framework.md](concepts/problem-solving-framework.md) | UMPIRE / structured approach for coding problems | all coding topics |
 | [oop-principles.md](concepts/oop-principles.md) | SOLID, encapsulation, inheritance, polymorphism, composition | system-design, OOP languages |
+| [garbage-collection-reachability.md](concepts/garbage-collection-reachability.md) | GC reachability model for memory leaks; common sources (unbounded listeners, closures, unbounded caches) | Node.js, system-design, any GC'd-language interview question |
 
 ## Patterns (`memory/patterns/`)
 
