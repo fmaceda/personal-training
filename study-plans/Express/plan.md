@@ -1,9 +1,9 @@
 # Study Plan: Express
 
-**Created**: 2026-08-21
-**Target completion**: 2026-09-11
-**Current level** (1–5): ?
-**Hours/week available**: 8-12 (set 2026-08-21)
+**Created**: 2026-08-21<br>
+**Target completion**: 2026-09-11<br>
+**Current level** (1–5): ?<br>
+**Hours/week available**: 8-12 (set 2026-08-21)<br>
 **Target role/company**: ?
 
 > **FYI — canonical plan**: This is the canonical, deep-dive Express.js plan for this repo. The [MEAN Stack plan](../mean-stack/plan.md) previously had its own Week 1 covering Express routing/middleware/REST API design; that content now points here instead of duplicating it. This plan is self-contained — work through it directly regardless of whether the MEAN Stack plan is also active.
@@ -131,7 +131,8 @@ Check `memory/index.md` — these should be understood before starting:
 
 | Date | Concept/Problem | Why it was hard | Next action |
 |---|---|---|---|
-| | | | |
+| 2026-09-06 | Directionally-correct-but-imprecise first-pass answers (router mount-path mechanics stated backwards, `res`-as-stream rationale too generic, over-elaborated on `next()`-doubled with a speculative wrong claim, circular reasoning on `asyncHandler` reliability before naming the async-throw-becomes-rejection guarantee) | Cross-session recurring pattern (see `progress/tracker.md` Active Weak Areas) — general shape of the answer tends to be right unprompted, precise mechanism needs one nudge | Keep flagging if it recurs in Week 2/3; each instance still resolves within the same exchange, so treat as stable, not worsening |
+| 2026-09-06 | Error-middleware arity mechanism (`fn.length`) not known unprompted | Genuinely obscure JS/Express-internals detail, not previously covered anywhere in the Node.js plan | No action needed — landed cleanly once taught; watch for retention in Week 3 practical checkpoint |
 
 ---
 
