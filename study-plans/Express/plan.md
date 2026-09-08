@@ -79,13 +79,13 @@ Check `memory/index.md` — these should be understood before starting:
 ### Week 1: Routing & the Middleware Chain
 **Goal**: Deep, articulate grasp of how Express dispatches a request — route matching, router composition, and the full middleware execution model, including error-handling middleware.
 **Tasks**:
-- [ ] Read: Express Routing guide — route params (`:id`), optional/wildcard segments, query strings, route matching order (first match wins, order-dependent)
-- [ ] Practice: build a small app with multiple `express.Router()` instances mounted at different path prefixes; deliberately misorder two routes that would both match a request and observe/explain the result
-- [ ] Read: Express Writing middleware guide — the `(req, res, next)` signature, what happens when `next()` is omitted or called twice, `next(err)` short-circuiting to error middleware
-- [ ] Read: Express error-handling guide — the 4-arg `(err, req, res, next)` signature, why Express identifies error middleware by arity, and default error handler behavior
-- [ ] Practice: write a chain of custom middleware (logger → auth stub → validator stub) plus one built-in (`express.json()`) and one third-party (`morgan` or `cors`); trace execution order on paper before running it
-- [ ] Practice: introduce a thrown/rejected error inside an `async` route handler and confirm it does *not* automatically reach error middleware unless forwarded — fix it (wrapper helper or `next(err)`)
-- [ ] Review: [Complexity Analysis](../../memory/concepts/complexity-analysis.md) — reason about middleware-chain overhead as request volume grows
+- [x] Read: Express Routing guide — route params (`:id`), optional/wildcard segments, query strings, route matching order (first match wins, order-dependent)
+- [x] Practice: build a small app with multiple `express.Router()` instances mounted at different path prefixes; deliberately misorder two routes that would both match a request and observe/explain the result
+- [x] Read: Express Writing middleware guide — the `(req, res, next)` signature, what happens when `next()` is omitted or called twice, `next(err)` short-circuiting to error middleware
+- [x] Read: Express error-handling guide — the 4-arg `(err, req, res, next)` signature, why Express identifies error middleware by arity, and default error handler behavior
+- [x] Practice: write a chain of custom middleware (logger → auth stub → validator stub) plus one built-in (`express.json()`) and one third-party (`morgan` or `cors`); trace execution order on paper before running it
+- [x] Practice: introduce a thrown/rejected error inside an `async` route handler and confirm it does *not* automatically reach error middleware unless forwarded — fix it (wrapper helper or `next(err)`)
+- [x] Review: [Complexity Analysis](../../memory/concepts/complexity-analysis.md) — reason about middleware-chain overhead as request volume grows
 
 **Checkpoint**: Given an unfamiliar Express app with several routers and middleware, can I predict execution order and correctly explain why a given error either does or doesn't reach the error handler?
 
@@ -94,14 +94,14 @@ Check `memory/index.md` — these should be understood before starting:
 ### Week 2: REST API Design, Validation, Error Handling, Auth & Config
 **Goal**: Design and implement a conventional REST API surface with centralized validation, centralized error handling, and a working auth pattern.
 **Tasks**:
-- [ ] Read: REST resource-naming conventions (plural nouns, nesting depth limits), HTTP verb/status-code pairing reference (200/201/204/400/401/403/404/409/422/500), pagination strategies (offset/limit vs. cursor-based) and their trade-offs, versioning strategies (URL path vs. header vs. query param)
-- [ ] Practice: design (on paper first) a small resource API (e.g., `/api/v1/orders`, nested `/api/v1/orders/:id/items`) — justify verb/status/pagination/versioning choices out loud
-- [ ] Read: `zod` or `joi` docs; implement a validation middleware factory that validates `req.body`/`req.params`/`req.query` against a schema and forwards a structured 422 error on failure
-- [ ] Practice: implement one centralized error-handling middleware that normalizes validation errors, not-found errors, and unexpected errors into a consistent JSON error shape and correct status code
-- [ ] Read: [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html); implement session-based auth (cookie + server-side session) on one route set and JWT-based auth (verify middleware, `Authorization: Bearer`) on another
-- [ ] Practice: build a route-guard middleware (`requireAuth`, `requireRole`) and apply it selectively across a router
-- [ ] Drill: teach-back — session vs. JWT trade-offs (statefulness/revocation, CSRF exposure, storage, scaling across instances)
-- [ ] Practice: set up environment-based config (`dotenv` + a config module) with distinct dev/test/prod values; verify secrets are excluded from source control (`.env` in `.gitignore`)
+- [x] Read: REST resource-naming conventions (plural nouns, nesting depth limits), HTTP verb/status-code pairing reference (200/201/204/400/401/403/404/409/422/500), pagination strategies (offset/limit vs. cursor-based) and their trade-offs, versioning strategies (URL path vs. header vs. query param)
+- [x] Practice: design (on paper first) a small resource API (e.g., `/api/v1/orders`, nested `/api/v1/orders/:id/items`) — justify verb/status/pagination/versioning choices out loud *(done via a task-tracker/comments API scenario rather than the orders example)*
+- [x] Read: `zod` or `joi` docs; implement a validation middleware factory that validates `req.body`/`req.params`/`req.query` against a schema and forwards a structured 422 error on failure
+- [x] Practice: implement one centralized error-handling middleware that normalizes validation errors, not-found errors, and unexpected errors into a consistent JSON error shape and correct status code
+- [x] Read: [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html); implement session-based auth (cookie + server-side session) on one route set and JWT-based auth (verify middleware, `Authorization: Bearer`) on another *(OWASP cheat sheet applied as best-practice fallback — DMSi Standards connector not yet authenticated this plan; see progress.md Session 2)*
+- [x] Practice: build a route-guard middleware (`requireAuth`, `requireRole`) and apply it selectively across a router
+- [x] Drill: teach-back — session vs. JWT trade-offs (statefulness/revocation, CSRF exposure, storage, scaling across instances)
+- [x] Practice: set up environment-based config (`dotenv` + a config module) with distinct dev/test/prod values; verify secrets are excluded from source control (`.env` in `.gitignore`) *(built hands-on in `sandbox/Node.js/week-4/config-env/` 2026-09-08 — NODE_ENV-driven `.env.<env>` loading, a `zod`-validated fail-fast config module, and a scoped `.gitignore`; verified live by actually running it: happy path against `.env.development` and the fail-fast path under a missing `.env.test`)*
 
 **Checkpoint**: Can I design a small multi-resource REST API from a verbal spec — correct status codes, a validation middleware, a centralized error handler, and a working auth guard — without hints?
 
@@ -138,3 +138,4 @@ Check `memory/index.md` — these should be understood before starting:
 
 ## Resources Used
 *(Track what actually helped)*
+- `sandbox/Express.js/week-2/checkpoint/` — a complete, working reference implementation from the Week 2 timed checkpoint (event-RSVP API: routing, `zod` validation, centralized error handling, JWT auth, creator-only ownership guard). Left in place as a real example to reference for Week 3's practical checkpoint and for interview review.
