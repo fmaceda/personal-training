@@ -30,6 +30,7 @@ When starting a new study plan, check here first before writing new notes.
 | [sql-joins-pitfalls.md](patterns/sql-joins-pitfalls.md) | Join type reference, fan-out/duplicate-row traps, NULL behavior, EXISTS vs IN | SQL |
 | [sql-aggregation-pitfalls.md](patterns/sql-aggregation-pitfalls.md) | WHERE vs HAVING, the "HAVING needs SELECT" misconception, double-aggregating a pre-aggregated column, COUNT(*) vs COUNT(column) | SQL |
 | [stream-backpressure.md](patterns/stream-backpressure.md) | `highWaterMark`, `write()`'s boolean return, `'drain'` event, why `pipeline()` beats manual `.pipe()` chaining | Node.js, system-design (large-payload handling) |
+| [http-app-testability-pattern.md](patterns/http-app-testability-pattern.md) | Splitting app construction (`app.js`) from server startup (`server.js`) so integration tests can hold a bare app without binding a real port; Supertest's ephemeral-port mechanism; mocking a dependency to force an otherwise-unreachable error path; the `.env.test`-missing gotcha with fail-fast config validation | Express, Node.js, any HTTP-framework testing |
 
 ---
 

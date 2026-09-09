@@ -80,6 +80,44 @@ Also surfaced, mid-debugging, several genuine ESM/Node runtime gotchas while get
 
 ---
 
+### [2026-09-08] Session 3
+**Duration**: ~1 session (Week 3, partial: Testing)
+**Covered**:
+- Warm-up: 2 recall checks on Session 2 — API-versioning "coexistence enables independent migration" reasoning (fully correct, precise, unprompted this time) and the session/JWT CSRF-vs-XSS flip (fully correct, both directions, unprompted) — both items previously flagged as needing a nudge are now confirmed resolved cold
+- Why Supertest can test an Express app without binding a real network port: it wraps `app` with `http.createServer(app)` internally and listens on an OS-assigned ephemeral port (port `0`), tearing the server down after — landed with one nudge (first answer: "in-memory server," not quite precise)
+- **App/server split for testability**: diagnosed unprompted that the existing `server.js` (which built `app` *and* called `app.listen()` unconditionally in one file) would bind a real port the instant a test file imported it; correctly proposed the standard fix (split into `app.js`, exporting the bare Express app, and a thin `server.js` that imports it and calls `.listen()`) — I performed the actual file split
+- Test runner choice for this ESM (`"type": "module"`) project: chose Vitest over Jest (native ESM support, no `--experimental-vm-modules` config needed, consistent with Vitest usage in the Node.js plan) — installed `vitest` + `supertest`, added `.env.test`, wired `npm test`
+- Wrote and ran real Supertest integration tests against `sandbox/Express.js/week-2/checkpoint/`:
+  - `POST /login` happy path (200 + `token`) — fully correct, unprompted
+  - `POST /events` with no `Authorization` header and with a garbage token, both expecting 401 — **initial assertions were weak** (`not.toHaveProperty("token")`, which would pass even on an unrelated bug); strengthened to assert the real error-handler shape (`{ error: "UnauthorizedError" }`) after I pointed it out
+  - `POST /events` with valid auth but a missing required field → 422
+  - **Self-driven, not asked for**: a `PUT /events/:id` 403 case using a *second* logged-in user against an event they don't own, correctly exercising `checkOwnership` — built with a `beforeAll` fetching both users' real tokens via `/login`, matching the "get a token by calling `/login`" design decision made just before writing it
+  - A mocked-dependency test forcing the generic fallback branch of `errorHandler` (`vi.spyOn(eventStore, "getAll")` throwing inside a plain sync `GET /events` handler with no `asyncHandler`) — correctly reasoned that Express's router auto-catches a synchronous throw and routes it to error middleware even without an explicit wrapper
+  - All 8 tests passing by the end, verified via actual `vitest run` output, not just read
+- **Recurrence, not a fresh miss**: 401-vs-403 classification for an invalid/malformed token was asked again (this exact point was self-corrected last session after one nudge) — this time it did **not** resolve on a nudge; a second attempt reasoned from the status name ("403 because the token is forbidden") rather than the authentication-state rule, and needed the full explanation given directly. Landed correctly and applied immediately afterward (all 401 assertions in the actual tests were correct). Logged in the tracker as a genuine recurrence rather than re-marking resolved.
+- Along the way: found and fixed a real config-wiring bug in `app.js` — `config.jwtSecret`/`config.jwtExpiresIn` referenced flat properties that don't exist on the config object (they're nested under `config.auth.*`); the app "worked" only because `JWTUtils`'s constructor has a same-named default parameter that silently fell back to reading `process.env.JWT_SECRET` directly, masking the bug. Self-diagnosed correctly and self-fixed with no hint once asked to compare the export shape against the usage site.
+
+**Problems solved**:
+| Problem | Difficulty | Result | Notes |
+|---|---|---|---|
+| Warm-up: versioning "coexistence" reasoning | Easy | ✅ | Precise and unprompted — confirms Session 2's nudged item is genuinely resolved |
+| Warm-up: session/JWT CSRF-vs-XSS flip | Medium | ✅ | Both directions correct and unprompted — confirms Session 2's missed item is genuinely resolved |
+| Supertest ephemeral-port mechanism | Easy | ⚠️ | "In-memory server" first guess, landed precisely after one nudge |
+| Diagnosing the `app.listen()`-on-import problem + proposing the app/server split | Medium | ✅ | Fully self-derived, unprompted |
+| Config-wiring bug (`config.jwtSecret` vs. `config.auth.jwtSecret`) | Medium | ✅ | Correctly diagnosed *why* it silently worked (JWTUtils's default-param fallback to `process.env`) and self-fixed with no hint |
+| Login happy-path Supertest test | Easy | ✅ | Fully correct, unprompted |
+| 401 auth-guard tests (no token / invalid token) | Medium | ⚠️ | Correct status codes, but initial assertions were too weak (didn't verify error shape) — strengthened once pointed out |
+| 401 vs. 403 for an invalid token (asked again, cold) | Easy | ❌→✅ | **Recurrence**: same distinction self-corrected last session did not resolve on a nudge this time; reasoned from the status-code name rather than the auth-state rule; corrected via full direct explanation, applied correctly right after |
+| 422 validation-failure test | Easy | ✅ | Fully correct, unprompted |
+| 403 ownership-guard test (second user, unasked) | Medium | ✅ | Self-driven addition beyond what was asked; correctly designed `beforeAll` fetching two real tokens via `/login` |
+| Centralized-error-handler 500 test (mocked dependency) | Medium | ✅ | Correctly used `vi.spyOn` to force the fallback branch; also updated the fallback's error shape for clarity and kept the test in sync with the real source rather than asserting stale expected values |
+
+**Self-rating** (1–5): 4
+**Key takeaway**: Testability is a design property, not an afterthought — the `app.js`/`server.js` split exists specifically so tests can hold a bare `app` object without ever touching a real port, and the same principle (isolate the thing you construct from the side effect of running it) shows up again in mocking a store method to force an otherwise-unreachable error path. Also confirmed genuine progress on two previously-nudged items (versioning, CSRF/XSS) from a cold retest — but the 401-vs-403 recurrence is a reminder that "resolved same-session" isn't the same as "resolved," especially under a different framing (reasoning from the status code's *name* rather than its *definition*).
+**To revisit**: 401-vs-403-for-a-bad-token needs real spaced repetition now — it has been explicitly corrected twice (Session 2, and again today) and failed a second nudge attempt this time. Flag again in Session 4 as a cold check, not assumed resolved. Weak initial-assertion instinct (asserting the *absence* of a field instead of the *presence* of the right error shape) is a minor, one-off pattern to watch for in future test-writing.
+
+---
+
 *(Copy the session block above for each new session)*
 
 ---
@@ -89,6 +127,7 @@ Also surfaced, mid-debugging, several genuine ESM/Node runtime gotchas while get
 |---|---|---|
 | Week 1 complete | | [x] (2026-09-06 — checkpoint met: correctly predicted execution order and explained error-routing behavior across an unfamiliar multi-middleware chain) |
 | Week 2 complete | | [x] (2026-09-08 — all 8 tasks covered, and the checkpoint itself passed: a fresh event-RSVP API spec built end-to-end with no hints, verified correct via a live 14-request matrix after self-diagnosing and fixing 3 real bugs plus one precision correction) |
+| Week 3 Testing sub-goal complete | | [x] (2026-09-08, Session 3 — Supertest + Vitest integration tests covering happy path/401/422/403 plus a dedicated centralized-error-handler test, all 8 passing live; `helmet`/rate-limiting/compression/clustering/framework-comparison/timed-checkpoint still open) |
 
 ---
 
@@ -97,3 +136,4 @@ Also surfaced, mid-debugging, several genuine ESM/Node runtime gotchas while get
 |---|---|---|
 | 2026-09-06 | Warm-up 2/2 (one nudge each) + Week 1 walkthrough, mostly unprompted | Directionally-correct-but-imprecise first-pass pattern (see progress log); `fn.length` arity mechanism was new syntax, not a misconception |
 | 2026-09-07 | Warm-up 2/2 fully unprompted + Week 2 walkthrough, mostly unprompted with 3 nudged/scaffolded spots | Directionally-correct-but-imprecise pattern continued (versioning reasoning, CSRF/XSS flip, `requireAuth` scenario); route-guard middleware needed full scaffolding vs. other new topics this session |
+| 2026-09-08 (Session 3) | Warm-up 2/2 fully unprompted (both previously-nudged Session 2 items now confirmed resolved cold) + Week 3 testing work, mostly independent with 2 nudged spots and 1 genuine recurrence | 401-vs-403-for-a-bad-token **recurred** and failed a second nudge attempt (needs real spaced repetition, not assumed resolved); Supertest ephemeral-port mechanism and initial weak test assertions each resolved within one nudge |

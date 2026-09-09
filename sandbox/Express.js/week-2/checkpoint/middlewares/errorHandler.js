@@ -38,8 +38,8 @@ function errorHandler(err, req, res, next) {
   // fallback for anything else (DB errors, thrown exceptions, etc.)
   console.error(err);
   return res.status(err.statusCode || 500).json({
-    error: "InternalError",
-    message: "Something went wrong",
+    error: "InternalServerError",
+    message: "An unexpected error occurred.",
   });
 }
 
