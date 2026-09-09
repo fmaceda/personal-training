@@ -4,6 +4,8 @@ import config from "./config/environment.js";
 import eventStore from "./services/eventStore.js";
 import userStore from "./services/userStore.js";
 
+import helmet from "helmet";
+import rateLimit from "express-rate-limit";
 import validateBody from "./middlewares/validateBody.js";
 import errorHandler from "./middlewares/errorHandler.js";
 import createAuthMiddleware from "./middlewares/createAuthMiddleware.js";
@@ -22,10 +24,18 @@ const authenticateToken = createAuthMiddleware(jwtUtils);
 
 const app = express();
 
+app.use(helmet()); // Security middleware
 app.use(express.json()); // Middleware to parse JSON bodies
 
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  limit: 5, // 5 attempts per window per IP
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
 // POST /login - Authenticate user and return a JWT
-app.post("/login", (req, res, next) => {
+app.post("/login", loginLimiter, (req, res, next) => {
   const user = userStore.verifyCredentials(req.body.email, req.body.password);
 
   if (!user) {

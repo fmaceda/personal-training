@@ -177,3 +177,35 @@ describe("Centralized error handler", () => {
     spy.mockRestore();
   });
 });
+
+describe("Security", () => {
+  it("includes security headers", async () => {
+    const response = await request(app).get("/events");
+
+    expect(response.headers).toHaveProperty(
+      "x-content-type-options",
+      "nosniff",
+    );
+    expect(response.headers).toHaveProperty("x-frame-options", "SAMEORIGIN");
+    expect(response.headers).toHaveProperty("x-xss-protection", "0");
+  });
+});
+
+describe("Rate limiting", () => {
+  it("returns 429 after exceeding the login limit", async () => {
+    vi.resetModules();
+    const { default: freshApp } = await import("../app.js");
+
+    for (let i = 0; i < 5; i++) {
+      const response = await request(freshApp)
+        .post("/login")
+        .send({ email: "admin@domain.com", password: "wrongpass" });
+      expect(response.status).toBe(401);
+    }
+
+    const lastResponse = await request(freshApp)
+      .post("/login")
+      .send({ email: "admin@domain.com", password: "wrongpass" });
+    expect(lastResponse.status).toBe(429);
+  });
+});
