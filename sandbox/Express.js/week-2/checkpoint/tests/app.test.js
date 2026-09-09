@@ -209,3 +209,49 @@ describe("Rate limiting", () => {
     expect(lastResponse.status).toBe(429);
   });
 });
+
+describe("Response compression", () => {
+  it("returns non-compressed responses", async () => {
+    const spy = vi.spyOn(eventStore, "getAll").mockImplementation(() => {
+      return [
+        {
+          id: "1",
+          title: "Event 1",
+          description: "Event 1 Description", 
+          date: "2023-10-10",
+          location: "Location 1",
+        },
+      ];
+    });
+
+    const response = await request(app)
+      .get("/events")
+      .set("Accept-Encoding", "gzip");
+
+    expect(response.headers).not.toHaveProperty("content-encoding");
+
+    spy.mockRestore();
+  });
+
+  it("returns compressed responses", async () => {
+    const spy = vi.spyOn(eventStore, "getAll").mockImplementation(() => {
+      return [
+        {
+          id: "1",
+          title: "Event 1",
+          description: "a".repeat(2000), // Long description to ensure compression
+          date: "2023-10-10",
+          location: "Location 1",
+        },
+      ];
+    });
+
+    const response = await request(app)
+      .get("/events")
+      .set("Accept-Encoding", "gzip");
+
+    expect(response.headers).toHaveProperty("content-encoding", "gzip");
+
+    spy.mockRestore();
+  });
+});

@@ -6,6 +6,7 @@ import userStore from "./services/userStore.js";
 
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
+import compression from "compression";
 import validateBody from "./middlewares/validateBody.js";
 import errorHandler from "./middlewares/errorHandler.js";
 import createAuthMiddleware from "./middlewares/createAuthMiddleware.js";
@@ -26,6 +27,7 @@ const app = express();
 
 app.use(helmet()); // Security middleware
 app.use(express.json()); // Middleware to parse JSON bodies
+app.use(compression()); // Middleware to compress responses
 
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
