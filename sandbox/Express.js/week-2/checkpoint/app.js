@@ -54,6 +54,8 @@ app.post("/login", loginLimiter, (req, res, next) => {
 
 // GET /events - List all events
 app.get("/events", (req, res) => {
+  // UMCOMMENT THE FOLLOWING LINE TO VERIFY CLUSTER WORKERS ARE SERVING REQUESTS
+  // res.set("X-Worker-Pid", String(process.pid)); // TEMP: cluster verification only
   const events = eventStore.getAll();
   res.json(events);
 });
