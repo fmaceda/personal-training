@@ -1,0 +1,9 @@
+# Ignore all .env variants...
+.env
+.env.*
+
+# ...but keep the example template
+!.env.example
+
+# Node modules
+node_modules/
