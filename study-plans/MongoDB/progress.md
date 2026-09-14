@@ -30,6 +30,32 @@
 
 ---
 
+### [2026-09-14] Session 2
+**Duration**: ~1 session (Week 1 checkpoint)
+**Covered**:
+- Warm-up: 2 cold recall questions re-testing Session 1 content
+  - Bucket vs. junction/reference collection for a followers many-to-many — named junction collection correctly and immediately this time (unlike Session 1); the precise *why-not-bucket* mechanism (bucket groups children for a fixed combined read; a follows-relationship needs independent bidirectional point lookups) needed one guided nudge before being stated fully
+  - Extended reference vs. immutable snapshot for an order line item — answered correctly and precisely, fully unprompted
+- Bookkeeping: reconciled `plan.md`'s "Review: Problem-Solving Framework" checkbox, which was already completed 2026-09-03 outside a formal session but left unchecked
+- Main work: Week 1 checkpoint — cold, one-paragraph Q&A-platform scenario (questions/answers/comments, votes, tags, asker), full schema design across all 5 relationships:
+  - Answers ↔ comments: embed (one-to-few) — correct, unprompted
+  - Question ↔ asker: extended reference — correct, unprompted
+  - Users ↔ votes: junction collection (`{userId, resourceType, resourceId}`) + denormalized vote-count on the target document — correct design and solid production instinct; one wording slip (`resourceType` listed as `answer, comment` when the scenario only has votes on questions and answers, never comments)
+  - Questions ↔ tags: initially hedged between junction collection and embedding; after a guiding question (does the relationship carry its own data? which side is bounded?) landed correctly, unprompted, on embedding the tag array on the bounded side (question) plus a multikey index for the reverse lookup — a clean preview of Week 2 content
+  - Questions ↔ answers: took **two wrong pattern names** before landing correctly. First called it bucket pattern (needed a full direct explanation: bucket groups children for combined reads, but an answer needs independent per-document identity for its own vote count/accepted-flag/being a comment-parent). Second attempt, after correctly restating *why* independent identity is needed, mislabeled the fix as junction pattern (needed a second full direct explanation: junction is specifically for many-to-many with two foreign keys; questions↔answers is one-to-many with a single `questionId` FK — the correct name is just the plain one-to-many reference pattern). Landed correctly, unprompted, on the third attempt
+- Wind-down: first teach-back attempt was too thin ("learned about using different patterns") and was sent back; second attempt covered the cardinality → embed/reference reasoning and named the specific patterns generally, but still didn't reference today's two specific corrections even when asked to
+
+**Problems solved**:
+| Problem | Difficulty | Result | Notes |
+|---|---|---|---|
+| Q&A platform schema (questions, answers, comments, votes, tags) — Week 1 checkpoint | Medium | ✅ | 3 of 5 relationships correct unprompted or with one nudge; the questions↔answers relationship needed two full direct explanations before the correct pattern name (one-to-many reference, not bucket, not junction) landed |
+
+**Self-rating** (1–5): 4
+**Key takeaway**: The underlying diagnostic reasoning (cardinality, whether a child needs independent write/identity, whether a relationship carries its own data, which side of an asymmetric many-to-many is bounded) was consistently sound and often unprompted — but *naming* the correct pattern from that diagnosis is still shaky specifically around "this child needs its own document" cases, which get pulled toward bucket or junction instead of the much simpler plain one-to-many reference. Junction collection is for many-to-many (two FKs); bucket is for grouped/combined reads; independent-identity-but-single-parent is just a reference.
+**To revisit**: The new reference-vs-bucket/junction naming confusion (see tracker Active Weak Areas) — watch for recurrence on a fresh one-to-many-with-independent-children scenario before considering it resolved. Also keep an eye on precision when listing enumerated field values (the vote `resourceType` slip) — likely just a one-off, not tracking formally yet.
+
+---
+
 *(Copy the session block above for each new session)*
 
 ---
@@ -37,7 +63,7 @@
 ## Milestone Tracker
 | Milestone | Target Date | Done |
 |---|---|---|
-| Week 1 complete | | [ ] (6.5/7 tasks done — "Review: Problem-Solving Framework" completed 2026-09-03 outside session; only the cold end-to-end checkpoint remains) |
+| Week 1 complete | | [x] (2026-09-14 — all 7 tasks done, cold end-to-end checkpoint passed on the Q&A-platform scenario, though the questions↔answers relationship needed two corrections before landing the right pattern name) |
 | Week 2 complete | | [ ] |
 
 ---

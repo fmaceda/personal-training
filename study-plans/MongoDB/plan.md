@@ -1,10 +1,10 @@
 # Study Plan: MongoDB
 
-**Created**: 2026-08-21
-**Target completion**: 2026-09-18
-**Current level** (1–5): ?
-**Hours/week available**: 8-12 (set 2026-08-21)
-**Target role/company**: ?
+**Created**: 2026-08-21<br>
+**Target completion**: 2026-09-18<br>
+**Current level** (1–5): ?<br>
+**Hours/week available**: 8-12 (set 2026-08-21)<br>
+**Target role/company**: ?<br>
 
 > **FYI — canonical plan**: This is the canonical, deep-dive MongoDB plan for this repo. The [MEAN Stack plan](../mean-stack/plan.md) previously had its own Week 2 covering MongoDB schema design/indexing/aggregation; that content now points here instead of duplicating it. This plan is self-contained — work through it directly regardless of whether the MEAN Stack plan is also active.
 
@@ -17,7 +17,7 @@ This plan covers MongoDB **specifically** — document modeling, Mongo's indexin
 
 ## Goals & Success Criteria
 By the end of this plan, I will be able to:
-- [ ] Choose embedding vs. referencing for a given access pattern and justify it using one-to-few/one-to-many/many-to-many reasoning, including how the choice changes under high write frequency or unbounded array growth
+- [x] Choose embedding vs. referencing for a given access pattern and justify it using one-to-few/one-to-many/many-to-many reasoning, including how the choice changes under high write frequency or unbounded array growth
 - [ ] Design schema validation (`$jsonSchema`) and reason about versioning a document shape over time in a flexible-schema store
 - [ ] Design single-field and compound indexes (with correct field order for a given query/sort combination), and know when a multikey, text, or geospatial index applies
 - [ ] Predict when a query *won't* use an index (e.g., leading `$regex`, negation operators, unindexed sort direction, low selectivity) and confirm it by reading `explain()` output
@@ -78,9 +78,9 @@ Check `memory/index.md` — these should be understood before starting:
 - [x] Cross-reference: [databases plan](../databases/plan.md) Week 1 (normalization) — for each schema below, explicitly name which normalized relationship you are deliberately denormalizing by embedding, and why the trade-off is worth it here *(covered just-in-time on 2026-08-31; databases plan Week 1 itself still not formally started — see tracker notes)*
 - [x] Practice: model 3 realistic schemas from scratch (e.g., a blog with comments, an e-commerce order with line items, a social app with followers) — choose embed vs. reference for each relationship and justify out loud
 - [x] Practice: write a `$jsonSchema` validator for one of the schemas above, covering required fields and basic type/enum constraints
-- [ ] Review: [Problem-Solving Framework](../../memory/concepts/problem-solving-framework.md) — apply it to "parse requirements → identify entities and access patterns → decide embed vs. reference"
+- [x] Review: [Problem-Solving Framework](../../memory/concepts/problem-solving-framework.md) — apply it to "parse requirements → identify entities and access patterns → decide embed vs. reference" *(completed 2026-09-03 outside a formal session)*
 
-**Checkpoint**: Given a new one-paragraph product description, can I produce a document schema, name each embed/reference decision, and state the specific access pattern (read frequency, write frequency, growth pattern) that drove each choice?
+**Checkpoint**: Given a new one-paragraph product description, can I produce a document schema, name each embed/reference decision, and state the specific access pattern (read frequency, write frequency, growth pattern) that drove each choice? ✅ **Passed 2026-09-14** (Q&A-platform scenario) — see [progress.md](./progress.md) Session 2 for detail, including a reference-vs-bucket/junction naming gap to watch for recurrence.
 
 ---
 
