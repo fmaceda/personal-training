@@ -4,7 +4,7 @@
 
 ---
 
-## Topics Reviewed
+## 1. Concepts Reviewed
 
 - **SQL vs. NoSQL trade-off, applied to two scenarios** — bank transfers need SQL for ACID atomicity; IoT sensor ingestion suits NoSQL for flexible schema plus acceptable eventual consistency.
   - *Example*: a funds transfer needs a single atomic transaction across two account rows; a stream of sensor readings just needs fast, schema-flexible writes with no cross-record atomicity requirement.
@@ -18,6 +18,25 @@
   - *Example*: two users booking the last seat simultaneously needs `SELECT ... FOR UPDATE` (row-level locking) or a unique constraint — not a caching pattern like cache-aside or write-through.
 - **B-tree index write cost** — an index is a separate structure holding the indexed column plus a row pointer, maintained on every write (not a full copy of the row).
   - *(no example — structural definition)*
+
+---
+
+## 2. Warm-Up: Questions & Answers
+
+- **Q**: Given a peak load of 9,000 QPS and 450 req/s per server, how many base servers are needed, and what else should be added on top?
+  **A**: 20 base servers (9,000 ÷ 450), plus a +1/+2 redundancy buffer since autoscaling has spin-up delay and doesn't cover instantaneous failure. *(answered cold — correct base division and correct spin-up-delay reasoning)*
+- **Q**: For a product catalog, what should be cached and what should stay in blob storage?
+  **A**: Metadata/thumbnails are cached; full images stay in blob storage. *(answered cold)*
+
+---
+
+## 3. Practical Exercise
+
+- **Prompt**: Three related drills — (1) choose SQL vs. NoSQL for bank transfers vs. IoT sensor ingestion; (2) work through the sharding hot-shard problem and rebalancing cost; (3) match a cache strategy to three workload scenarios (write-heavy GPS pings, read-heavy news homepage, strong-consistency seat booking).
+- **Approach / Solution**:
+  - (1) Correctly chose SQL for bank transfers (ACID atomicity for transfers) and NoSQL for IoT sensors (flexible schema, acceptable eventual consistency) — both correct with solid reasoning, no hints needed.
+  - (2) Needed a nudge to move from "balancing" to the specific hot-shard mechanism (sequential IDs concentrating writes on one shard); the rebalancing-cost answer (naive modulus change remaps nearly all keys, consistent hashing fixes it) was correct unaided.
+  - (3) GPS pings: correctly landed on NoSQL + write-behind after a nudge, with correct risk framing. News homepage: cache-aside/long TTL was right, but the DB justification needed redirecting from "rigid schema"/ACID to read replicas for read scaling. Seat booking: surfaced a genuine misconception — first suggested write-through, then cache-aside, before being corrected that caching strategy doesn't solve concurrency; the actual fix is DB-level locking/transactions (e.g. `SELECT ... FOR UPDATE`) or a unique constraint.
 
 ---
 

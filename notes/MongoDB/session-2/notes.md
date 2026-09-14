@@ -4,7 +4,7 @@
 
 ---
 
-## Topics Reviewed
+## 1. Concepts Reviewed
 
 - **Bucket vs. junction collection — why, not just which** — bucket pattern groups children for a *combined, fixed-grouping* read (e.g., a page of comments); junction collection is for relationships needing *independent, bidirectional* point lookups. The deciding factor is how many independent access directions you need to index, not just how many items exist.
   - *Example*: a `Follows` relationship needs both "who follows B" and "who does A follow" as independent, differently-keyed lookups → junction collection `{followerId, followeeId}`, indexed both ways — not a bucket.
@@ -17,6 +17,28 @@
 - **Embedding the bounded side of an asymmetric many-to-many, with a multikey index** — when one side of a many-to-many is small/bounded (a question has 2-5 tags) but the other side is large (a tag applies to thousands of questions), embed the array on the bounded side rather than using a junction collection, and index the array field directly.
   - *Example*: `questions: { tags: ["javascript", "mongodb"] }` with a multikey index on `tags`, so `db.questions.find({ tags: "javascript" })` is fast without ever needing a separate pairing collection.
 - **Junction collection is for relationships that carry their own data or need real many-to-many pairing — not just "needs an index."** A tag-on-a-question carries no data of its own (just "this label applies"), which is part of why embedding wins over a junction collection here, unlike votes (which carry `value`, `timestamp`, etc.).
+
+---
+
+## 2. Warm-Up: Questions & Answers
+
+- **Q**: For a followers many-to-many relationship, should you use the bucket pattern or a junction/reference collection — and why?
+  **A**: Junction/reference collection — one document per relationship (e.g., `{followerId, followeeId}`), indexed both ways. *(The pattern name itself was named correctly and immediately — unlike Session 1. The precise why-not-bucket mechanism — bucket groups children for a fixed combined read, while a follows relationship needs independent bidirectional point lookups — needed one guided nudge before being stated fully.)*
+- **Q**: For an order line item, when do you use the extended reference pattern vs. an immutable snapshot?
+  **A**: An order line item needs an immutable snapshot: `unitPrice`/`productName` must be frozen at purchase time for correctness (they must never change retroactively), while `productId` stays as a live reference for comparison/navigation only. The extended reference pattern is a different motivation — denormalizing for display performance while accepting staleness, not correctness. *(Answered correctly and precisely, fully unprompted.)*
+
+---
+
+## 3. Practical Exercise
+
+- **Prompt**: Week 1 checkpoint — a cold, one-paragraph Q&A-platform scenario (questions, answers, comments, votes, tags, asker). Design the schema across all 5 relationships.
+- **Approach / Solution**:
+  - Answers ↔ comments: embed (one-to-few) — correct, unprompted.
+  - Question ↔ asker: extended reference — correct, unprompted.
+  - Users ↔ votes: junction collection (`{userId, resourceType, resourceId}`) plus a denormalized vote-count on the target document — correct design with a solid production instinct; one wording slip (`resourceType` listed as including `comment`, when the scenario only has votes on questions and answers).
+  - Questions ↔ tags: initially hedged between a junction collection and embedding; after a guiding question (does the relationship carry its own data? which side is bounded?), landed correctly and unprompted on embedding the tag array on the bounded side (question) plus a multikey index for the reverse lookup.
+  - Questions ↔ answers: took two wrong pattern names before landing correctly. First called it the bucket pattern (needed a full direct explanation: bucket groups children for combined reads, but an answer needs independent per-document identity for its own vote count/accepted-flag/being a comment-parent). Second attempt mislabeled the fix as the junction pattern (needed a second full direct explanation: junction is for many-to-many with two foreign keys, while questions↔answers is one-to-many with a single `questionId` FK). Landed correctly, unprompted, on the third attempt: the plain one-to-many reference pattern.
+- **Complexity**: Not applicable — schema-design exercise; progress.md doesn't record a time/space complexity analysis for this session.
 
 ---
 

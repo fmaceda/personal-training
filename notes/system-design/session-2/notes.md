@@ -4,7 +4,7 @@
 
 ---
 
-## Topics Reviewed
+## 1. Concepts Reviewed
 
 - **Replication factor — confirmed retained**: distributed copies of data kept for fault tolerance.
   - *(see Session 1 notes)*
@@ -16,6 +16,23 @@
   - *Example*: an L7 balancer can route `/api/*` to one service and `/static/*` to another; an L4 balancer only sees TCP connections, not paths.
 - **QPS estimation + peak factor** — convert a daily total to an average rate by dividing by seconds-in-a-day, then multiply by a peak factor (2–3x average) to size for real traffic spikes, not just the average.
   - *Example*: 10M DAU × 20 reads/day = 200M req/day ÷ 86,400s ≈ 2,315 avg QPS; at a 2.5x peak factor, provision for ~5,790 QPS.
+
+---
+
+## 2. Warm-Up: Questions & Answers
+
+- **Q**: What is a replication factor, and what does it protect against?
+  **A**: The number of distributed copies kept of the same data, for fault tolerance. *(answered cold — correctly explained)*
+- **Q**: What distinguishes a CDN from caching in general?
+  **A**: A CDN's defining trait is geographic edge distribution — placing copies close to users across many regions — not just fast access in general. *(needed a hint — initially conflated CDN with caching in general before this distinction was reinforced)*
+
+---
+
+## 3. Practical Exercise
+
+- **Prompt**: Estimate QPS for the photo app's read path (10M DAU × 20 reads/day).
+- **Approach / Solution**: Correctly derived total daily requests (200M req/day), but on the first pass multiplied by seconds-in-a-day instead of dividing (rate vs. total direction confusion); self-corrected after a guiding question and landed on the right answer. This session also introduced the peak factor (avg × 2–3x) for sizing real infrastructure from the average.
+- **Complexity**: 200M req/day ÷ 86,400s ≈ 2,315 avg QPS; at a 2.5x peak factor, ~5,790 QPS provisioned.
 
 ---
 

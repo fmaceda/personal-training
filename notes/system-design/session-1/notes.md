@@ -4,7 +4,7 @@
 
 ---
 
-## Topics Reviewed
+## 1. Concepts Reviewed
 
 - **Horizontal vs. vertical scaling** — vertical adds resources to one machine (simple, but hits a hard ceiling and has a single point of failure); horizontal adds more machines (more complex — needs load balancing, statelessness — but scales further and adds redundancy).
   - *(no example — definitional trade-off)*
@@ -16,6 +16,20 @@
   - *(no example — see CDN example below)*
 - **CDN as specialized caching** — geographically distributed edge locations cache static content close to users, on top of the general latency/load benefits of caching.
   - *Example*: a video thumbnail cached at an edge PoP near the requester loads in single-digit ms instead of round-tripping to a single origin data center across the globe.
+
+---
+
+## 2. Warm-Up: Questions & Answers
+
+*(No warm-up — first session in this plan.)*
+
+---
+
+## 3. Practical Exercise
+
+- **Prompt**: Estimate storage capacity for a photo-sharing app with 10M DAU, 2 photos/day/user, 2MB/photo — extended to a 5-year total.
+- **Approach / Solution**: Computed raw storage via multiplication and unit conversion (MB→GB→TB) unaided; needed a prompt to extend the single-day estimate out to a 5-year total; the replication-factor concept (raw vs. provisioned storage) was introduced only after this, as it wasn't known beforehand.
+- **Complexity**: ~73 PB raw over 5 years → ~219 PB provisioned at 3x replication.
 
 ---
 

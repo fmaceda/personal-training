@@ -4,7 +4,7 @@
 
 ---
 
-## Topics Reviewed
+## 1. Concepts Reviewed
 
 - **Middleware-ordering principle generalizes** — cheap/rejecting checks before expensive processing extends beyond auth/logging: a rate limiter and a request-body-size cap are both cheap, header-only checks and belong before `express.json()` too (OWASP API4:2023 groups rate-limiting/size-limits as resource-consumption controls, independent of identity).
   - *Example*: `app.use(logging); app.use(rateLimiter); app.use(bodySizeCap); app.use(auth); app.use(express.json());`
@@ -24,6 +24,23 @@
   - *Example*: `refillRate = 5/60` tokens/sec → seconds-per-token = `60/5 = 12`; `Retry-After = Math.ceil((1 - tokensAvailable) * 12 - elapsedSinceLastRefill)`.
 - **Native ESM does no extension inference** — unlike `require`, a relative ESM import needs its explicit file extension.
   - *Example*: `import { isAllowed } from "./rate-limiter-middleware"` crashes with `ERR_MODULE_NOT_FOUND`; needs `"./rate-limiter-middleware.js"`.
+
+---
+
+## 2. Warm-Up: Questions & Answers
+
+- **Q**: Fresh scenario — where would a rate limiter and a request-body-size cap belong relative to logging/auth/`express.json()`?
+  **A**: Logging first (always runs), then the rate limiter and body-size cap (swapped ahead of auth per OWASP API4:2023, which groups rate-limiting/size-limits as resource-consumption controls independent of identity), then auth, then `express.json()`. *(nailed cold on the core principle, generalizing Session 6's rule to a new scenario; one ordering nuance refined via labeled OWASP guidance — confirms Session 6's flagged gap is resolved)*
+- **Q**: Recall — what's the actual consequence of an unguarded async error in an Express 4 handler: does the request just hang, or something worse?
+  **A**: The whole process crashes, not just a hang. *(nailed cold, no hints)*
+
+---
+
+## 3. Practical Exercise
+
+- **Prompt**: Build a rate limiter, `isAllowed(clientId)`, for an API (interviewer-style spec; single-instance in-memory storage assumed acceptable). Full UMPIRE cycle.
+- **Approach / Solution**: **Understand** — chose the "N requests per T-second window" model over a min-interval/cooldown model; scoped response shape (`429` + `Retry-After`) and per-route config as a future extension, not built. **Match** — chose token bucket for burst tolerance and lazy on-demand refill, after a genuine gap on the broader algorithm survey (fixed-window, weighted sliding-window, token bucket beyond sliding-window-log) was explained directly. **Plan** — two design bugs self-corrected via guided tracing before coding: refill must happen before consuming a token, and the refill amount must be capped at capacity. **Implement** — built `isAllowed(clientId)` in `sandbox/Node.js/week-3/rate-limiter/rate-limiter-middleware.js`; self-caught a `min`/`Math.min` typo by running the code. **Review** — found the `O(1)` design claim didn't match the actual `Array.find` lookup (`O(N)`); switched `CLIENTS` from an array to a `Map`, which also closed a prototype-pollution risk (CWE-1321/OWASP) from a plain object keyed by attacker-controlled `clientId`. Testing only a tight burst never exercised the refill path — mocking `Date.now()` surfaced a real starvation bug (resetting `lastRefillTimestamp` on every call, including rejections, meant a frequently-polling client never accumulated enough elapsed time), fixed by updating the timestamp only on the allow-branch. The `Retry-After` formula needed two corrections for unit/dimensional mismatches before landing on "invert the rate." Wired into Express as global middleware keyed on `req.ip`; a missing `.js` extension on a relative ESM import crashed the server (`ERR_MODULE_NOT_FOUND`), fixed immediately. **Evaluate**: end-to-end verified — 5×`200` then `429`+`Retry-After: 12`, matching the design (`REFILL_RATE = 5/60`).
+- **Complexity**: client lookup improved from `O(N)` (`Array.find`) to `O(1)` (`Map`) during review; no other complexity figure stated for `isAllowed` overall.
 
 ---
 

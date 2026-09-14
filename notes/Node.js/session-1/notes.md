@@ -4,7 +4,7 @@
 
 ---
 
-## Topics Reviewed
+## 1. Concepts Reviewed
 
 - **Microtask vs. macrotask ordering** — `Promise.resolve().then()` (microtask) always runs before `setTimeout(fn, 0)` (macrotask), even with a 0ms delay.
   - *Example*: `console.log('A'); setTimeout(() => console.log('B'), 0); Promise.resolve().then(() => console.log('C')); console.log('D');` → `A, D, C, B`
@@ -22,6 +22,22 @@
   - *Example*: `Promise.allSettled([ok(), fails()])` → `[{status:'fulfilled', value:...}, {status:'rejected', reason:...}]`, nothing thrown.
 - **Busy-wait/deadlock bug in concurrency limiting** — a synchronous polling `while` loop never yields, so the call stack is never empty, so the `.then()` callback that would free a slot never runs → permanent hang.
   - *Example*: `while (running >= limit) {}` (bad, hangs forever) vs. a worker-pool pattern with `limit` persistent `async` workers each looping on `await`.
+
+---
+
+## 2. Warm-Up: Questions & Answers
+
+*(No warm-up — first session in this plan.)*
+
+---
+
+## 3. Practical Exercise
+
+- **Prompt**: Two hands-on exercises this session. (1) Given a callback-pyramid function with an unchecked `err` in nested callbacks, and a broken Promise-chain version (missing `return`, no `.catch()`), diagnose the bugs and refactor to `async`/`await`. (2) Build `runWithLimit(tasks, limit)`, a concurrency limiter that runs at most `limit` async tasks at once.
+- **Approach / Solution**:
+  - Refactor: correctly diagnosed the unchecked-`err` crash risk and the unhandled-rejection risk unprompted; needed two guided questions to isolate the missing `return` on the *outer* function (initially thought the bug was scoped to the inner `.then`). Wrote a clean `async`/`await` refactor (explicit `return`, defensive checks converted to thrown errors, no internal `try`/`catch` needed since an `async` function's returned promise automatically propagates a rejection).
+  - `runWithLimit`: first attempt batched tasks into groups of `limit` using `allSettled` per batch — functionally reasonable but inefficient (a finished task in a batch doesn't free its slot until the whole batch completes). Second attempt used a synchronous `while` loop polling a `running` counter — a genuine busy-wait/deadlock: the loop never yields, so the call stack is never empty, so the `.then()` that decrements `running` never gets to run. Landed on the correct pattern only after a full explanation of what `await` actually does (pauses and empties the stack frame, vs. blocking) plus a millisecond-by-millisecond trace of the correct worker-pool pattern: a shared `nextIndex` cursor with `limit` persistent async workers, each looping with an internal `await`.
+- **Complexity**: not explicitly analyzed this session.
 
 ---
 

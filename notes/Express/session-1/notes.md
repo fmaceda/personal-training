@@ -4,7 +4,7 @@
 
 ---
 
-## Topics Reviewed
+## 1. Concepts Reviewed
 
 - **Async rejection ≠ auto-caught by Express 4** — an unhandled rejection/throw inside an `async` route handler does not reach the error middleware on its own; needs explicit forwarding.
   - *Example*: `try { await db.findOrder(id) } catch (err) { next(err); }` — the `next(err)` is the required piece, not just the `try/catch`.
@@ -23,6 +23,20 @@
   - *Example*: `app.get('/orders/:id', asyncHandler(async (req, res) => { ... }));`
 - **Why `asyncHandler` reliably catches errors** — an `async` function never throws synchronously to its caller; any `throw` inside one (before or after an `await`) always becomes a rejected promise instead, which `.catch(next)` reliably intercepts.
 - **Middleware-chain complexity** — `router.stack` is a flat array checked top-to-bottom (no trie/tree lookup); a request's match cost is O(position in stack). Nested `Router()` instances prune an entire unrelated sub-router's stack in one mount-path check, giving a practical (not asymptotic) performance win as an app scales to many routes.
+
+---
+
+## 2. Warm-Up: Questions & Answers
+
+*(No warm-up — first session in this plan.)*
+
+---
+
+## 3. Practical Exercise
+
+- **Prompt**: Trace through a full, unfamiliar multi-middleware chain (logger → body-parser → auth stub → route handler → error handler) and correctly predict execution order and identify exactly what triggers a jump to error middleware; separately, implement/explain the `asyncHandler` wrapper pattern.
+- **Approach / Solution**: This session was primarily Socratic/conceptual (no standalone coding build like later sessions' checkpoints). The chain-trace was reasoned through correctly and completely, unprompted — execution order follows registration order, and error middleware is only reached via `next(err)`, whether raised internally by Express or by explicit code. The `asyncHandler` wrapper (`Promise.resolve(fn(req, res, next)).catch(next)`) was implemented correctly from an IDE selection; one nudge was needed to state the precise guarantee behind *why* it works (an `async` function's throw always becomes a rejected promise, never a synchronous throw).
+- **Complexity**: not explicitly analyzed this session (see the general `router.stack` O(position) note under Concepts Reviewed, which was discussed as a standalone fact rather than tied to this specific exercise).
 
 ---
 

@@ -4,7 +4,7 @@
 
 ---
 
-## Topics Reviewed
+## 1. Concepts Reviewed
 
 - **Fastify: schema-compiled validation + serialization** — request/response schemas are declared in the route config itself and compiled once at startup (via `ajv` for validation, `fast-json-stringify` for the response), not applied as a bolted-on middleware like `zod` in Express
   - *Example*:
@@ -44,6 +44,24 @@
   - *Example*: `const createdBy = req.user.email;` (server-derived) instead of `const { createdBy } = req.body;` (client-supplied and spoofable)
 
 - **A design bug can surface identically to an implementation bug — only live testing tells them apart** — this session's `createdBy`-as-number field was specified during design narration, not introduced while coding, but it only became visible as a failing test (`PUT` by the real owner returning 403 instead of 200) *(no example — process/methodology concept)*
+
+---
+
+## 2. Warm-Up: Questions & Answers
+
+- **Q**: Does Node's `cluster` module scale an app *vertically*, or is that the wrong framing?
+  **A**: Wrong framing — clustering leverages all the CPU cores already on the machine to execute tasks concurrently; it doesn't make a single node "bigger." *(Answered cleanly and unprompted, with no vertical-scaling language recurring — Session 6's nudged item is now genuinely resolved cold.)*
+- **Q**: Should `cluster.schedulingPolicy = SCHED_RR` be set unconditionally, or only gated to Windows?
+  **A**: Unconditionally — it's unnecessary to gate it, since setting `schedulingPolicy` explicitly has no cost at all (Linux already defaults to `SCHED_RR`), and it fixes the Windows default. *(Answered fully correctly and precisely, unprompted — Session 6's nudged item is now genuinely resolved cold.)*
+
+---
+
+## 3. Practical Exercise
+
+- **Prompt**: Timed practical checkpoint — build a task-tracker API (full CRUD, creator-only update/delete, no public access at all) from design through implementation, in `sandbox/Express.js/week-3/checkpoint/`, scaffolded from Week 2's reusable infra (`errorHandler`, `validateBody`, `createAuthMiddleware`, `checkOwnership`, `JWTUtils`, `userStore`, the `server.js` cluster wrapper — all reused unmodified).
+- **Approach / Solution**: Design was narrated cold, with no hints — all 5 routes with correct status codes (`200/201/204/401/403/404/422`, including the not-strictly-required `GET /tasks/:id`); `taskSchema` field constraints (title required/max 50, description optional/max 500, status enum defaulting to `todo`); correct middleware-chain ordering, including router-level `authenticateToken` applied to every `/tasks` route except `/login`, and `checkOwnership` placed before `validateBody` on `PUT` specifically because ownership must be confirmed before validating the new data; reused Week 2's 4 error classes unchanged. A real design-phase bug surfaced: the design specified `createdBy` as a required *number* in `taskSchema`, inconsistent with the app's actual email-based identity model. Built literally as specified, then live-verified via the Supertest suite (8 tests): 7 passed, 1 failed — `PUT` as the actual creator returned 403 instead of 200. Self-diagnosed the direct cause cold, first try, from the failing test output alone: `checkOwnership` compares `createdBy` to `req.user.email` (a string), but `taskSchema` required `createdBy` as a number. A deeper issue was then self-diagnosed after one guiding question ("what could a malicious client do with this, even if the types matched") — that `createdBy` was being taken from client-supplied body as ground truth for resource ownership at all, a trust-boundary violation letting any authenticated user impersonate/claim ownership. Self-applied the fix matching Week 2's `eventStore` precedent: removed `createdBy` from `taskSchema` entirely and derived it from `req.user.email` server-side in both `POST` and `PUT` handlers. Updated the test suite's request bodies to match (stopped sending `createdBy` from the client) and reran — all 8 tests passing after the fix, verified via real `vitest run` output both before and after.
+  Separately, a Socratic framework-comparison discussion (Fastify/Koa/NestJS vs. Express, plus a 2-minute startup-MVP teach-back) preceded the checkpoint — this was conceptual/Q&A, not a hands-on build, and is captured under Concepts Reviewed above rather than here.
+- **Complexity**: not explicitly analyzed this session.
 
 ---
 

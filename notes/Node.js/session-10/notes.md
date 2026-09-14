@@ -4,7 +4,7 @@
 
 ---
 
-## Topics Reviewed
+## 1. Concepts Reviewed
 
 - **Why a sync CPU-heavy task blocks everything else** — not a priority rule; the event loop can only check the microtask/macrotask queues once the call stack is empty. JS being single-threaded means "call stack busy" and "nothing else can run" are the same fact.
   - *Example*: a route running `crypto.pbkdf2Sync(...)` for 500ms stalls every other in-flight request for the full 500ms, even a trivial `/ping` route.
@@ -43,6 +43,23 @@
   - *Example*: fix scoped to per-request `Worker` creation for correctness today; a production version would use a fixed-size pool (sized to `os.cpus().length`) reusing long-lived workers instead of spawn-per-request — flagged as a follow-up, not built.
 - **Unhandled rejection in an un-awaited `async` function crashes the whole process** (not just "hangs") — reconfirmed in a new context (raw `http`, no framework), same mechanism as Session 6's Express demo: calling an async function never throws synchronously, so a surrounding `try`/`catch` (or, here, no `.catch()` at all) can't catch its rejection.
   - *Example*: `createServer((req, res) => { if (req.url === "/hash") return handleHash(res).catch(err => { ... }); ... })` — the `.catch()` is required because nothing else is awaiting `handleHash`'s returned promise.
+
+---
+
+## 2. Warm-Up: Questions & Answers
+
+- **Q**: Fresh scenario — if you pass a large object via `workerData`/`postMessage` to a worker thread, is it shared memory or copied?
+  **A**: Honestly flagged as unfamiliar/not yet known, rather than guessed. *(genuine gap, correctly not bluffed — not yet formally taught before this session; addressed later this same session when `worker_threads` was taught directly)*
+- **Q**: Recall — how does the LRU cache's `get()` bump an entry to most-recently-used, and what happens if you skip that step?
+  **A**: Delete then re-insert the key so it moves to the end of the `Map`'s iteration order; skipping it degrades the cache to FIFO behavior. *(nailed cold, no hints — confirms Session 9 retention)*
+
+---
+
+## 3. Practical Exercise
+
+- **Prompt**: Diagnose why a CPU-heavy synchronous route (`/hash`, using `crypto.pbkdf2Sync`) stalls an unrelated instant route (`/ping`) on the same server, then fix it.
+- **Approach / Solution**: Built a deliberately blocking demo (raw `http`, `sandbox/Node.js/week-4/event-loop-blocking/server.js`) with `/ping` (instant) and `/hash` (synchronous 500k-iteration `pbkdf2Sync`). Correctly predicted `/ping` would stall behind `/hash`; proved it live via concurrent `curl` timing within a single shell command (a first attempt across separate tool calls had too much latency to actually overlap). Diagnosed using `perf_hooks.monitorEventLoopDelay()` added to the server — baseline ~31ms noise, spiking to 530-762ms exactly when `/hash` ran. Along the way, self-caught and fixed a flawed "isolated GC pause" demo that initially conflated a large allocation loop with the block itself (a false, equally-large spike); fixed by shrinking the allocation and timing `global.gc()` in isolation (3.8ms), producing a clean contrast between GC-blip noise (34-50ms) and a real block (mean 143.6ms / max 594.5ms). Fix: built `hash-worker.js` running the hash inside a `worker_threads` `Worker`, communicating via `workerData`/`parentPort`, wrapped in a `Promise` so the `async` handler could `await` it — with a required `.catch()` on the un-awaited call, since an unguarded rejection would crash the whole process (confirmed as the same mechanism as Session 6's Express crash demo, now in a raw-`http` context). Live-verified the fix: the lag monitor stayed at baseline (~31ms) throughout a 613ms `/hash` call, with only one blip to 71.5ms; `/ping` no longer stalled.
+- **Complexity**: not analyzed in Big-O terms; measured instead in absolute event-loop lag (baseline ~31ms vs. 500-700ms spikes unfixed vs. staying at baseline after the fix).
 
 ---
 

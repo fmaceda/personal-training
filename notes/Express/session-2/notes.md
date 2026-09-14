@@ -4,7 +4,7 @@
 
 ---
 
-## Topics Reviewed
+## 1. Concepts Reviewed
 
 - **Resource nesting depth rule** — nest a path under a parent (`/users/:userId/tasks`) only when the child's identity or query is parent-scoped; stay flat (`/tasks/:taskId`) when the ID is already globally unique.
   - *Example*: `/tasks/:taskId` is fine for a globally-unique task ID; if task IDs were per-user integers instead, `/users/:userId/tasks/:taskId` would be required to disambiguate.
@@ -41,6 +41,27 @@
 - **Centralized error handler must branch on every custom error type** — a `ForbiddenError` with no matching `instanceof` branch still gets the *right status code* (via `err.statusCode || 500`) but the *wrong body* (`"InternalError"` instead of the real name/message), and gets wrongly `console.error`'d as if it were an unexpected crash.
 - **401 vs. 403 for a bad token** — a malformed/invalid JWT means the caller never authenticated at all, so it's `401` (`UnauthorizedError`), the same bucket as "missing token" and "expired token" — not `403` (`ForbiddenError`, which is for an authenticated caller who isn't permitted).
 - **ESM resolution gotchas hit while getting the checkpoint to actually boot** — an extensionless `import { x } from "./config"` throws `ERR_UNSUPPORTED_DIR_IMPORT` under ESM (no automatic directory-index resolution like CommonJS's `require`); a file with no `export default` throws a load-time `SyntaxError` the moment something tries to default-import it.
+
+---
+
+## 2. Warm-Up: Questions & Answers
+
+- **Q**: How does `Router()` mount-path stripping actually work when you mount with `app.use('/api/orders', router)` — is the mount path concatenated onto the router's paths, or something else?
+  **A**: The matched mount path is stripped before the sub-router matches; the router only ever sees the remaining path, not the full original path. *(Answered fully correctly and unprompted this time — Session 1 had stated this backwards, as "concatenation.")*
+- **Q**: What's the consequence of calling `next()` twice in the same middleware?
+  **A**: Downstream handler(s) get re-invoked a second time; if a response was already sent, the second `res.send()`/`res.json()` throws `ERR_HTTP_HEADERS_SENT`. *(Answered fully correctly and unprompted.)*
+
+---
+
+## 3. Practical Exercise
+
+- **Prompt**: Build the config/secrets task for real (not just discuss it) in `sandbox/Node.js/week-4/config-env/` — a `NODE_ENV`-driven config loader with fail-fast validation.
+  **Approach / Solution**: Used `dotenv`'s `path` option to select `.env.<env>` per `NODE_ENV`, then a `zod` schema (self-derived by reusing the day's request-validation pattern) to validate/coerce every required var, calling `process.exit(1)` with a full breakdown of all missing fields on failure — reasoned that `process.exit` (not `throw`) is correct because this runs at startup, not inside a request. First draft over-claimed "type safety"/"crash prevention" from a plain config object before real validation was added. One self-introduced, self-fixed bug: dropped the `const env = ...` declaration when refactoring to the `zod` version, causing a would-be `ReferenceError` (first misdiagnosed as a path issue, then correctly identified). Also added a scoped `.gitignore` inside the sandbox folder, since none existed anywhere in the repo. Verified end-to-end by actually running the script in PowerShell: happy path loaded `.env.development` and coerced types correctly; the fail-fast path under `NODE_ENV=test` (no `.env.test` file) correctly reported all 5 missing required fields before exiting with code 1.
+  **Complexity**: not explicitly analyzed this session.
+
+- **Prompt**: Week 2 timed checkpoint — build an event-RSVP API end-to-end from a fresh verbal spec (create/RSVP for any authenticated user; update/delete restricted to the event's creator specifically; public unauthenticated browsing), with no hints given during the build.
+  **Approach / Solution**: Built in `sandbox/Express.js/week-2/checkpoint/`. Correctly generalized the nesting rule (`/events/:id/rsvps`), all status codes (`200/201/204/401/403/404/422`), and the full validation + centralized-error-handling stack from earlier in the session. The checkpoint's actual novel test — a two-layer auth guard, `authenticateToken` (JWT verify) followed by a new, self-designed `checkOwnership` middleware comparing the resource's `createdBy` against `req.user` — was layered correctly (auth → ownership → validation). Verified live against a full request matrix (both test users' JWTs, every success/failure path), not just by reading the code. Found and self-fixed, across two review passes: 3 instances of `return new SomeError(...)` instead of `return next(new SomeError(...))` in `/login` and `createAuthMiddleware.js` (silently hung requests rather than responding); a missing `errorHandler.js` branch for `ForbiddenError`/`UnauthorizedError` (right status code via `err.statusCode || 500`, but wrong body and wrongly logged as a server error); and one precision correction (an invalid/malformed token had been mapped to 403 instead of 401), self-applied once the day's 401-vs-403 rule was pointed back to. Also surfaced and fixed, while getting the server to boot: an extensionless import failing under ESM (`ERR_UNSUPPORTED_DIR_IMPORT`) and a missing `export default` causing a load-time `SyntaxError`. Full final verification matrix (14 live requests spanning both test users) passed on every axis.
+  **Complexity**: not explicitly analyzed this session.
 
 ---
 

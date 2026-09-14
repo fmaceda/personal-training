@@ -4,7 +4,7 @@
 
 ---
 
-## Topics Reviewed
+## 1. Concepts Reviewed
 
 - **CommonJS `require` vs. ES Modules `import`** — `require` is synchronous and can be called conditionally/dynamically; static `import` is hoisted and must be top-level (dynamic `import()` is ESM's conditional-loading equivalent).
   - *Example*: `if (cond) { const lib = require('lib'); }` works in CJS; the ESM equivalent is `if (cond) { const lib = await import('lib'); }`.
@@ -26,6 +26,25 @@
   - *Example*: `if (!writable.write(chunk)) { readable.pause(); writable.once('drain', () => readable.resume()); }` is what `.pipe()` does for you automatically.
 - **Custom `Transform` stream with cross-chunk buffering** — a chunk boundary can split a logical record (e.g. a line); must buffer a leftover fragment and only push complete records, guarding against an empty split (`lines.length > 0`) so it doesn't push spurious blank output.
   - *Example*: stress-testing a line-numbering `Transform` with `highWaterMark: 3` (forcing splits mid-line) surfaced a bug that a normal-sized file never would have.
+
+---
+
+## 2. Warm-Up: Questions & Answers
+
+- **Q**: (Fresh scenario, same shape as last session's nextTick/microtask-drain rule) — what's the correct output order?
+  **A**: Landed on the correct order after reverting briefly to the pre-correction "nextTick has priority over any pending microtask" framing; corrected via guided re-trace to the right answer (`A, D, C, B`). *(needed one guided re-trace)*
+- **Q**: Does moving the `setImmediate`/`setTimeout` scheduling from inside an I/O callback to the top level of the script change whether the ordering is deterministic?
+  **A**: Yes — deterministic only when scheduled inside an I/O (poll-phase) callback (poll → check → close → back to timers); at the top level it's a genuine timing race. *(nailed cold, no hints)*
+
+---
+
+## 3. Practical Exercise
+
+- **Prompt**: Two Week 2 builds. (1) `EventsHandler` pub/sub wrapper around `EventEmitter`, then deliberately introduce and fix a listener leak. (2) A stream-based file processor — a custom `Transform` (`LineNumberer`) that prefixes each line with a line number, buffering a leftover fragment across chunks.
+- **Approach / Solution**:
+  - EventEmitter build: first draft had two bugs (`this.events` initialized as `{}` but `.push()`'d onto it; calling `.emit()` directly on the wrapper instead of `.publishMessage()`) — caught by running the code. Once fixed, deliberately nested `subscribeToEvent` inside the same loop as `publishMessage`; correctly predicted and explained 210 output lines (triangular-number listener accumulation, 1+2+...+20) instead of 20, reproduced the real `MaxListenersExceededWarning` at the 11th listener, then fixed it by separating "subscribe once" from "publish per iteration." Verified: exactly 20 output lines, no warning.
+  - Stream processor: first version passed a normal read but failed under deliberate stress-testing (forced `highWaterMark: 8`, then `3`, guaranteeing lines split across chunks) — surfaced a real bug where `_transform` unconditionally appended `"\n"` and pushed even when a chunk had no complete line, injecting spurious blank lines. Root-caused after two guided questions (first answer said "one incomplete record," corrected to "zero elements in `lines`"), fixed with a `lines.length > 0` guard, verified clean with 3-byte chunks (4 lines in, 4 lines out, no blank lines). Also built a live backpressure demo (`SlowWritable`, artificial 50ms delay) to watch `.write()` return `false` and `'drain'` fire in real output.
+- **Complexity**: not explicitly analyzed this session.
 
 ---
 
