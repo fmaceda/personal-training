@@ -87,8 +87,8 @@ Check `memory/index.md` — these should be understood before starting:
 ### Week 2: Indexing & the Aggregation Pipeline
 **Goal**: Design effective indexes for a given query/sort pattern, predict when an index can't be used, and write performant aggregation pipelines.
 **Tasks**:
-- [ ] Read: single-field indexes, compound indexes and the ESR (Equality, Sort, Range) rule for field order, multikey indexes (indexing an array field), text indexes, and geospatial (`2dsphere`) indexes
-- [ ] Read: when a query can't use an index — leading `$regex`/wildcard, `$ne`/`$nin`, sorts in a direction not covered by the index, low-selectivity fields, and the effect of a covered vs. non-covered query
+- [ ] Read: single-field indexes, compound indexes and the ESR (Equality, Sort, Range) rule for field order, multikey indexes (indexing an array field), text indexes, and geospatial (`2dsphere`) indexes *(partial, 2026-09-14 Session 3 — single-field/compound indexes and the ESR rule done, with the B-tree mechanism, not just the mnemonic; multikey, text, and geospatial indexes not yet covered)*
+- [ ] Read: when a query can't use an index — leading `$regex`/wildcard, `$ne`/`$nin`, sorts in a direction not covered by the index, low-selectivity fields, and the effect of a covered vs. non-covered query *(partial, 2026-09-14 Session 3 — `$ne`/`$nin` done (why negation can't be served as one seekable index slice); `$regex`/wildcard, uncovered sort direction, low-selectivity fields, and covered-vs-non-covered queries not yet covered)*
 - [ ] Cross-reference: [databases plan](../databases/plan.md) Week 3 (B-tree indexing internals) — apply that theory directly to Mongo's B-tree-backed indexes and to reading a real `explain()` plan (`IXSCAN` vs. `COLLSCAN`, `nReturned` vs. `totalDocsExamined`)
 - [ ] Read: aggregation pipeline stages — `$match`, `$group`, `$project`, `$sort`, `$lookup` (left-outer-join equivalent), `$unwind` — with worked examples of each
 - [ ] Read: pipeline performance — placing `$match`/`$sort` early (so they can use an index before later stages run), avoiding unnecessary `$unwind` before `$group`, and when `$lookup` becomes expensive

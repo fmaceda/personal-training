@@ -56,6 +56,31 @@
 
 ---
 
+### [2026-09-14] Session 3
+**Duration**: ~1 session (Week 2 start: Indexing)
+**Covered**:
+- Warm-up: 2 cold recall questions on Session 2 content
+  - Re-tested the flagged reference-vs-bucket/junction naming gap with a fresh scenario (project → tasks, each task with independent status/assignee/subtasks) — correctly named the plain one-to-many reference pattern on the first try, no correction needed
+  - Why a junction collection is paired with a denormalized counter — first answer ("avoids scanning the junction collection") was directionally right but generic; after one nudge toward read/write frequency, correctly reasoned that reads (displaying a count) vastly outnumber writes (casting a vote), so the cost should be paid at write time (`$inc`) rather than repeatedly at read time
+- Main work: Week 2, indexing fundamentals
+  - Single-field/compound index basics and the **ESR rule** (Equality, Sort, Range field order) — worked through the actual B-tree mechanism rather than just the mnemonic: for `{status: 1, createdAt: -1}`, fixing an equality field lets the sub-tree for that value already be sorted by the next field, satisfying a `sort()` from the index directly with no in-memory sort
+  - Extended to a 3-field case (equality + sort + range) — correctly reasoned, after one guided walkthough, that a range field must come *after* the sort field because a range spans many field values and each is only *locally* sorted by the next index field, so sort-across-the-whole-range isn't satisfied for free if range comes first
+  - When a query can't use an index despite one existing: `$ne`/`$nin` (negation) — correctly guessed "probably the operator" but didn't know the mechanism; explained directly: a B-tree index efficiently answers *one contiguous seekable slice* (a point or a range), while negation describes two disjoint slices ("everything before X" + "everything after X"), which generally can't be served as a single index seek
+- Wind-down: teach-back was solid this time — named the index-efficiency reasoning and the negation-defeats-indexes point (one minor imprecision: described it as needing to "join two disjoint slices" rather than "can't be expressed as one seekable slice," but the core idea landed)
+
+**Problems solved**:
+| Problem | Difficulty | Result | Notes |
+|---|---|---|---|
+| Compound index field order for equality+sort query | Easy | ✅ | Correct field first-try; full B-tree mechanism needed one nudge |
+| Compound index field order for equality+sort+range query (ESR rule) | Medium | ✅ | Needed a full guided walkthrough to reach the range-must-be-last reasoning, but restated it correctly and unprompted once shown |
+| Predicting index usability under `$ne` | Easy | ✅ | Correctly suspected the operator was the cause; the seekable-contiguous-range mechanism was new content, explained directly |
+
+**Self-rating** (1–5): 4
+**Key takeaway**: The ESR rule isn't arbitrary — it falls directly out of how a compound index's B-tree is physically ordered (nested sort by field, left to right), and the same "can this be expressed as one seekable slice of that ordering?" question also explains why negation operators can't use an index efficiently even when one exists.
+**To revisit**: None new — the one prior flagged item (reference-vs-bucket/junction naming) was retested cold today and resolved (see tracker). Keep an eye on the ESR range-ordering reasoning on a fresh example next session to confirm it's generalized, not session-local.
+
+---
+
 *(Copy the session block above for each new session)*
 
 ---
