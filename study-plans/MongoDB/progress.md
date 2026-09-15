@@ -81,6 +81,43 @@
 
 ---
 
+### [2026-09-15] Session 4
+**Duration**: ~1 session (Week 2 continued: index types, index-usability edge cases, `explain()`, aggregation pipeline intro)
+**Covered**:
+- Warm-up: 2 cold recall questions re-testing Session 3 content
+  - ESR field ordering on a fresh scenario (`shipments`, equality on `carrier`, sort on `shippedAt`, range on `weightKg`) — answered fully correctly, unprompted, with the complete B-tree mechanism for *both* the correct index and precisely why the wrong field order forces an in-memory sort (most precise version of this explanation yet)
+  - Why `$nin` defeats index usage — answered correctly, cold, in own words (not just echoing prior session's phrasing)
+- Main work: Week 2, remaining index types and index-usability edge cases
+  - Multikey indexes: initially unsure whether an array field produces one composite entry or one entry per element; self-corrected to the right answer (one entry per array element, each pointing to its own document) after one nudge about how index entries reference documents
+  - Compound indexes on two array fields: correctly reasoned unprompted that it would require a cartesian product of entries per document, and correctly guessed (new content) that MongoDB refuses to build such an index outright ("cannot index parallel arrays") rather than allowing it
+  - Text and geospatial (`2dsphere`) indexes covered briefly (read-level, not deep mechanism) — correctly reasoned, after one guided nudge, why a regular B-tree can't serve a proximity/radius query (a B-tree preserves one linear sort dimension; 2D closeness isn't captured by sorting on `lat` or `lng` alone)
+  - Leading-anchored vs. unanchored `$regex`: correctly and precisely explained unprompted, self-generalizing the "one seekable slice" reasoning from `$ne`/`$nin` to a completely different operator without being told to
+  - Low-selectivity fields: correctly reasoned that a 99%/1% split field wouldn't benefit from an index, and — after a follow-up mechanism check — confirmed why (index-scan-then-fetch is random I/O per match vs. sequential collection scan)
+  - Covered queries introduced (index alone satisfies the query, `totalDocsExamined: 0`)
+  - `explain()` reading: correctly interpreted `nReturned` vs. `totalDocsExamined` (equal = efficient seek; large gap = examining far more than needed) unprompted
+- Main work: aggregation pipeline introduction and practice (new content, taught directly rather than quizzed cold)
+  - Stages covered: `$match`, `$group`, `$project`, `$sort`, `$lookup`, `$unwind`, `$addFields`
+  - Exercise 1 (tag rollup — `$unwind` + `$group` with `$sum`/`$avg` accumulators, `$sort`): correct stage selection, but initially proposed **two sequential `$group` stages** (one for count, one for average) instead of one `$group` with two accumulator fields — corrected after being shown that a `$group` stage collapses documents down to just its `_id` + accumulator fields, so a second `$group` has nothing left to average. Landed the single-stage multi-accumulator shape immediately once explained
+  - Exercise 2 (`$lookup` join — attach answers to questions + `answerCount`): initially reversed `localField`/`foreignField` (put the FK on the wrong side) — self-corrected after one guided question about where the foreign key field actually lives; correctly completed `as`, then correctly and unprompted proposed `$addFields` + `$size` for `answerCount` instead of `$group`/`$unwind`
+- Wind-down: teach-back covered index type/usage, ESR field-ordering care, a brief `explain()` mention, and both aggregation exercises — reasonably specific, though still summary-level rather than naming the two specific corrections (the `$group`-shape mistake, the `$lookup` direction reversal) unprompted
+
+**Problems solved**:
+| Problem | Difficulty | Result | Notes |
+|---|---|---|---|
+| Multikey index behavior + two-array-field compound index restriction | Easy | ✅ | One nudge on multikey entry granularity; correctly guessed the "cannot index parallel arrays" restriction from first principles |
+| `2dsphere` vs. B-tree for proximity queries | Medium | ✅ | Directionally right immediately ("requires calculation"); precise B-tree-is-one-linear-dimension mechanism needed one nudge |
+| Regex anchoring and index usage | Easy | ✅ | Correct and precise, fully unprompted — self-generalized from `$ne`/`$nin` reasoning |
+| Low-selectivity field index usage | Easy | ✅ | Correct conclusion unprompted; random-I/O-vs-sequential-scan mechanism confirmed on follow-up |
+| `explain()` — `nReturned` vs. `totalDocsExamined` | Easy | ✅ | Correct and precise, fully unprompted |
+| Aggregation: per-tag question count + average vote count | Medium | ✅ | Right stages chosen; needed one correction on `$group` output shape (single multi-accumulator stage vs. two sequential `$group`s) |
+| Aggregation: `$lookup` questions→answers + `answerCount` | Medium | ✅ | Needed one correction on `localField`/`foreignField` direction; completed `as` and `$addFields`+`$size` correctly unprompted |
+
+**Self-rating** (1–5): 4
+**Key takeaway**: The "one seekable contiguous slice" mental model from Session 3 now generalizes reliably across contexts (regex, selectivity, and implicitly geospatial) without being retaught — that's the strongest signal yet that the underlying B-tree reasoning is solid, not memorized per-example. The two genuinely new mistakes today were both about pipeline/index *shape mechanics* rather than conceptual gaps: not yet having an intuition for what a `$group` stage collapses away (so a second `$group` can't recover lost per-document fields), and defaulting to the wrong side of a `$lookup` join (which collection's field is "local" vs. "foreign"). Both resolved in one correction with no repeat.
+**To revisit**: `$group`-output-shape (multi-accumulator-in-one-stage) and `$lookup` local/foreign direction — watch for recurrence on a fresh aggregation scenario before considering resolved. Also: "unindexed sort direction" and `$lookup` cost/performance considerations (when it becomes expensive, avoiding `$unwind` before `$group` where unnecessary) from the plan's Week 2 tasks were not covered today — still pending.
+
+---
+
 *(Copy the session block above for each new session)*
 
 ---
@@ -89,7 +126,7 @@
 | Milestone | Target Date | Done |
 |---|---|---|
 | Week 1 complete | | [x] (2026-09-14 — all 7 tasks done, cold end-to-end checkpoint passed on the Q&A-platform scenario, though the questions↔answers relationship needed two corrections before landing the right pattern name) |
-| Week 2 complete | | [ ] |
+| Week 2 complete | | [ ] (in progress — index types, usability edge cases, `explain()` basics, and 2 aggregation pipelines done 2026-09-15; pipeline performance rules, unindexed-sort-direction case, and 3+ more aggregation pipelines still pending) |
 
 ---
 
