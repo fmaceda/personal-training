@@ -118,6 +118,46 @@
 
 ---
 
+### [2026-09-15] Session 5
+**Duration**: ~1 session (Week 2 completion: unindexed sort direction, pipeline performance rules, live `explain()` verification, 3 more aggregation pipelines)
+**Covered**:
+- Warm-up: 2 cold recall questions re-testing Session 4's two flagged "to revisit" items, both on fresh scenarios
+  - `$group` multi-accumulator shape (orders → per-customer `totalOrders`+`totalAmountSpend`) — correct single-stage, two-accumulator pipeline, fully unprompted
+  - `$lookup` local/foreign direction (customers → orders) — correct `localField: "_id"` / `foreignField: "customerId"`, fully unprompted
+  - Both flagged items now confirmed genuinely resolved (see tracker Active Weak Areas)
+- Main work: last remaining index-usability edge case — sort direction vs. index order
+  - Single remaining sort field after an equality prefix — correctly reasoned unprompted that reversing traversal direction satisfies the opposite sort order for free
+  - Multi-field sort with an index like `{createdAt: -1, priority: -1}`: initial misconception that reversing the index only flips *some* directions, giving a wrong "no" answer for a same-direction sort (`{createdAt: 1, priority: 1}`) that is actually satisfiable via full-reverse traversal — corrected by walking through forward vs. reverse traversal explicitly (reversal flips *every* field's direction simultaneously)
+  - Immediately re-applied the corrected mental model unprompted to the true negative case (mixed directions, `{createdAt: 1, priority: -1}`), correctly identifying it matches neither the forward nor fully-reversed order
+- Main work: aggregation pipeline performance rules
+  - Correctly placed `$match` before `$lookup` in a filter→join→sort pipeline and identified the index-usage benefit unprompted
+  - Initial explanation of the `$lookup`-cost benefit was generic ("joins filtered documents"); after a nudge toward what `$lookup` does per-document, correctly articulated that `$lookup` effectively runs one query against the foreign collection per input document, so filtering first avoids paying that cost for documents that would be discarded anyway
+- Main work: live `explain("executionStats")` verification against `sample_mflix.movies` (real data, not just reasoning)
+  - Correctly predicted the compound index `{year: 1, "imdb.rating": -1}` for `find({year: 2015}).sort({"imdb.rating": -1})` — clean ESR (equality, sort) application
+  - Ran baseline without the index: confirmed `COLLSCAN`, `totalDocsExamined: 21349` vs. `nReturned: 480`
+  - Created the index, re-ran: confirmed `totalDocsExamined` dropped to 480 (matching `nReturned`), winning stage `FETCH` over `IXSCAN`, no `SORT` stage — and correctly explained unprompted why `FETCH` is still needed (index doesn't store every returned field, so it's not a covered query) and confirmed the sort was fully satisfied by index order
+- Main work: 3 more aggregation pipelines against `sample_mflix` (bringing the running total to 5+)
+  - Exercise 3 (avg `runtime` per genre): correct `$unwind`+`$group`+`$sort` shape; initially omitted the `$sort` stage entirely (task required highest-to-lowest ordering) — added correctly once prompted, with correct reasoning that `$sort` must follow `$group` since it depends on the computed `avgRuntime` field
+  - Exercise 4 (`$lookup` movies→comments + `commentCount`): correct `$lookup`+`$addFields`+`$size` shape, fully unprompted and with correct join direction — confirms Session 4's `$lookup`-direction mistake is genuinely resolved, not just for warm-up-style recall but under fresh pipeline construction too
+  - Exercise 5 (top-5 highest-rated Comedy movies since 2000, `title`/`year`/`imdb.rating` only): first attempt omitted the `year >= 2000` filter entirely, and used an inefficient stage order (`$unwind` on `genres` before matching, rather than matching `{genres: "Comedy"}` directly against the array field) — both corrected in one pass after guiding questions; final pipeline was a single `$match` (year range + genre + `imdb.rating` type-safety, a self-noticed real data-quality issue) → `$sort` → `$limit` → `$project`, correctly reasoning `$project` last minimizes reshaping work to only the 5 winning documents
+- Wind-down: teach-back covered the sort/index reversal nuance (a bit loosely worded, e.g. "sorting can be asc and query desc," but the underlying multi-field-mismatch idea is present), the pipeline stage-ordering performance rule, and correctly counted 3 more pipelines solved
+
+**Problems solved**:
+| Problem | Difficulty | Result | Notes |
+|---|---|---|---|
+| Sort direction vs. compound index order (single remaining field, and multi-field forward/reverse/mixed cases) | Medium | ✅ | Single-field reversal case correct unprompted; multi-field same-direction case initially wrong (assumed partial reversal), corrected after walking through forward-vs-reverse traversal explicitly; immediately generalized to the true mixed-direction negative case unprompted |
+| Aggregation pipeline performance: `$match` placement relative to `$lookup` | Easy | ✅ | Correct placement and index-usage reasoning unprompted; the per-document `$lookup`-cost mechanism needed one nudge |
+| Live `explain("executionStats")` verification on `sample_mflix.movies` (before/after compound index) | Medium | ✅ | Correct index prediction, correct interpretation of `COLLSCAN`→`IXSCAN`/`FETCH` transition, `totalDocsExamined` drop, and absence of a `SORT` stage — all fully unprompted |
+| Aggregation: average `runtime` per genre | Easy | ✅ | Correct `$unwind`/`$group` shape; missing `$sort` stage added after one prompt |
+| Aggregation: `$lookup` movies→comments + `commentCount` | Easy | ✅ | Fully correct and unprompted, including join direction |
+| Aggregation: top-5 highest-rated Comedy movies since 2000 | Medium | ✅ | Missing `year` filter and inefficient `$unwind`-before-`$match` ordering, both corrected in one pass; final pipeline efficient and correctly ordered |
+
+**Self-rating** (1–5): 4
+**Key takeaway**: Both items flagged from Session 4 (`$group` multi-accumulator shape, `$lookup` direction) retested cold and confirmed genuinely resolved — including under fresh pipeline-writing, not just recall questions. The sort-direction mental model needed one real correction (reversal flips *every* index field's direction at once, not selectively), but generalized immediately afterward to the true mixed-direction case. The `$lookup`-before-`$match` ordering mistake in Exercise 5 is a direct, concrete instance of the performance rule just taught minutes earlier not yet being applied automatically under pipeline-construction pressure — worth re-testing cold on a fresh multi-stage pipeline next session before considering it fully internalized.
+**To revisit**: Applying the "filter early / match before lookup or unwind" performance rule automatically during pipeline construction (not just when asked about it directly) — watch for recurrence on a fresh pipeline-design exercise. Also worth a light re-check: the corrected sort-direction reversal mental model on one more fresh compound-index example.
+
+---
+
 *(Copy the session block above for each new session)*
 
 ---
@@ -126,7 +166,7 @@
 | Milestone | Target Date | Done |
 |---|---|---|
 | Week 1 complete | | [x] (2026-09-14 — all 7 tasks done, cold end-to-end checkpoint passed on the Q&A-platform scenario, though the questions↔answers relationship needed two corrections before landing the right pattern name) |
-| Week 2 complete | | [ ] (in progress — index types, usability edge cases, `explain()` basics, and 2 aggregation pipelines done 2026-09-15; pipeline performance rules, unindexed-sort-direction case, and 3+ more aggregation pipelines still pending) |
+| Week 2 complete | | [x] (2026-09-15 — all tasks done: index types/usability edge cases incl. sort direction, `explain()` reading + live verification against `sample_mflix`, aggregation stages + performance rules, 5 aggregation pipelines written) |
 
 ---
 
