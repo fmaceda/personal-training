@@ -20,6 +20,7 @@
 | MongoDB | 2026-08-21 | 2026-09-18 | ~65% (Week 1 & 2 complete; Week 3 started 2026-09-16 — transactions done, replication/sharding not yet started) | 2026-09-16 | In Progress |
 | Prisma | 2026-09-17 | 2026-10-15 | 0% | — | Not started |
 | Next.js | 2026-09-17 | 2026-10-08 | 0% | — | Not started |
+| Nest.js | 2026-09-17 | 2026-10-15 | 0% | — | Not started |
 
 ---
 
