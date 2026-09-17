@@ -189,6 +189,47 @@
 
 ---
 
+### [2026-09-17] Session 7
+**Duration**: ~1 session (Week 3 continued: replica sets, read preferences/write concerns, sharding)
+**Covered**:
+- Warm-up: 2 cold recall questions re-testing Session 6's flagged items
+  - Write skew vs. write-write conflict retest (fresh scenario: two transactions concurrently reading a combined-balance invariant across Accounts X and Y, each writing to a *different* one) — answered correctly and cleanly on the first try: write skew, different documents, shared invariant, not caught, no retry. Confirms the Session 6 teach-back regression was a one-off, not a stable gap
+  - `w: 1` vs. `w: "majority"` write concern trade-off (new recall test, not previously quizzed cold) — correctly explained the local-vs-replicated guarantee and the failover data-loss risk with `w: 1`, plus the majority write concern's replication-latency cost. One imprecision: described majority's durability guarantee as "replicated to at least one secondary" (true only for the 3-node case asked) rather than the general quorum rule; a follow-up nudge toward *why* majority-ack survives failover correctly reached the quorum-intersection reasoning — any two majority subsets of a set must overlap by at least one node, and a node won't vote for an election candidate whose oplog is behind its own, so the elected primary can never lack a majority-acknowledged write
+- Main work: Week 3, replica sets (new topic, taught directly with checks)
+  - Oplog mechanics: primary writes are appended to `local.oplog.rs` as idempotent, replayable operations; secondaries asynchronously tail and apply them — this is the source of replication lag
+  - Failure detection and elections: heartbeats every ~2s, `electionTimeoutMillis` (default 10s) before a primary is presumed down; a candidate needs an oplog at least as up-to-date as the voting node to get its vote (correctly reasoned unprompted once asked directly), plus node `priority` and a Raft-like term/consensus model to avoid split-brain
+  - Correctly and precisely reasoned, unprompted, that reading from a secondary risks stale data and gives up read-your-writes consistency
+- Main work: read preferences (`primary`/`primaryPreferred`/`secondary`/`secondaryPreferred`/`nearest`) taught directly; cross-referenced to the databases plan's CAP framing
+  - `readPreference: "secondary"` + `w: 1` correctly identified as leaning toward availability over consistency, with "stale reads on failover" named as the risk — refined to distinguish two separate failure modes: ordinary replication-lag staleness (happens anytime, no failure needed) vs. `w: 1` rollback-on-failover (a write can be fully lost, not just stale, if the primary crashes before a secondary replicates it)
+- Main work: sharding (new topic)
+  - Monotonically-increasing shard key → hot chunk: initial answer attributed the imbalance to *read* popularity of recent data rather than the actual write-distribution mechanism; corrected via a nudge toward what happens to insert traffic specifically — landed correctly and precisely (every insert lands in the highest-range chunk, so 100% of write traffic funnels through one shard regardless of shard count)
+  - Low-cardinality shard key → unsplittable jumbo chunk, taught directly
+  - Correctly and completely stated the good-shard-key criteria unprompted: high cardinality, even distribution, non-monotonic
+  - Practice: shard key design for 3 access patterns
+    - Multi-tenant SaaS (tenant-scoped queries) → proposed plain `tenantId`; correctly reasoned through the "hot tenant" nuance after a nudge (a single skewed value creates a jumbo chunk even when the field's overall cardinality is high — a chunk range covering one identical value has no boundary left to split on) and was taught the compound-key mitigation (`{tenantId, subfield}`, keeping `tenantId` as a query-targeting prefix while allowing the whale tenant's own data to be split across shards)
+    - Time-series IoT log (device + time-range queries) → correctly and unprompted proposed a **compound** shard key `{deviceId, timestamp}`, reasoning through both query-targeting (equality on device) and avoiding pure-timestamp monotonicity
+    - User-profile lookup (point lookups by user ID) → correctly and unprompted proposed a **hashed** shard key on user ID, reasoning that hashing preserves equality-lookup targeting while eliminating `ObjectId`'s quasi-monotonicity
+- Wind-down: teach-back covered replica sets, read-preference/write-concern configuration risk, and the shard-key design criteria/failure modes accurately, at an appropriate summary level
+
+**Problems solved**:
+| Problem | Difficulty | Result | Notes |
+|---|---|---|---|
+| Write skew vs. write-write conflict (fresh account-invariant scenario) | Medium | ✅ | Correct and clean on first try, no correction needed — confirms Session 6's teach-back regression was a one-off |
+| `w: 1` vs. `w: "majority"` write concern trade-off | Medium | ✅ | Core guarantee and trade-off correct; one nudge needed to reach the general quorum-intersection reasoning (vs. a 3-node-specific instance of it) |
+| Stale reads from secondary + read-your-writes consistency | Easy | ✅ | Correct and precise, fully unprompted |
+| CAP trade-off of `secondary` read preference + `w: 1` | Medium | ✅ | Correctly identified availability-leaning; needed one refinement distinguishing ordinary lag-staleness from `w: 1` rollback-on-failover data loss |
+| Monotonic shard key → hot chunk mechanism | Easy | ✅ | First attempt named a read-popularity cause instead of the write-distribution mechanism; corrected in one nudge to the correct mechanism |
+| Good shard key criteria | Easy | ✅ | Correct and complete, fully unprompted |
+| Shard key design: multi-tenant SaaS | Medium | ✅ | Plain `tenantId` proposed; "hot tenant"/jumbo-chunk nuance and compound-key mitigation needed one guided nudge + direct teaching (new content) |
+| Shard key design: time-series IoT log | Medium | ✅ | Correct compound key `{deviceId, timestamp}`, fully unprompted |
+| Shard key design: user-profile lookup | Easy | ✅ | Correct hashed shard key on user ID, fully unprompted |
+
+**Self-rating** (1–5): 5
+**Key takeaway**: Both Session 6 flagged items are now confirmed resolved — write skew survived a fresh cold retest cleanly, and majority write concern reasoning went a level deeper (quorum-intersection / election-oplog-freshness mechanism) than the surface-level answer given initially. Replica set mechanics (oplog, elections, failure detection) landed with strong first-pass reasoning throughout (secondary-vote-freshness rule, read-your-writes trade-off both reached unprompted or after one direct question). Sharding showed the clearest independent design instinct yet in this plan: two of three shard-key exercises (compound key for device+time, hashed key for point lookups) were solved correctly with zero hints, applying the just-taught criteria to genuinely new scenarios rather than needing them re-derived. The one real gap — the "hot tenant" jumbo-chunk case despite high field-wide cardinality — is a legitimately subtle distinction (field cardinality vs. per-value skew) worth flagging for a cold retest, not a concerning miss.
+**To revisit**: "Hot tenant"/jumbo-chunk-despite-high-cardinality distinction (a single skewed value can still be unsplittable even when the shard key field overall has high cardinality) — retest cold on a fresh skewed-single-value scenario next session. Monotonic-key hot-chunk mechanism (write-distribution cause, not read-popularity) — light re-check recommended given the first-pass miss, though it resolved cleanly in one nudge. Week 3 remaining: none — all tasks complete. Week 4 (operational basics, driver/ODM comparison, capstone timed scenario, mock interview) not yet started.
+
+---
+
 *(Copy the session block above for each new session)*
 
 ---
@@ -198,6 +239,7 @@
 |---|---|---|
 | Week 1 complete | | [x] (2026-09-14 — all 7 tasks done, cold end-to-end checkpoint passed on the Q&A-platform scenario, though the questions↔answers relationship needed two corrections before landing the right pattern name) |
 | Week 2 complete | | [x] (2026-09-15 — all tasks done: index types/usability edge cases incl. sort direction, `explain()` reading + live verification against `sample_mflix`, aggregation stages + performance rules, 5 aggregation pipelines written) |
+| Week 3 complete | | [x] (2026-09-17 — transactions (Session 6) + replica sets, read preferences/write concerns, sharding (Session 7) all covered; both Session 6 flagged items confirmed resolved) |
 
 ---
 
