@@ -118,9 +118,9 @@ Check `memory/index.md` — these should be understood before starting:
 ### Week 4: Operational Basics & Capstone Design
 **Goal**: Speak to real-world operational trade-offs, and take a full scenario end-to-end under time pressure.
 **Tasks**:
-- [ ] Read: Atlas (managed) vs. self-hosted MongoDB — operational trade-offs (backups, scaling, patching, cost) at a level appropriate for interview discussion
-- [ ] Read: native MongoDB driver vs. an ODM (Mongoose) — schema enforcement, query builder ergonomics, middleware/hooks, performance overhead, and when an ODM's abstraction gets in the way
-- [ ] Read: monitoring and diagnostics basics — `explain()` in more depth, the profiler (`db.setProfilingLevel`), and key Atlas/ops metrics (slow query log, index usage stats)
+- [x] Read: Atlas (managed) vs. self-hosted MongoDB — operational trade-offs (backups, scaling, patching, cost) at a level appropriate for interview discussion *(2026-09-17 Session 8 — maintenance/cost-model trade-off, backups/scaling/patching, and a reconsideration scenario for predictable-load/existing-DevOps cases)*
+- [x] Read: native MongoDB driver vs. an ODM (Mongoose) — schema enforcement, query builder ergonomics, middleware/hooks, performance overhead, and when an ODM's abstraction gets in the way *(2026-09-17 Session 8 — schema casting/validation as the concrete value-add; `.aggregate()` bypassing the schema layer (no auto ObjectId casting, no hooks) and `.populate()`'s extra round-trip(s) vs. `$lookup` as the concrete friction points)*
+- [ ] Read: monitoring and diagnostics basics — `explain()` in more depth, the profiler (`db.setProfilingLevel`), and key Atlas/ops metrics (slow query log, index usage stats) *(2026-09-17 Session 8 — profiler levels 0/1/2, `system.profile`, slow query log, Atlas Performance Advisor covered; deeper `explain()` and index-usage-stats metrics not yet gone into)*
 - [ ] Practice (timed, ~30-45 min): given a new realistic scenario (e.g., "design the data layer for a ride-sharing app's trip history and driver location tracking"), produce end-to-end: document schema with embed/reference justification, the indexes it needs, one non-trivial aggregation pipeline, and a read-preference/write-concern/shard-key recommendation — narrating trade-offs out loud
 - [ ] Mock interview: 1 timed mock session on a MongoDB schema/design prompt (see `practice/mock-interviews/`)
 - [ ] Review: consolidate all entries in the Weak Areas Log below; revisit anything flagged more than once

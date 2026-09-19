@@ -230,6 +230,38 @@
 
 ---
 
+### [2026-09-17] Session 8
+**Duration**: ~1 session (Week 4 start: Atlas vs. self-hosted, driver vs. ODM, monitoring/diagnostics)
+**Covered**:
+- Warm-up: 2 cold recall questions re-testing Session 7's two flagged shard-key items, both on fresh scenarios
+  - "Hot tenant" jumbo chunk despite high field-wide cardinality (fresh scenario: `tenantId` shard key, thousands of distinct tenants, one enterprise tenant = 40% of the collection) — correctly explained that overall cardinality doesn't protect against this, since chunk splitting operates on the value range *within* a chunk, and proposed the compound-key mitigation (`{tenantId, otherField}`) unprompted. Confirms the Session 7 nudge is now genuinely resolved
+  - Monotonic shard key hot-chunk mechanism (fresh scenario: `{createdAt: 1}` on an `events` collection) — correctly and precisely explained the write-distribution mechanism (every insert lands in the highest-range chunk regardless of shard count) and named both valid fixes (non-monotonic key, or hashing), fully cold and unprompted. Confirms genuine resolution
+- Main work: Week 4, Atlas (managed) vs. self-hosted MongoDB
+  - Correctly reasoned unprompted: Atlas trades an ops-maintenance burden for a pay-as-you-go cost model, and is the sane default for a startup (helped by the free tier)
+  - Follow-up scenario (mid-size, profitable, predictable traffic, existing AWS infra with a DevOps team) — correctly reconsidered toward self-hosted, reasoning that elasticity has less value once load is already predictable, and that "DevOps team already exists" changes Atlas's ops-savings math from free to "paying for something we could do ourselves." A legitimate, well-argued judgment call, not a right/wrong item — countered with the standard real-world counterpoint (DevOps time has opportunity cost elsewhere) for balance
+- Main work: native MongoDB driver vs. Mongoose (ODM)
+  - First-pass answer was directionally correct but generic (dev velocity/guardrails vs. performance overhead/rigidity) — another instance of the cross-plan "directionally-correct-but-imprecise" pattern
+  - Sharpened via two follow-ups: (1) correctly and precisely named Mongoose's schema-based app-level type casting/validation as the concrete gap it fills over raw schemaless inserts; (2) initial answer (ObjectId-as-string) was in the right neighborhood but not the actual mechanism — corrected by explaining that `.aggregate()` bypasses the Mongoose schema layer entirely, so automatic string→ObjectId casting and `pre`/`post` hooks don't apply inside aggregation pipeline stages (e.g. `$match`) and must be handled manually. Also connected `.populate()`'s extra query round-trip(s) vs. a single `$lookup` stage back to Week 2's pipeline-performance content
+- Main work: monitoring & diagnostics (new topic, taught directly)
+  - `db.setProfilingLevel()` (0 = off, 1 = slow ops only, 2 = everything) writing to the capped `system.profile` collection; the `mongod` slow query log as a profiling-free alternative; Atlas's Performance Advisor as a passive, suggestion-generating layer on top of the slow-query log
+  - Follow-up check (why not run level 2 continuously in production) — answered correctly and precisely, unprompted, citing both per-operation overhead and unbounded storage growth for data that's only useful in a short debugging window
+- Wind-down: teach-back covered all three topics (Atlas/self-hosted, driver/ODM, monitoring) accurately and at an appropriate summary level
+
+**Problems solved**:
+| Problem | Difficulty | Result | Notes |
+|---|---|---|---|
+| "Hot tenant" jumbo chunk retest (fresh skewed-single-value scenario) | Medium | ✅ | Correct and clean, fully cold — confirms genuine resolution |
+| Monotonic shard key hot-chunk retest (fresh `{createdAt: 1}` scenario) | Easy | ✅ | Correct and precise, fully cold, both fixes named — confirms genuine resolution |
+| Atlas vs. self-hosted: default reasoning + reconsideration scenario | Medium | ✅ | Correct default-to-Atlas reasoning unprompted; predictable-load/existing-DevOps reconsideration was a well-argued judgment call |
+| Native driver vs. Mongoose ODM trade-offs | Medium | ✅ | Generic first pass, directionally correct; sharpened via 2 follow-ups into precise mechanisms (schema casting/validation, `.aggregate()` bypassing the schema layer, `.populate()` vs. `$lookup` round-trips) |
+| Monitoring/diagnostics: profiler levels, slow query log, Atlas Performance Advisor | Easy | ✅ | New content, taught directly; follow-up check (why not level 2 in prod) answered correctly and precisely unprompted |
+
+**Self-rating** (1–5): 4
+**Key takeaway**: Both Session 7 flagged shard-key items are now confirmed genuinely resolved on fresh, cold scenarios. Week 4's "read" tasks are qualitatively different from prior weeks' mechanism-heavy material — closer to Node.js's framework-comparison sessions in being operational/comparative judgment calls — and elicited the same familiar directionally-correct-first-pass pattern rather than a new kind of gap. The concrete `.aggregate()`-bypasses-the-schema-layer gotcha is a genuinely useful, specific fact to carry into an interview, distinct from generic "ODMs add overhead" hand-waving.
+**To revisit**: None newly flagged — the ODM answer was sharpened fully within this session. Week 4 remaining: timed (~30-45 min) end-to-end capstone scenario, mock interview, weak-areas consolidation review, seeding `memory/concepts/` or `memory/patterns/` with MongoDB-specific heuristics, and updating `topics/MongoDB/README.md`.
+
+---
+
 *(Copy the session block above for each new session)*
 
 ---
