@@ -1,0 +1,19 @@
+# MongoDB Embed vs. Reference Decision Checklist
+
+## The principle
+Embedding vs. referencing isn't one rule — it's several independent sub-decisions. Run a relationship through these checks *in order*; the first one that fires picks the pattern. Don't pattern-match to whichever design was used most recently on a similar-looking relationship — re-derive from the actual access pattern each time.
+
+1. **Does the child need independent identity/writes of its own** (its own status, its own further children, queried on its own outside the parent)? If yes, it can't be a pure embed — it needs its own document. Go to 2.
+2. **Is it a true many-to-many** (two independent foreign keys, either side can have many of the other)? → **Junction/reference collection**, one document per relationship, indexed on both FKs. This is *also* the pattern when the relationship itself carries data (e.g., a vote's timestamp, a friendship's status) — a plain embedded array can't hold per-relationship metadata.
+3. **Is the child a member of an unbounded, sequentially/time-written one-to-many collection where the dominant read pattern pulls a combined window of many children at once** (e.g., time-series sensor readings, chat messages, GPS pings)? → **Bucket pattern**: group many children into one parent-referencing document (e.g., `{parentId, bucketSeq, items: [...]}`), capped at a safe array size, with a pointer field (`currentBucketSeq`) on the parent to avoid scanning for the non-full bucket. If the bucket key is derivable directly from the data (e.g., an hour-truncated timestamp), you don't need a stored pointer at all — derive the bucket key from the value itself.
+4. **Otherwise, if the child just needs independent identity but the relationship is plain one-to-many** (single FK on the child, no shared metadata, no combined-read requirement) → **plain reference** (child document holds a `parentId`). Don't reach for bucket or junction just because "it needs its own document" — that's the single most common misdiagnosis in this checklist.
+5. **If none of the above fire** (bounded, no independent identity/writes needed, always read/written together with the parent) → **embed**. If the child is looked up from the *other* direction too (e.g., "find all notes with tag X"), add a multikey index on the embedded array rather than reaching for a junction collection — a junction is only needed when the *relationship itself* needs to scale independently or carry its own data.
+
+## YAGNI corollary
+Default to the simplest pattern that fits the *current* access pattern (usually plain reference or embed). Escalate to bucket or junction only once a concrete requirement forces it (unbounded growth, combined-read performance, or relationship-specific metadata) — not preemptively because a relationship "feels like" one of those shapes.
+
+## Where this came from
+Distilled from recurring corrections across the [MongoDB plan](../../study-plans/mongodb/plan.md): Session 1 mislabeling a many-to-many fix as "bucket pattern," Session 2 needing two wrong pattern names (bucket, then junction) before landing plain one-to-many reference for questions↔answers, and Session 10's mock interview regressing on *two* previously-resolved cases in the same sitting — a revision-history relationship reflexively defaulted to bucket pattern with no real justification, and a tags relationship reverted all the way back to a junction collection despite that exact case being correctly resolved (embed + multikey index) back in Week 1 Session 2, two weeks and several sessions earlier.
+
+## Where this generalizes
+Any document-store schema design (MongoDB, DynamoDB, Firestore) facing a "should this be one document or several, and if several, how are they linked" decision — the same four failure-mode categories (unbounded growth, combined-read duplication, independent-identity-but-single-parent, true many-to-many) recur regardless of the specific database.

@@ -320,6 +320,35 @@
 
 ---
 
+### [2026-09-22] Session 11
+**Duration**: ~1 session (Week 4 close-out: deeper `explain()`/index-usage stats, weak-areas consolidation, memory seeding, README update)
+**Covered**:
+- Warm-up: 2 cold recall questions re-testing Session 10's two flagged items, both on fresh scenarios
+  - Shard-key prefix targeting + single-hashed-field constraint (fresh hospital `vitalsReadings` scenario, `{deviceId: "hashed", patientId: "hashed", recordedAt: 1}`) — correctly identified the single-hashed-field violation unprompted; on the corrected key `{deviceId: "hashed", recordedAt: 1}`, correctly concluded a `patientId`-only query would broadcast to every shard, though the first-pass reasoning ("deviceId being first means it'll never give it a look") was imprecise — sharpened after one nudge to the precise rule: targeting requires an equality match specifically on a leading prefix field, and the query supplies no such match
+  - Read preference vs. write concern applicability (fresh warehouse-inventory scenario: `$inc` stock decrement vs. a read-only reorder-threshold aggregation) — both correctly identified (write concern only / read preference only), fully cold and unprompted. Both Session 10 items confirmed genuinely resolved
+- Main work: deeper `explain()` and index-usage stats (last open Week 4 reading task), taught directly with a check
+  - Three verbosity modes (`queryPlanner`/`executionStats`/`allPlansExecution`), `totalKeysExamined` (IXSCAN) vs. `totalDocsExamined` (FETCH), the nested bottom-up `executionStages` tree, and `$indexStats` for finding unused indexes — all taught directly as new content
+  - Check exercise: given `totalKeysExamined: 50000`, `totalDocsExamined: 50000`, `nReturned: 3` with `IXSCAN → FETCH` — correctly diagnosed the index as not helping much unprompted; after one guiding question, correctly identified the precise mechanism (the index doesn't include another filter field the query needs, so `IXSCAN` narrows to 50,000 candidates using only what it *can* index, and the rest of the filtering happens post-`FETCH` against real documents). Fix (extending the compound index to include the missing filter field per ESR) was stated by the tutor and confirmed, not required to be self-derived
+- Main work: weak-areas consolidation review — checked every MongoDB-specific entry in the tracker's Active Weak Areas table; all are already marked resolved from prior sessions, and today's warm-up served as the final cold retest for the two most recent (Session 10) items. Conclusion: no MongoDB-specific weak areas remain open. The cross-plan "directionally-correct-but-imprecise first-pass answer" pattern (12 instances logged) is explicitly not MongoDB-specific and not something a single review closes — flagged as a standing cross-plan watch-item, not carried forward as an open MongoDB item
+- Main work: seeded `memory/patterns/` with two new MongoDB-specific heuristics files, registered in `memory/index.md`
+  - [mongodb-embed-vs-reference.md](../../memory/patterns/mongodb-embed-vs-reference.md) — priority-ordered decision checklist (independent identity? → many-to-many/relationship-metadata → junction; unbounded+combined-read → bucket; else plain reference; else embed), with a YAGNI default toward the simplest pattern, distilled from the plan's recurring bucket/junction/reference naming confusions across Sessions 1, 2, and 10
+  - [mongodb-shard-key-selection.md](../../memory/patterns/mongodb-shard-key-selection.md) — cardinality/distribution/monotonicity criteria, the "hot tenant" per-value-skew nuance, the leading-prefix targeting rule, and the single-hashed-field constraint, distilled from Sessions 7 and 10
+- Main work: updated `topics/MongoDB/README.md` — "Related Memory Files" now lists both new pattern files (replacing the placeholder note), and a new "Notes" section summarizes plan completion status and the consolidation review's conclusion
+- Wind-down: teach-back accurately named both warm-up items as resolved and correctly restated the `explain()` mechanism in its own words (index narrows to 50,000 via IXSCAN, then FETCH still has to pull all 50,000 to apply the missing filter condition, discarding all but 3) — precise and unprompted
+
+**Problems solved**:
+| Problem | Difficulty | Result | Notes |
+|---|---|---|---|
+| Warm-up: shard-key prefix targeting + single-hashed-field constraint (fresh hospital vitals scenario) | Medium | ✅ | Single-hashed-field violation correct unprompted; prefix-targeting conclusion correct but needed one nudge to state the precise equality-match-on-prefix rule |
+| Warm-up: read preference vs. write concern applicability (fresh warehouse-inventory scenario) | Easy | ✅ | Both operations correctly classified, fully cold and unprompted |
+| `explain()` diagnosis: large `totalKeysExamined`/`totalDocsExamined` vs. small `nReturned` | Medium | ✅ | Correctly diagnosed the index as unhelpful unprompted; precise missing-filter-field mechanism landed after one guiding question |
+
+**Self-rating** (1–5): 5
+**Key takeaway**: Both items flagged from the Week 4 mock interview are now confirmed genuinely resolved on fresh, cold scenarios — the shard-key rules and the read-pref/write-concern distinction both transferred cleanly to new domains, with only one precision nudge needed (prefix-targeting's exact mechanism, not just its conclusion). The new `explain()` content connected directly to Week 2's ESR reasoning: an index that exists but doesn't include a needed filter field behaves like a partial win — real pruning from `IXSCAN`, but with a lot of wasted `FETCH` work behind it, distinct from having no index at all. This closes out the MongoDB plan's Week 4 task list entirely.
+**To revisit**: None new. MongoDB plan is now complete end-to-end (Weeks 1-4, mock interview, weak-areas consolidation, memory seeding, README update all done). The only standing watch-item is the cross-plan directionally-correct-but-imprecise pattern, tracked at the tracker level, not this plan's level.
+
+---
+
 *(Copy the session block above for each new session)*
 
 ---
@@ -330,6 +359,8 @@
 | Week 1 complete | | [x] (2026-09-14 — all 7 tasks done, cold end-to-end checkpoint passed on the Q&A-platform scenario, though the questions↔answers relationship needed two corrections before landing the right pattern name) |
 | Week 2 complete | | [x] (2026-09-15 — all tasks done: index types/usability edge cases incl. sort direction, `explain()` reading + live verification against `sample_mflix`, aggregation stages + performance rules, 5 aggregation pipelines written) |
 | Week 3 complete | | [x] (2026-09-17 — transactions (Session 6) + replica sets, read preferences/write concerns, sharding (Session 7) all covered; both Session 6 flagged items confirmed resolved) |
+| Week 4 complete | | [x] (2026-09-22, Session 11 — Atlas/self-hosted, driver/ODM, capstone, and mock interview (Sessions 8-10) plus deeper `explain()`/index-usage stats, weak-areas consolidation, memory seeding, and README update (Session 11); no MongoDB-specific weak areas remain open) |
+| **Plan complete** | | [x] (2026-09-22 — all 4 weeks done, checkpoint met via Session 10's mock interview) |
 
 ---
 

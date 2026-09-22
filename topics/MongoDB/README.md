@@ -15,7 +15,8 @@ Notes and resources for MongoDB interview preparation — the canonical MongoDB 
 ## Related Memory Files
 - [Complexity Analysis](../../memory/concepts/complexity-analysis.md)
 - [Problem-Solving Framework](../../memory/concepts/problem-solving-framework.md)
-- *(add MongoDB-specific concepts/patterns to `memory/` as they're identified — e.g., embedding vs. referencing decision checklist, shard-key selection heuristics)*
+- [MongoDB Embed vs. Reference Decision Checklist](../../memory/patterns/mongodb-embed-vs-reference.md)
+- [MongoDB Shard Key Selection Heuristics](../../memory/patterns/mongodb-shard-key-selection.md)
 
 ## Related Study Plans
 - [MongoDB plan](../../study-plans/MongoDB/plan.md) — the active, canonical plan for this topic
@@ -23,4 +24,4 @@ Notes and resources for MongoDB interview preparation — the canonical MongoDB 
 - [MEAN Stack](../../study-plans/mean-stack/plan.md) — its MongoDB week points to this plan instead of duplicating content
 
 ## Notes
-*(Add topic notes here or create subtopic files)*
+Plan complete through Week 4 as of 2026-09-22 (see [progress.md](../../study-plans/mongodb/progress.md)): document modeling, indexing/aggregation, transactions/replication/sharding, operational trade-offs (Atlas vs. self-hosted, driver vs. ODM), a timed end-to-end capstone, and a full 4-scenario mock interview. No MongoDB-specific weak areas remain open as of the Week 4 consolidation review — the two items flagged in the mock interview (shard-key prefix targeting/single-hashed-field constraint, read-preference vs. write-concern operation-type conflation) were retested cold and confirmed resolved. The recurring cross-plan "directionally-correct-but-imprecise first-pass answer" pattern is not MongoDB-specific and remains a standing watch-item across all plans, not a closeable gap.
