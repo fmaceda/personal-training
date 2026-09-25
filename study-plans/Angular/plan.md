@@ -66,12 +66,12 @@ Check `memory/index.md` — these should be understood before starting:
 ### Week 1: Components, Templates, Data Binding, Lifecycle & Standalone vs. NgModule
 **Goal**: Rock-solid fundamentals — components, all binding types, every lifecycle hook, and a clear mental model of standalone components vs. `NgModule`.
 **Tasks**:
-- [ ] Read: angular.dev "Essentials" — components, templates, `@Input`/`@Output`, interpolation vs. property/event/two-way binding
-- [ ] Read: full lifecycle hook reference (`ngOnChanges` → `ngOnInit` → `ngDoCheck` → ... → `ngOnDestroy`) — order and purpose of each
-- [ ] Read: standalone components guide; compare against a legacy `NgModule` example (declarations/imports/providers/bootstrap)
-- [ ] Practice: build 2-3 small components exercising each binding type and at least four lifecycle hooks; log when each hook actually fires
+- [x] Read: angular.dev "Essentials" — components, templates, `@Input`/`@Output`, interpolation vs. property/event/two-way binding *(covered via guided discussion, Session 1, 2026-09-25)*
+- [x] Read: full lifecycle hook reference (`ngOnChanges` → `ngOnInit` → `ngDoCheck` → ... → `ngOnDestroy`) — order and purpose of each *(covered, Session 1, 2026-09-25)*
+- [x] Read: standalone components guide; compare against a legacy `NgModule` example (declarations/imports/providers/bootstrap) *(covered, Session 1, 2026-09-25)*
+- [ ] Practice: build 2-3 small components exercising each binding type and at least four lifecycle hooks; log when each hook actually fires *(partial — Session 1 built one `CounterComponent` exercising property/event binding, `@Input`/`@Output`, `ngOnInit`/`ngOnChanges`; still need broader binding-type coverage and more hooks)*
 - [ ] Practice: convert an `NgModule`-based mini app to standalone components (or vice versa) to internalize the differences
-- [ ] Drill: teach-back — explain `@Input`/`@Output` and content projection (`ng-content`) without notes
+- [x] Drill: teach-back — explain `@Input`/`@Output` and content projection (`ng-content`) without notes *(Session 1, 2026-09-25 — both reasoned through correctly with minimal nudging)*
 
 **Checkpoint**: Can I explain every lifecycle hook's purpose and firing order, and describe standalone vs. `NgModule` trade-offs, without hints?
 
