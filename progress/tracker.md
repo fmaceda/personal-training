@@ -23,6 +23,7 @@
 | Django | 2026-09-17 | 2026-10-22 | 0% | — | Not started |
 | JavaScript | 2026-09-28 | TBD | 0% | — | Not started |
 | C# | 2026-09-28 | TBD | 0% | — | Not started |
+| Python | 2026-09-28 | TBD | 0% | — | Not started |
 
 ---
 
