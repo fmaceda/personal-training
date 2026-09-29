@@ -44,6 +44,28 @@
 
 ---
 
+### [2026-09-29] Session 3
+**Duration**: ~90 min (incl. scaffolding a scratch Angular CLI project at `sandbox/Angular/playground/`)
+**Covered**:
+- Warm-up (on Session 2): (1) standalone `imports` scope — answered cold and correctly; (2) `ngOnChanges`/`changes['todo'].currentValue` correct cold, but the `ngOnInit` snippet omitted `this.` on the input (a previously-resolved slip, fixed on one prompt), and the "stale copy if the parent later passes a different object" consequence was skipped until asked directly, then answered correctly.
+- Week 2, DI (new topic, taught via guided prediction): `providedIn: 'root'` = one lazily-created instance per root injector, shared by all consumers (correct); sibling components sharing vs. a component-level `providers: [X]` giving one instance **per component instance** (correct); nearest-injector-wins resolution up the element tree, then environment injectors, then `NullInjectorError`; `InjectionToken` + `useValue`/`useClass`/`useFactory`/`useExisting`; multi-providers (`multi: true`). Misses: didn't know `InjectionToken` (guessed "use a class"); **conflated same-injector "last registration wins" with cross-injector "nearest wins"** on the APP_CONFIG override question (taught, then a fresh LOGGER scenario answered correctly); couldn't say whether a missing `multi: true` errors loudly or silently.
+- Week 2, RxJS (new topic): Observable vs. Promise — **predicted the Promise executor as deferred; actually runs eagerly/synchronously at construction**, Observable body runs only on `subscribe` and once per subscriber (cold). Operators `map`/`filter`/`debounceTime`/`distinctUntilChanged` described roughly right, but `debounceTime` (silence then latest) and `distinctUntilChanged` (vs. previous *emitted* value) needed sharpening and the type/delete/retype trace was wrong (said 2 emissions, correct is 1).
+- Subscription leaks: reasoned the reachability chain (source → subscriber → callback closes over component) correctly with guidance; fixes: `async` pipe, `takeUntilDestroyed`/`takeUntil`, manual `unsubscribe()`. `takeUntilDestroyed()` no-arg works only in an **injection context** (calls `inject(DestroyRef)`); **guessed the wrong cause** for the `ngOnInit` case ("ticker unavailable") — actually `NG0203`, fix with an explicit `DestroyRef`. Root-service `DestroyRef` fires on app destroy (correct).
+- Practical exercises: (1) DI demo — root vs. component-level `CounterService`, ids logged; predicted 3 instances and linked shared widgets, confirmed live. (2) Leak drill — V1 leaky subscribe, V2 `async` pipe, V3 `takeUntilDestroyed`; confirmed V1 keeps logging after Hide and V3 stops. Hit a real gotcha: the scaffolded app is **zoneless** (no zone.js), so a plain field assigned in a `subscribe` callback didn't re-render — fixed V3 with a signal. Also a selector/`index.html` bootstrap mismatch (NG05104).
+- Wind-down: user summarized DI practice, the leak drill, Observables vs. Promises, and root vs. component-level providers with use cases.
+
+**Problems solved**:
+| Problem | Difficulty | Result | Notes |
+|---|---|---|---|
+| DI demo (root vs. component-scoped `CounterService`) | Easy | ✅ (skeleton, all TODOs completed correctly) | Prediction of 3 instances / linked shared widgets matched live output |
+| Leak drill (leaky / `async` pipe / `takeUntilDestroyed`) | Easy | ✅ V1 + V3 verified live; V2 implemented | Zoneless gotcha resolved with a signal |
+
+**Self-rating** (1–5): 4 *(not given by user; logged as a placeholder, amend if wanted)*
+**Key takeaway**: DI resolution (nearest injector wins, per-instance component providers) landed well; the misses were mostly mechanism-precision ones (eager Promise, `debounceTime`/`distinctUntilChanged` semantics, injection context, same- vs. cross-injector overwrite). Week 2 is roughly half done: DI and the leak drill are complete; the typeahead (`switchMap`) build and the operator/`catchError` reading are still open.
+**To revisit**: (1) Same-injector overwrite vs. cross-injector nearest-wins for tokens — cold retest; (2) `takeUntilDestroyed` injection-context requirement / explicit `DestroyRef` — cold retest; (3) `debounceTime`/`distinctUntilChanged` semantics — will get exercised by the typeahead build; (4) zoneless vs. zone.js re-render behavior (ties into Week 4-5).
+
+---
+
 *(Copy the session block above for each new session)*
 
 ---
@@ -52,7 +74,7 @@
 | Milestone | Target Date | Done |
 |---|---|---|
 | Week 1 complete | | [x] |
-| Week 2 complete | | [ ] |
+| Week 2 complete | | [ ] *(in progress: DI reading + practice done, Session 3; RxJS operators reading, typeahead build, and leak drill's second fix partly done)* |
 
 ---
 

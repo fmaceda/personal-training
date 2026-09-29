@@ -80,12 +80,12 @@ Check `memory/index.md` — these should be understood before starting:
 ### Week 2: Dependency Injection & RxJS Fundamentals
 **Goal**: Understand Angular's DI system deeply, and build working fluency with core RxJS operators and subscription hygiene.
 **Tasks**:
-- [ ] Read: angular.dev DI guide — `providedIn: 'root'` vs. component/route-level providers, the injector hierarchy (module/element injectors), injection tokens, multi-providers
-- [ ] Practice: build a service with a component-scoped override, and demonstrate (with logging) that two sibling components get different instances while a `root`-provided service is shared
-- [ ] Read: Observables vs. Promises; RxJS core operators — `map`, `filter`, `tap`, `debounceTime`, `distinctUntilChanged`, `catchError`
-- [ ] Read: subscription management — `async` pipe vs. manual `subscribe`, `takeUntil`/`takeUntilDestroyed`, why unmanaged subscriptions leak
+- [x] Read: angular.dev DI guide — `providedIn: 'root'` vs. component/route-level providers, the injector hierarchy (module/element injectors), injection tokens, multi-providers *(covered via guided discussion, Session 3, 2026-09-29 — root vs. component-level and nearest-injector-wins resolution reasoned correctly; `InjectionToken` and multi-providers taught directly; same-injector overwrite vs. cross-injector nearest-wins flagged for cold retest)*
+- [x] Practice: build a service with a component-scoped override, and demonstrate (with logging) that two sibling components get different instances while a `root`-provided service is shared *(Session 3 — `CounterService` demo in `sandbox/Angular/playground/src/app/di-demo/`; predicted 3 instances, confirmed live)*
+- [ ] Read: Observables vs. Promises; RxJS core operators — `map`, `filter`, `tap`, `debounceTime`, `distinctUntilChanged`, `catchError` *(partial, Session 3: Observables vs. Promises covered — eager vs. lazy, cold execution per subscriber; `map`/`filter`/`debounceTime`/`distinctUntilChanged` covered conceptually. Still open: `tap`, `catchError`, and `debounceTime`/`distinctUntilChanged` precision)*
+- [x] Read: subscription management — `async` pipe vs. manual `subscribe`, `takeUntil`/`takeUntilDestroyed`, why unmanaged subscriptions leak *(covered, Session 3 — reachability chain reasoned with guidance; `takeUntilDestroyed` injection-context requirement flagged for cold retest)*
 - [ ] Practice: build a typeahead search component using `debounceTime`/`distinctUntilChanged`/`switchMap` against a mock HTTP service
-- [ ] Drill: deliberately write a memory-leaking subscription, then fix it two different ways (`async` pipe, `takeUntilDestroyed`)
+- [x] Drill: deliberately write a memory-leaking subscription, then fix it two different ways (`async` pipe, `takeUntilDestroyed`) *(Session 3 — `sandbox/Angular/playground/src/app/leak-drill/`; leak confirmed live and `takeUntilDestroyed` fix confirmed live; `async` pipe fix implemented but not confirmed in a run. Also surfaced the zoneless-by-default re-render gotcha, fixed with a signal)*
 
 **Checkpoint**: Can I explain the injector hierarchy and predict whether two components share a service instance, and build a debounced search feature with clean subscription handling, without hints?
 
