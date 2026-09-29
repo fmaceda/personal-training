@@ -69,8 +69,8 @@ Check `memory/index.md` — these should be understood before starting:
 - [x] Read: angular.dev "Essentials" — components, templates, `@Input`/`@Output`, interpolation vs. property/event/two-way binding *(covered via guided discussion, Session 1, 2026-09-25)*
 - [x] Read: full lifecycle hook reference (`ngOnChanges` → `ngOnInit` → `ngDoCheck` → ... → `ngOnDestroy`) — order and purpose of each *(covered, Session 1, 2026-09-25)*
 - [x] Read: standalone components guide; compare against a legacy `NgModule` example (declarations/imports/providers/bootstrap) *(covered, Session 1, 2026-09-25)*
-- [ ] Practice: build 2-3 small components exercising each binding type and at least four lifecycle hooks; log when each hook actually fires *(partial — Session 1 built one `CounterComponent` exercising property/event binding, `@Input`/`@Output`, `ngOnInit`/`ngOnChanges`; still need broader binding-type coverage and more hooks)*
-- [ ] Practice: convert an `NgModule`-based mini app to standalone components (or vice versa) to internalize the differences
+- [x] Practice: build 2-3 small components exercising each binding type and at least four lifecycle hooks; log when each hook actually fires *(Session 1 built `CounterComponent` (property/event binding, `@Input`/`@Output`, `ngOnInit`/`ngOnChanges`); Session 2 built `TodoItemComponent` covering interpolation, property, event, and two-way binding plus `ngOnChanges`/`ngOnInit`/`ngAfterViewInit`/`ngOnDestroy`, 2026-09-28)*
+- [x] Practice: convert an `NgModule`-based mini app to standalone components (or vice versa) to internalize the differences *(Session 2, 2026-09-28 — surfaced and self-corrected a standalone `imports`-array-doesn't-cascade-to-children misconception)*
 - [x] Drill: teach-back — explain `@Input`/`@Output` and content projection (`ng-content`) without notes *(Session 1, 2026-09-25 — both reasoned through correctly with minimal nudging)*
 
 **Checkpoint**: Can I explain every lifecycle hook's purpose and firing order, and describe standalone vs. `NgModule` trade-offs, without hints?

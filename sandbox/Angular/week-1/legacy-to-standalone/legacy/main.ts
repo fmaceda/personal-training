@@ -1,0 +1,1 @@
+platformBrowserDynamic().bootstrapModule(AppModule);
