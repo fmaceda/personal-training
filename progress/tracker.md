@@ -21,6 +21,7 @@
 | Next.js | 2026-09-17 | 2026-10-08 | 0% | — | Not started |
 | Nest.js | 2026-09-17 | 2026-10-15 | 0% | — | Not started |
 | Django | 2026-09-17 | 2026-10-22 | 0% | — | Not started |
+| JavaScript | 2026-09-28 | TBD | 0% | — | Not started |
 
 ---
 
