@@ -12,6 +12,7 @@
 By the end of this plan, I will be able to:
 - [ ] Explain core React concepts (JSX, components, props vs. state, controlled vs. uncontrolled inputs) clearly and correctly under interview pressure
 - [ ] Use all common hooks (`useState`, `useEffect`, `useMemo`, `useCallback`, `useRef`, `useContext`) correctly, explain what problem each solves, and spot/avoid common pitfalls (stale closures, missing/incorrect dependency arrays, missing effect cleanup)
+- [ ] Handle data fetching correctly, including request races and error boundaries, and explain `useReducer`, Suspense, and concurrent features such as `useTransition`
 - [ ] Explain reconciliation/diffing, why keys matter in lists, when re-renders happen, and how to avoid unnecessary renders (`React.memo`, `useMemo`, `useCallback`)
 - [ ] Reason about state management trade-offs: local state vs. lifting state up vs. Context vs. external stores (Redux, Zustand), and justify a choice for a given scenario
 - [ ] Design component architecture cleanly — composition vs. inheritance, container/presentational split, avoiding prop drilling, extracting custom hooks
@@ -27,7 +28,7 @@ By the end of this plan, I will be able to:
 Check `memory/index.md` — these should be understood before starting:
 - [ ] [Problem-Solving Framework](../../memory/concepts/problem-solving-framework.md) — useful for structuring the live-coding portions (clarify requirements → plan component/state shape → implement → test edge cases)
 - [ ] [Complexity Analysis](../../memory/concepts/complexity-analysis.md) — still applies to algorithmic sub-problems embedded in component logic (e.g., filtering/searching large lists, debounce/throttle timing)
-- [ ] Solid JavaScript fundamentals (closures, `this`, async/event loop, array methods) — no dedicated memory file yet; flagged as a gap. If these feel shaky, consider a short JS refresher before Week 1, or fold it into Week 1 as needed.
+- [ ] Solid JavaScript fundamentals (closures, `this`, async/event loop, array methods) — see the [JavaScript plan](../JavaScript/plan.md). If these feel shaky, do the relevant weeks before or alongside Week 1.
 
 **Gap note**: There is no React-specific entry in `memory/` yet. As reusable concepts surface during this plan (e.g., "stale closure in `useEffect`", "reconciliation & keys", "controlled vs. uncontrolled components"), add them to `memory/concepts/` or `memory/patterns/` and register them in `memory/index.md` so future plans (e.g., system-design frontend-architecture questions) can reference them instead of re-deriving them.
 
@@ -41,7 +42,7 @@ Check `memory/index.md` — these should be understood before starting:
 | [Epic React (Kent C. Dodds)](https://www.epicreact.dev/) | Course | Medium |
 | [React Testing Library docs](https://testing-library.com/docs/react-testing-library/intro/) | Website | High |
 | [Testing Library — "Common mistakes"](https://kentcdodds.com/blog/common-mistakes-with-react-testing-library) | Article | Medium |
-| [A (Mostly) Complete Guide to React Rendering Behavior — Mark Erikson](https://www.joshwcomeau.com/react/why-react-re-renders/) or Mark Erikson's rendering guide | Article | High |
+| [Why React Re-Renders — Josh W. Comeau](https://www.joshwcomeau.com/react/why-react-re-renders/) or [A (Mostly) Complete Guide to React Rendering Behavior — Mark Erikson](https://blog.isquaredsoftware.com/2020/05/blogged-answers-a-mostly-complete-guide-to-react-rendering-behavior/) | Article | High |
 | [Redux Toolkit docs](https://redux-toolkit.js.org/) | Website | Low/Medium (only if role uses Redux) |
 | [Zustand docs](https://docs.pmnd.rs/zustand/getting-started/introduction) | Website | Low |
 | [React Router docs](https://reactrouter.com/) | Website | Medium |
@@ -53,6 +54,8 @@ Check `memory/index.md` — these should be understood before starting:
 
 ## Week-by-Week Plan
 
+**Cold recall every week**: open each week with 15 minutes of closed-book recall on earlier weeks, answered before looking anything up. Log a hint or miss in the tracker's "Active Weak Areas".
+
 ### Week 1: Core Concepts & Hooks
 **Goal**: Solid, articulate grasp of components, JSX, props/state, and all common hooks — including their pitfalls.
 **Tasks**:
@@ -60,6 +63,7 @@ Check `memory/index.md` — these should be understood before starting:
 - [ ] Read/Watch: hooks deep dive — `useState`, `useEffect` (incl. cleanup & dependency array), `useRef`, `useContext`
 - [ ] Practice: rebuild a controlled form and an uncontrolled form from scratch; articulate the difference out loud
 - [ ] Practice: write 3-4 small components that deliberately trigger and then fix a stale closure bug and a missing-cleanup bug
+- [ ] Practice: refactor a component with several related `useState` calls to `useReducer`, and say when each one fits better
 - [ ] Drill: explain function vs. class components and the mental model shift hooks introduced (teach-back to yourself or a rubber duck)
 
 **Checkpoint**: Can I explain, without notes, what problem each of `useState`/`useEffect`/`useRef`/`useContext` solves, and demonstrate a stale-closure bug and its fix live?
@@ -74,6 +78,9 @@ Check `memory/index.md` — these should be understood before starting:
 - [ ] Practice: take a component that re-renders unnecessarily and fix it, explaining the "why" at each step
 - [ ] Practice: refactor a prop-drilling example into Context (and note when Context is *not* the right tool)
 - [ ] Practice: extract a custom hook from duplicated logic across two components
+- [ ] Practice: add an error boundary around a failing component, and state which errors it doesn't catch (event handlers, async code)
+- [ ] Read: Suspense, automatic batching, `useTransition`, and `useDeferredValue`. Keep a slow filter responsive with one of them, and explain which update is treated as interruptible
+- [ ] Read (skim): the React Compiler: what it automates, and how that changes the advice on manual memoization
 - [ ] Review: container/presentational split — apply it to one of the components built this week
 
 **Checkpoint**: Given a re-render bug, can I diagnose the cause and pick the right fix (memoization, lifting state down, key strategy, etc.) within a few minutes?
@@ -85,6 +92,7 @@ Check `memory/index.md` — these should be understood before starting:
 **Tasks**:
 - [ ] Read: local state vs. lifting state up vs. Context vs. external store — comparison notes with a decision checklist
 - [ ] Read (skim): Redux Toolkit and/or Zustand basics — enough to discuss trade-offs, not necessarily fluency
+- [ ] Practice: fetch search results in `useEffect`, delay an earlier response so it arrives last, and observe the stale result. Fix it with effect cleanup and `AbortController`, then rebuild it with TanStack Query, and say what that library takes over
 - [ ] Practice (timed, ~25-30 min each): build a debounced search box, a todo list with filters, and a paginated/sortable table
 - [ ] For each timed build: narrate requirements clarification → component/state shape plan → implementation → edge cases (empty state, loading, error) out loud
 - [ ] Drill: 5-10 rapid-fire "what would you use for state here?" scenario questions

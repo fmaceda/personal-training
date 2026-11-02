@@ -15,8 +15,9 @@ By the end of this plan, I will be able to:
 - [ ] Trace call stack / microtask / macrotask ordering for Promise chains and `async`/`await`, from the JS-language spec angle (not Node's `libuv`/`libuv`-specific phases, which stay owned by the Node.js plan).
 - [ ] Implement common utilities from scratch — debounce/throttle, deep clone, a `Promise.all` polyfill, curry/compose, a simple event emitter — with correct edge-case handling.
 - [ ] Identify closures/listeners/timers that cause memory leaks, reasoning from the GC reachability model, and explain type coercion/equality pitfalls (`==` vs `===`, `NaN`/`null`/`undefined`).
+- [ ] Explain event bubbling, capturing, and delegation, and use them to handle events on dynamic content.
 
-**Definition of "ready"**: I can solve Medium-level problems on this topic within 20 minutes with clean code and correct complexity analysis.
+**Definition of "ready"**: Given a fresh snippet, I can predict the exact output and explain the mechanism (scope, `this`, coercion, or task ordering). I can also implement a common utility, such as debounce, deep clone, or a `Promise.all` polyfill, within 20 minutes with edge cases and correct complexity, without hints.
 
 ---
 
@@ -42,6 +43,8 @@ Check `memory/index.md` — these should be understood before starting:
 
 ## Week-by-Week Plan
 
+**Cold recall every week**: open each week with 15 minutes of closed-book recall on earlier weeks, answered before looking anything up. Log a hint or miss in the tracker's "Active Weak Areas".
+
 ### Week 1: Core Mechanics — Scoping, Hoisting, Closures, `this`, Prototypes
 **Goal**: Be able to trace, from memory, how any variable is scoped/hoisted, why a closure retains a reference, and which `this`-binding rule applies to a given call site.  
 **Tasks**:
@@ -49,6 +52,7 @@ Check `memory/index.md` — these should be understood before starting:
 - [ ] Read: javascript.info — Variables, `var`/`let`/`const`, the temporal dead zone
 - [ ] Trace: 5–6 "what does this log?" snippets covering hoisting + TDZ edge cases
 - [ ] Trace: 5–6 `this`-binding snippets (implicit, explicit `call`/`apply`/`bind`, `new`, arrow-function lexical `this`)
+- [ ] Trace: 5–6 coercion snippets covering `==` vs. `===`, `typeof null`, `instanceof` across prototypes, `NaN` (`Object.is` vs. `===`), and `null` vs. `undefined`, stating the conversion rule each one applies
 - [ ] Implement: prototypal inheritance manually (`Object.create`), then rewrite with `class` and compare
 - [ ] Review: [Garbage Collection & Reachability](../../memory/concepts/garbage-collection-reachability.md) as it applies to closures holding unintended references
 
@@ -62,9 +66,10 @@ Check `memory/index.md` — these should be understood before starting:
 - [ ] Revisit: [Event Loop Ordering](../../memory/concepts/event-loop-ordering.md), noting where the browser model (microtask queue, `requestAnimationFrame`, rendering steps) differs from what was already covered for Node
 - [ ] Read: MDN — the event loop, microtasks, `async`/`await`
 - [ ] Trace: 5+ ordering puzzles mixing `setTimeout`, `Promise.then`, and `async`/`await`
-- [ ] Implement: `Promise.all`, `Promise.race`, and `Promise.allSettled` from scratch
+- [ ] Implement: `Promise.all`, `Promise.race`, `Promise.allSettled`, and `Promise.any` (including `AggregateError`) from scratch
 - [ ] Practice: convert a callback-based utility → Promise-based → `async`/`await`, identifying sequential-vs-parallel `await` pitfalls
 - [ ] Review: common pitfalls — unhandled rejections, awaiting inside loops sequentially instead of `Promise.all`
+- [ ] Practice: in a browser, log capture and bubble phases on nested elements and predict the order, then implement event delegation on a list with dynamically added items. Explain `stopPropagation`, `preventDefault`, and `target` vs. `currentTarget`
 
 **Checkpoint**: Can I correctly order the console output of a mixed `setTimeout`/microtask/`async` snippet on the first try, and explain *why* using the spec-level model (not Node internals)?
 

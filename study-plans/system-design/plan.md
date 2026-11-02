@@ -13,8 +13,9 @@ By the end of this plan, I will be able to:
 - [ ] Run the full [system-design interview framework](../../memory/patterns/system-design-checklist.md) unprompted — clarify requirements, estimate capacity, sketch a high-level design, define the data model/API, deep-dive on 1–2 components, and discuss bottlenecks/trade-offs
 - [ ] Explain and apply core scalability concepts (horizontal vs vertical scaling, caching layers, CDNs) and distributed-systems fundamentals (CAP theorem, consistency models, availability trade-offs) fluently
 - [ ] Reason about the data layer under load: SQL vs NoSQL selection, sharding, replication, indexing, and caching strategies (cache-aside, write-through, write-back)
-- [ ] Design at least 5–6 classic systems end-to-end from memory (URL shortener, rate limiter, web crawler, Twitter-style feed, notification system, distributed cache) with reasonable capacity estimates and named trade-offs
+- [ ] Design at least 5–6 classic systems end-to-end from memory (URL shortener, rate limiter, web crawler, Twitter-style feed, notification system, distributed cache, chat system) with reasonable capacity estimates and named trade-offs
 - [ ] Compare API design approaches (REST/GraphQL/gRPC) and know when message queues/async processing fit into a design
+- [ ] Design for failure: idempotency, retries with backoff and jitter, timeouts, circuit breakers, sagas vs. two-phase commit, the outbox pattern, and observability (metrics, logs, traces, SLOs)
 - [ ] Narrate a full design out loud within a 45-minute mock-interview format, defending decisions when pushed on trade-offs
 
 **Definition of "ready"**: Given a new, unseen system-design prompt, I can drive the full checklist end-to-end in ~35–40 minutes, produce a coherent high-level diagram (verbally or sketched), and justify every major trade-off (consistency vs availability, SQL vs NoSQL, cache strategy, etc.) without being led.
@@ -45,11 +46,14 @@ Check `memory/index.md` — these are already tagged `Used By: system-design`, s
 
 ## Week-by-Week Plan
 
+**Cold recall every week**: open each week with 15 minutes of closed-book recall on earlier weeks, answered before looking anything up. Log a hint or miss in the tracker's "Active Weak Areas".
+
 ### Week 1: Fundamentals — Scalability, CAP, and the Framework
 **Goal**: Internalize the core vocabulary and the interview framework itself before touching any specific system.
 **Tasks**:
 - [ ] Read/Review: [System Design Checklist](../../memory/patterns/system-design-checklist.md) end-to-end; memorize the 6 steps and the latency numbers table
 - [ ] Read: horizontal vs vertical scaling, load balancing basics, caching fundamentals, CDN basics (Kleppmann ch. 1 or ByteByteGo equivalent)
+- [ ] Read: L4 vs. L7 load balancing, load-balancing algorithms, and how an API gateway differs from a load balancer
 - [ ] Read: CAP theorem, consistency models (strong/eventual), availability trade-offs
 - [ ] Drill: capacity estimation ("back-of-envelope" math) — practice 5 estimation prompts (e.g., "estimate storage for X users posting Y photos/day") until mental math is fast
 - [ ] Note any recurring confusion (e.g., CAP vs PACELC) as a candidate weak area
@@ -87,9 +91,14 @@ Check `memory/index.md` — these are already tagged `Used By: system-design`, s
 ### Week 4: Classic Designs — Harder Pass + API Design + Messaging
 **Goal**: Handle higher-complexity, fan-out-heavy systems and layer in API design and async processing.
 **Tasks**:
-- [ ] Design (full framework): Twitter-style Feed (fan-out-on-write vs fan-out-on-read), Notification System (push vs pull, retries, delivery guarantees), Distributed Cache (consistent hashing, eviction, replication)
+- [ ] Design (full framework): Twitter-style Feed (fan-out-on-write vs fan-out-on-read), Notification System (push vs pull, retries, delivery guarantees), Distributed Cache (consistent hashing, eviction, replication), Chat System (WebSockets vs. long polling vs. SSE, presence, message ordering, offline delivery)
 - [ ] Read: REST vs GraphQL vs gRPC — trade-offs, when each fits a given system
 - [ ] Read: message queues & async processing (at-least-once vs exactly-once, ordering, dead-letter queues, backpressure)
+- [ ] Read: log-based brokers such as Kafka (partitions, consumer groups, offsets, retention) vs. traditional queues, and which ordering and replay guarantees each gives
+- [ ] Read: reliability patterns: idempotency keys, retries with backoff and jitter, timeouts, and circuit breakers. Explain why retrying without idempotency can double-charge a payment
+- [ ] Read: distributed transactions: two-phase commit vs. sagas, and the outbox pattern. Explain the failure each one addresses
+- [ ] Read: observability: metrics, logs, and traces, plus SLIs, SLOs, and error budgets
+- [ ] Read (recognition level): leader election and consensus (Raft): what problem they solve, and which systems rely on them
 - [ ] Retrofit Week 3's simpler designs with an explicit API design pass (REST endpoints) and note where a queue would help
 - [ ] Note any system where the deep-dive step felt shallow — flag as a weak area
 
@@ -97,10 +106,11 @@ Check `memory/index.md` — these are already tagged `Used By: system-design`, s
 
 ---
 
-### Week 5 (Optional buffer): Mock Interviews & Weak-Area Review
+### Week 5: Mock Interviews & Weak-Area Review
 **Goal**: Simulate real interview conditions and close remaining gaps.
 **Tasks**:
 - [ ] Run 2–3 timed (45 min) mock interviews narrating full designs out loud (see `practice/mock-interviews/`) — mix a system from Weeks 3–4 with one unseen prompt
+- [ ] Design (full framework, as fresh practice): choose at least 2 of File Storage (Dropbox-style), Video Streaming, and Typeahead Search
 - [ ] Revisit this plan's rows in the tracker's "Active Weak Areas" and re-drill until resolved
 - [ ] Re-do capacity estimation drills cold to confirm speed hasn't degraded
 - [ ] Update `topics/system-design/README.md` with any new notes or memory-file candidates surfaced this month

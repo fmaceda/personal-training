@@ -19,7 +19,7 @@ By the end of this plan, I will be able to:
 - [ ] Describe the .NET ecosystem basics needed for backend interviews: built-in DI container, ASP.NET Core middleware pipeline, and EF Core fundamentals.
 - [ ] Implement common algorithms/data structures idiomatically in C#, choosing LINQ vs. manual loops deliberately, with correct complexity analysis.
 
-**Definition of "ready"**: I can solve Medium-level problems on this topic within 20 minutes with clean code and correct complexity analysis.
+**Definition of "ready"**: Given a fresh snippet, I can predict its behavior and explain the mechanism (copy vs. reference, deferred execution, or deadlock). I can also explain the ASP.NET Core pipeline and DI lifetimes cold, build a small tested endpoint, and solve a timed coding problem with correct complexity, without hints.
 
 ---
 
@@ -50,6 +50,8 @@ Check `memory/index.md` — these should be understood before starting:
 
 ## Week-by-Week Plan
 
+**Cold recall every week**: open each week with 15 minutes of closed-book recall on earlier weeks, answered before looking anything up. Log a hint or miss in the tracker's "Active Weak Areas".
+
 ### Week 1: Core Language Mechanics
 **Goal**: Be able to trace, from memory, value vs. reference type behavior, boxing costs, and correctly reason about nullability and pattern matching.  
 **Tasks**:
@@ -58,6 +60,7 @@ Check `memory/index.md` — these should be understood before starting:
 - [ ] Trace: 5–6 snippets covering boxing/unboxing, `struct` copy semantics, and `readonly`/`const` differences
 - [ ] Implement: a small `record` type with value equality, then compare to an equivalent `class` with manual `Equals`/`GetHashCode`
 - [ ] Practice: pattern matching (`switch` expressions, property patterns, `is` patterns) on a few small examples
+- [ ] Trace: properties vs. fields: auto-properties, `init`, encapsulation, and why changing a public field to a property breaks binary compatibility
 
 **Checkpoint**: Given an unfamiliar snippet mixing `struct`/`class` assignment and boxing, can I predict whether a copy or reference is passed, and why?
 
@@ -71,6 +74,7 @@ Check `memory/index.md` — these should be understood before starting:
 - [ ] Implement: refactor a small class hierarchy to use an interface instead of a base class where appropriate, and explain the tradeoff
 - [ ] Implement: a generic method/class with type constraints (e.g., `where T : IComparable<T>`)
 - [ ] Implement: 1–2 extension methods and discuss when they're appropriate vs. an instance method
+- [ ] Implement: delegates, `Func`/`Action`, and lambdas, plus an `event`. Explain what a lambda captures, and what `event` prevents compared with a public delegate field
 - [ ] Practice: identify SOLID violations in a small C# code sample and refactor
 
 **Checkpoint**: Given a design prompt, can I choose interface vs. abstract class vs. generics correctly and justify it in SOLID terms?
@@ -123,7 +127,10 @@ Check `memory/index.md` — these should be understood before starting:
 **Tasks**:
 - [ ] Read: Microsoft Learn — Dependency injection in .NET, ASP.NET Core middleware pipeline, EF Core getting started
 - [ ] Implement: a minimal ASP.NET Core endpoint with constructor-injected services and one custom middleware
+- [ ] Trace: transient, scoped, and singleton lifetimes by logging instance identity. Predict what happens when a singleton depends on a scoped service (a captive dependency), and how validation catches it
+- [ ] Implement: JWT bearer authentication and `[Authorize]` with a policy on the endpoint, deriving ownership from the authenticated user per [Server-Derived Authorization](../../memory/patterns/server-derived-authorization.md)
 - [ ] Implement: a simple EF Core model with a query showing lazy vs. eager loading tradeoffs, then reproduce an N+1 query with SQL logging on and fix it with `Include`
+- [ ] Implement: an EF Core migration that adds a column, and explain change tracking and `AsNoTracking`
 - [ ] Implement: an xUnit unit test and a `WebApplicationFactory` integration test for the endpoint, compared with [HTTP App Testability Pattern](../../memory/patterns/http-app-testability-pattern.md)
 - [ ] Implement (timed, 15–20 min each): 2–3 algorithm/data-structure problems idiomatically in C#, with correct complexity analysis
 - [ ] Log: any weak areas surfaced this week in the tracker's "Active Weak Areas"

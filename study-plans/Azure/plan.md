@@ -13,13 +13,14 @@
 > 2. AWS — weeks 1–5
 > 3. **This Azure plan — weeks 1–5** (start only once 1 and 2 are done, or at minimum once Cloud Computing is solid and AWS is well underway — the two providers are useful to learn back-to-back for the service-equivalence drills below)
 >
-> **Discrepancy to note explicitly**: the header above still literally says "Created 2026-08-20 / Target 2026-09-24," matching the other two plans' placeholder format. That date is *not* a realistic start date for this plan — it is a template placeholder only. Once Cloud Computing and AWS are actually sequenced, update this header to reflect this plan's real start date (conceptually, Cloud Computing weeks 1–5 + AWS weeks 1–5 ≈ 10 weeks after 2026-08-20, so a realistic start would be closer to **2026-10-29**, with a target completion around **2026-12-03** at the same ~8–10 hrs/week pace). Update `progress/tracker.md` accordingly once a real schedule is set.
+> **Discrepancy to note explicitly**: the header above still literally says "Created 2026-08-20 / Target 2026-09-24," matching the other two plans' placeholder format. That date is *not* a realistic start date for this plan — it is a template placeholder only. Once Cloud Computing and AWS are actually sequenced, update this header to reflect this plan's real start date (conceptually, Cloud Computing weeks 1–5 + AWS weeks 1–5 ≈ 10 weeks of study before this plan begins, at the same ~8–10 hrs/week pace, so set real dates when it's scheduled). Update `progress/tracker.md` accordingly once a real schedule is set.
 
 ---
 
 ## Goals & Success Criteria
 By the end of this plan, I will be able to:
 - [ ] Pick the right Azure compute option (VM/VM Scale Set, Azure Functions, Container Apps, AKS) for a workload and justify it using real mechanics — Functions hosting plan differences (Consumption/Premium/Dedicated) and cold-start behavior per plan, VM Scale Set autoscale rules, AKS vs. Container Apps control-plane and scaling trade-offs — not just the generic "VM vs. container vs. serverless" framing
+- [ ] Choose App Service where a managed web host fits, use API Management and Private Endpoints correctly, and describe Data Lake Storage where a pipeline needs it
 - [ ] Design a Blob Storage strategy including exact access-tier mechanics (Hot/Cool/Cold/Archive), lifecycle management policy rules (days-since-modification thresholds, rehydration priority/latency out of Archive), and choose Managed Disk types (Standard HDD/SSD, Premium SSD, Ultra Disk) and Azure Files tiers by IOPS/throughput/latency needs
 - [ ] Sketch a VNet (subnets, NSGs, UDRs, VNet peering vs. hub-spoke) and pick the right load-balancing layer (Load Balancer L4 vs. Application Gateway L7 vs. Front Door global) and ExpressRoute vs. VPN Gateway for a given requirement
 - [ ] Design a Cosmos DB container (partition key selection to avoid hot partitions, consistency level trade-offs across all 5 levels, RU/s provisioning — manual vs. autoscale) for a stated access pattern, and know when to reach for Azure SQL DB/PostgreSQL-MySQL/Redis Cache/Synapse instead
@@ -78,14 +79,19 @@ Check `memory/index.md` first — most of the generic scaffolding for this plan 
 
 ## Week-by-Week Plan
 
+**Cold recall every week**: open each week with 15 minutes of closed-book recall on earlier weeks, answered before looking anything up. Log a hint or miss in the tracker's "Active Weak Areas".
+
 ### Week 1: Compute & Storage
 **Goal**: Move past "VMs/Functions/containers exist" into exact Azure mechanics, hosting-plan differences, and lifecycle rules.
 **Tasks**:
 - [ ] Read: VM sizing families (B/D/E/F/N — burstable vs. general purpose vs. memory-optimized vs. compute-optimized vs. GPU) and pricing models (Pay-as-you-go, Reserved Instances — 1yr/3yr, Savings Plans for compute, Spot VMs with eviction policies)
 - [ ] Read: Virtual Machine Scale Sets — autoscale rules (metric-based, schedule-based), scale-in policies, upgrade policies (manual/automatic/rolling), Flexible vs. Uniform orchestration modes
+- [ ] Read: App Service: plans, scale-out, and deployment slots, and when it beats Functions, Container Apps, or a VM
 - [ ] Read: Azure Functions hosting plans in detail — Consumption (per-execution billing, cold starts, 5-min default/10-min max timeout), Premium (pre-warmed instances, VNet integration, no cold starts for warmed instances), Dedicated/App Service Plan (always-on, no cold starts, billed by plan not execution); triggers/bindings model
+- [ ] Check: the current Functions hosting options, including Flex Consumption, and how they change the cold-start and VNet answers above
 - [ ] Read: Container Apps vs. AKS — Container Apps' managed KEDA-based scaling and simpler operational model vs. AKS's full Kubernetes control plane, node pools, and when AKS's added complexity is actually justified (e.g., need for custom CRDs, service mesh, multi-tenant isolation)
 - [ ] Read: Blob Storage access tiers (Hot, Cool, Cold, Archive) — per-tier storage cost vs. access cost trade-off, minimum storage duration per tier (Cool 30 days, Cold 90 days, Archive 180 days — early deletion fees apply below these), and rehydration from Archive (Standard priority ~within 15 hrs, High priority <1 hr) with the cost implications of each
+- [ ] Read: Data Lake Storage Gen2: what the hierarchical namespace adds to Blob Storage, and why analytics workloads use it
 - [ ] Read: Lifecycle management policy rules — condition types (`daysAfterModificationGreaterThan`, `daysAfterLastAccessTimeGreaterThan` requires last-access tracking enabled), actions (tierToCool, tierToArchive, delete), and rule evaluation (runs once daily, not real-time)
 - [ ] Read: Managed Disks — Standard HDD/SSD vs. Premium SSD vs. Premium SSD v2 vs. Ultra Disk, IOPS/throughput independent provisioning (v2/Ultra) vs. size-tied (Standard/Premium), disk snapshots (incremental) and disk bursting
 - [ ] Read: Azure Files — performance tiers (Standard/Premium), protocols (SMB vs. NFS), and when Azure Files beats a Managed Disk (shared POSIX/SMB access across multiple VMs or Container Apps)
@@ -100,6 +106,7 @@ Check `memory/index.md` first — most of the generic scaffolding for this plan 
 **Goal**: Be able to draw an Azure-specific VNet and pick the right managed database with real partitioning/consistency reasoning.
 **Tasks**:
 - [ ] Read: VNet design — address space/subnet planning, Network Security Groups (NSGs — stateful, rule priority evaluation order, default rules), User Defined Routes (UDRs), VNet peering (non-transitive) vs. hub-spoke topology (why peering alone doesn't scale to many spokes)
+- [ ] Read: Private Endpoints vs. service endpoints: what each changes about the network path and DNS, compared with AWS gateway and interface endpoints
 - [ ] Read: Azure DNS — public vs. private DNS zones, alias records, and how Traffic Manager (DNS-based, priority/weighted/performance/geographic routing methods) differs from Front Door (application-layer, anycast)
 - [ ] Read: Load Balancer (L4, regional or global tier, backend pools, health probes) vs. Application Gateway (L7, path-based routing, WAF integration, autoscaling) vs. Front Door (global L7, anycast entry, CDN + WAF + routing) — when each is the right (or only) choice, and how they can be layered together
 - [ ] Read: ExpressRoute (private, dedicated circuit, SLA-backed bandwidth, peering types — Private/Microsoft) vs. Site-to-Site VPN Gateway (over public internet, IPsec, lower cost) — latency/bandwidth/cost trade-offs and when a business needs ExpressRoute over VPN
@@ -116,6 +123,8 @@ Check `memory/index.md` first — most of the generic scaffolding for this plan 
 **Goal**: Correctly scope an RBAC role assignment and pick the right Azure integration service for a given async/event pattern.
 **Tasks**:
 - [ ] Read: Entra ID (Azure AD) fundamentals — tenants, app registrations vs. enterprise applications, service principals, conditional access basics
+- [ ] Read: Entra External ID for customer sign-in, compared with AWS Cognito
+- [ ] Read: Defender for Cloud and Azure WAF: what each protects, and what each does not do
 - [ ] Read: Azure RBAC scope hierarchy in detail — **management group → subscription → resource group → resource**, role assignment inheritance flows *downward* only (a role assigned at subscription scope applies to every resource group and resource beneath it, not the reverse), built-in roles (Owner/Contributor/Reader/User Access Administrator) vs. custom role definitions, and RBAC (control-plane, "what actions can you perform") vs. Azure Policy (governance/compliance, "what configurations are allowed") — when to reach for a role assignment vs. a policy assignment for the same-sounding requirement
 - [ ] Read: Managed Identities — system-assigned (lifecycle tied to the resource) vs. user-assigned (independent lifecycle, shareable across resources) — and how they eliminate stored credentials for resource-to-resource auth (e.g., a Function pulling secrets from Key Vault with zero connection-string credentials)
 - [ ] Read: Key Vault — access policies (legacy, per-vault) vs. Azure RBAC model for Key Vault (unified with the rest of RBAC, recommended going forward), soft-delete (mandatory, retention period) and purge protection, secrets vs. keys vs. certificates
@@ -124,6 +133,7 @@ Check `memory/index.md` first — most of the generic scaffolding for this plan 
 - [ ] Read: Event Grid — push-based, event-driven pub/sub for discrete events (resource state changes), event schemas (Event Grid schema vs. CloudEvents), retry policy + dead-lettering
 - [ ] Read: Event Hubs — high-throughput event *streaming* (not discrete events), partitioning model, consumer groups, checkpointing via a storage-backed checkpoint store — and how this differs from both Service Bus (messaging) and Event Grid (eventing)
 - [ ] Read: Logic Apps — low-code workflow orchestration, connectors, when a Logic App is the right integration glue vs. writing custom Function code
+- [ ] Read: API Management: policies, throttling, subscriptions, and authentication, and how it compares with AWS API Gateway
 - [ ] Drill: for 3 integration scenarios (order-processing pipeline needing strict per-customer ordering, broadcast notification to email+SMS+queue, high-throughput telemetry ingestion from thousands of devices), pick Service Bus/Event Grid/Event Hubs/Logic Apps and justify
 - [ ] Drill: write out the exact RBAC scope you'd assign for a real scenario (e.g., "a CI/CD service principal needs to deploy to exactly one resource group, nothing else in the subscription") and explain why assigning at subscription scope would violate least privilege
 - [ ] Drill: map this week's RBAC scoping + Service Bus/Event Grid/Event Hubs against AWS's IAM policy model + SQS/SNS/EventBridge (see [AWS plan Week 3](../AWS/plan.md#week-3-iam--security-messaging--integration)) — note the structural difference (Azure's scope-hierarchy-plus-role model vs. AWS's policy-JSON-plus-explicit-deny model)
@@ -157,7 +167,7 @@ Check `memory/index.md` first — most of the generic scaffolding for this plan 
 - [ ] Design (full [checklist](../../memory/patterns/system-design-checklist.md), ~25–30 min each): **Serverless REST API** (API Management, Azure Functions, Cosmos DB) — focus on cold starts (per hosting plan), Managed Identity for Function-to-Cosmos-DB auth, API Management throttling policies
 - [ ] Design: **Static site + global delivery** (Blob Storage static website, Front Door/CDN, Azure DNS) — focus on cache invalidation, custom domain + TLS certificate binding
 - [ ] Design: **Event-driven data pipeline** (Event Hubs, Azure Functions, Data Lake Storage, Synapse) — focus on partition/ordering guarantees, checkpointing, replay/dead-lettering
-- [ ] Design: **Multi-region web application** (Application Gateway, VM Scale Sets, Azure SQL failover groups) — focus on failover behavior/timing, health probe tuning, session state externalization (e.g., to Redis Cache)
+- [ ] Design: **Multi-region web application** (Front Door or Traffic Manager, a regional Application Gateway in each region, VM Scale Sets, Azure SQL failover groups). Application Gateway is regional, so say what routes traffic between regions — focus on failover behavior/timing, health probe tuning, session state externalization (e.g., to Redis Cache)
 - [ ] Design: **CI/CD pipeline** (Azure DevOps Pipelines / GitHub Actions, ARM/Bicep) — focus on environment promotion (dev → staging → prod), approval gates, rollback strategy (slot swap-back or redeploy)
 - [ ] For each: name the exact services and at least one real limit/config knob (not generic terms), and state one cost trade-off explicitly (e.g., Premium Functions plan cost vs. Consumption plan cold-start risk)
 - [ ] Run 1–2 timed (30–35 min) mock interviews narrating a design out loud (log in `practice/mock-interviews/`), mixing one design above with one unseen Azure-flavored prompt

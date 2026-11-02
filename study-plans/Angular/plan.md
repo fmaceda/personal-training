@@ -23,6 +23,7 @@ By the end of this plan, I will be able to:
 - [ ] Apply performance techniques: `trackBy` in `*ngFor`/`@for`, pure pipes, lazy loading, bundle-size awareness (standalone + tree-shaking, deferrable views/`@defer`)
 - [ ] Write meaningful component and service tests (Jasmine/Karma or Jest) including use of component test harnesses, and explain what to mock vs. what to test through
 - [ ] Reason about architecture trade-offs: smart (container) vs. presentational (dumb) components, and state-management options from plain services with RxJS subjects up through NgRx or a signal-based store — and justify a choice for a given scenario
+- [ ] Write custom attribute and structural directives and custom pipes, use `ng-template`/`ng-container`, build `HttpClient` interceptors, and explain `Subject` types and `shareReplay`
 - [ ] Build a small, correct Angular feature live (e.g., a searchable/paginated list backed by a form and an HTTP call) within a reasonable time box, narrating component/data-flow decisions, with `OnPush` change detection and at least one test
 
 **Definition of "ready"**: I can take a small Angular feature from a verbal spec through implementation (components, forms/routing as needed, correct RxJS/signal usage, `OnPush`) to at least one meaningful test, within ~30–40 minutes, explaining every design choice out loud without hints.
@@ -34,7 +35,7 @@ Check `memory/index.md` — these should be understood before starting:
 - [ ] [OOP Principles](../../memory/concepts/oop-principles.md) — components and services are classes; DI is inversion of control — understand this before DI week
 - [ ] [Problem-Solving Framework](../../memory/concepts/problem-solving-framework.md) — useful for structuring the live-build portions (clarify requirements → plan component/data flow → implement → test edge cases)
 - [ ] [Complexity Analysis](../../memory/concepts/complexity-analysis.md) — still applies to algorithmic sub-problems embedded in component logic (filtering/searching large lists, debounce/throttle timing, `trackBy` cost)
-- [ ] Solid JavaScript/TypeScript fundamentals (closures, `this`, async/event loop, generics, decorators) — no dedicated memory file yet; flagged as a gap. If shaky, fold a short refresher into Week 1.
+- [ ] Solid JavaScript/TypeScript fundamentals (closures, `this`, async/event loop, generics, decorators) — see the [JavaScript](../JavaScript/plan.md) and [TypeScript](../TypeScript/plan.md) plans. If shaky, work through the relevant weeks alongside this plan.
 
 **Gap note**: There is no Angular-specific or RxJS-specific entry in `memory/` yet. As reusable concepts surface during this plan (e.g., "RxJS flattening operator decision tree", "change-detection debugging checklist", "DI injector-hierarchy mental model"), add them to `memory/concepts/` or `memory/patterns/` and register them in `memory/index.md` so future plans can reference them instead of re-deriving them.
 
@@ -63,6 +64,8 @@ Check `memory/index.md` — these should be understood before starting:
 
 ## Week-by-Week Plan
 
+**Cold recall every week**: open each week with 15 minutes of closed-book recall on earlier weeks, answered before looking anything up. Log a hint or miss in the tracker's "Active Weak Areas".
+
 ### Week 1: Components, Templates, Data Binding, Lifecycle & Standalone vs. NgModule
 **Goal**: Rock-solid fundamentals — components, all binding types, every lifecycle hook, and a clear mental model of standalone components vs. `NgModule`.
 **Tasks**:
@@ -81,11 +84,11 @@ Check `memory/index.md` — these should be understood before starting:
 **Goal**: Understand Angular's DI system deeply, and build working fluency with core RxJS operators and subscription hygiene.
 **Tasks**:
 - [x] Read: angular.dev DI guide — `providedIn: 'root'` vs. component/route-level providers, the injector hierarchy (module/element injectors), injection tokens, multi-providers *(covered via guided discussion, Session 3, 2026-09-29 — root vs. component-level and nearest-injector-wins resolution reasoned correctly; `InjectionToken` and multi-providers taught directly; same-injector overwrite vs. cross-injector nearest-wins flagged for cold retest)*
-- [x] Practice: build a service with a component-scoped override, and demonstrate (with logging) that two sibling components get different instances while a `root`-provided service is shared *(Session 3 — `CounterService` demo in `sandbox/Angular/playground/src/app/di-demo/`; predicted 3 instances, confirmed live)*
+- [x] Practice: build a service with a component-scoped override, and demonstrate (with logging) that two sibling components get different instances while a `root`-provided service is shared *(Session 3 — `CounterService` demo in `sandbox/Angular/week-2/playground/src/app/di-demo/`; predicted 3 instances, confirmed live)*
 - [ ] Read: Observables vs. Promises; RxJS core operators — `map`, `filter`, `tap`, `debounceTime`, `distinctUntilChanged`, `catchError` *(partial, Session 3: Observables vs. Promises covered — eager vs. lazy, cold execution per subscriber; `map`/`filter`/`debounceTime`/`distinctUntilChanged` covered conceptually. Still open: `tap`, `catchError`, and `debounceTime`/`distinctUntilChanged` precision)*
 - [x] Read: subscription management — `async` pipe vs. manual `subscribe`, `takeUntil`/`takeUntilDestroyed`, why unmanaged subscriptions leak *(covered, Session 3 — reachability chain reasoned with guidance; `takeUntilDestroyed` injection-context requirement flagged for cold retest)*
 - [ ] Practice: build a typeahead search component using `debounceTime`/`distinctUntilChanged`/`switchMap` against a mock HTTP service
-- [x] Drill: deliberately write a memory-leaking subscription, then fix it two different ways (`async` pipe, `takeUntilDestroyed`) *(Session 3 — `sandbox/Angular/playground/src/app/leak-drill/`; leak confirmed live and `takeUntilDestroyed` fix confirmed live; `async` pipe fix implemented but not confirmed in a run. Also surfaced the zoneless-by-default re-render gotcha, fixed with a signal)*
+- [x] Drill: deliberately write a memory-leaking subscription, then fix it two different ways (`async` pipe, `takeUntilDestroyed`) *(Session 3 — `sandbox/Angular/week-2/playground/src/app/leak-drill/`; leak confirmed live and `takeUntilDestroyed` fix confirmed live; `async` pipe fix implemented but not confirmed in a run. Also surfaced the zoneless-by-default re-render gotcha, fixed with a signal)*
 
 **Checkpoint**: Can I explain the injector hierarchy and predict whether two components share a service instance, and build a debounced search feature with clean subscription handling, without hints?
 
@@ -96,6 +99,8 @@ Check `memory/index.md` — these should be understood before starting:
 **Tasks**:
 - [ ] Read: flattening operators compared — `switchMap` vs. `mergeMap` vs. `concatMap` vs. `exhaustMap` — build a decision checklist for which to use when
 - [ ] Read: `combineLatest`, `forkJoin`, `withLatestFrom` — combining multiple streams
+- [ ] Read: `Subject`, `BehaviorSubject`, and `ReplaySubject`, hot vs. cold Observables, and `shareReplay`
+- [ ] Practice: predict how many HTTP requests two subscribers trigger with and without `shareReplay`, run it, and explain what its `refCount` option changes
 - [ ] Practice: rebuild the same "submit button" scenario four ways (once per flattening operator) and articulate the behavioral difference (e.g., double-submit handling)
 - [ ] Read: reactive forms — `FormGroup`/`FormControl`/`FormArray`, built-in validators, custom validators, async validators (e.g., username-availability check)
 - [ ] Practice: build a signup form with cross-field validation (password confirmation) and one async validator, with clear error-state UI
@@ -110,7 +115,10 @@ Check `memory/index.md` — these should be understood before starting:
 **Tasks**:
 - [ ] Read: routing — route params/query params, child routes, functional guards (`CanActivate`, `CanDeactivate`), resolvers, lazy-loaded feature routes
 - [ ] Practice: build a small multi-route app with a guarded route (auth check), a resolver (pre-fetch data), and one lazy-loaded feature
+- [ ] Read: `HttpClient` and functional interceptors (`provideHttpClient(withInterceptors(...))`)
+- [ ] Practice: add an auth-header interceptor and an error-handling interceptor, predicting their order on the request and on the response before running
 - [ ] Read: change detection internals — zone.js patching, how Angular walks the component tree, default vs. `OnPush`
+- [ ] Compare: Session 3's project ran zoneless by default. Confirm the default for your Angular version, and explain what schedules change detection with and without zone.js. The rest of this week's zone.js material still applies to existing zone-based apps
 - [ ] Read: common `OnPush` bugs — mutating objects/arrays in place, not creating new references, missing markForCheck in edge cases
 - [ ] Practice: take a default-strategy component tree, switch it to `OnPush`, deliberately break it (mutation bug), then fix it
 - [ ] Drill: teach-back — narrate exactly what triggers change detection in a zone-based app (DOM events, XHR/fetch, timers, promises)
@@ -127,6 +135,8 @@ Check `memory/index.md` — these should be understood before starting:
 - [ ] Read: zoneless change detection (experimental/stable status as of study date) — what it changes about the mental model
 - [ ] Read: performance techniques — `trackBy` in `*ngFor` (and `track` in `@for`), pure vs. impure pipes, `@defer` deferrable views, route-level lazy loading, bundle-size levers (standalone + tree-shaking)
 - [ ] Practice: take a large-list component without `trackBy`/`track`, profile the re-render cost, then fix it and re-profile
+- [ ] Practice: build a custom attribute directive, a structural directive using `ng-template`, and a custom pure pipe. Explain what `ng-container` adds, and what makes a pipe impure
+- [ ] Read (skim): server-side rendering and hydration: what runs where, and what a hydration mismatch is
 - [ ] Drill: teach-back — explain when you'd reach for a signal vs. an Observable in a new feature
 
 **Checkpoint**: Can I explain signals vs. RxJS trade-offs and demonstrate a measurable performance fix (trackBy/pure pipe/defer) with before/after reasoning, without hints?

@@ -234,5 +234,15 @@ Check `memory/index.md` — these should be understood before starting. Check a 
 
 ---
 
+## Add If Postings Ask
+*(Found in the 2026-11-01 review. These are left out of the weekly plan and its estimates, which are already over the available hours.)*
+- [ ] Reflection and custom annotations: how Spring reads them at runtime
+- [ ] Enums, interface default methods, and `String` vs. `StringBuilder`
+- [ ] Gradle, as an alternative to Maven
+- [ ] Spring caching (`@Cacheable`) and AOP, including why self-invocation bypasses the proxy, as with `@Transactional`
+- [ ] Testcontainers and Docker, for testing against a real database rather than an in-memory one
+
+---
+
 ## Resources Used
 *(Track what actually helped)*

@@ -12,6 +12,8 @@
 By the end of this plan, I will be able to:
 - [ ] Explain Django's MVT architecture, project/app structure, `settings.py`, URL routing, and the middleware/request-response cycle without hesitation
 - [ ] Design models and relationships confidently, reason about QuerySet laziness, spot and fix N+1 query problems with `select_related`/`prefetch_related`, and manage migrations safely
+- [ ] Use `transaction.atomic`, `select_for_update`, and `on_commit` correctly, and add indexes based on real query plans
+- [ ] Explain background jobs with Celery, deployment basics, and which common web attacks Django helps prevent
 - [ ] Build views (FBV and CBV, including generic CBVs), templates, and forms with proper validation and CSRF handling
 - [ ] Set up Django's auth system, including a custom user model, and reason clearly about session-based vs. token-based auth
 - [ ] Build a small REST API with Django REST Framework: serializers, viewsets/routers, and permission classes
@@ -54,6 +56,8 @@ Check `memory/index.md` — these should be understood before starting:
 
 ## Week-by-Week Plan
 
+**Cold recall every week**: open each week with 15 minutes of closed-book recall on earlier weeks, answered before looking anything up. Log a hint or miss in the tracker's "Active Weak Areas".
+
 ### Week 1: Python check + MVT architecture, project structure, URL routing, middleware
 **Goal**: Confirm Python fundamentals are solid enough to move fast, then get comfortable with how a Django project/app is organized and how a request flows through it.  
 **Tasks**:
@@ -75,6 +79,8 @@ Check `memory/index.md` — these should be understood before starting:
 - [ ] Read: model fields and relationship types (`ForeignKey`, `ManyToManyField`, `OneToOneField`) and `on_delete` behavior
 - [ ] Read: QuerySet laziness — when a query actually hits the DB
 - [ ] Read: `select_related` vs. `prefetch_related` and the N+1 query problem
+- [ ] Read: `Meta.indexes` and `db_index`, `.only()`/`.defer()`, and `QuerySet.explain()`. Add an index to a slow query and compare the plans
+- [ ] Read: `transaction.atomic`, `ATOMIC_REQUESTS`, `select_for_update`, and `transaction.on_commit`. Practice: fix a lost update on a stock counter, using `F()` expressions or a row lock
 - [ ] Review: [SQL Joins & Pitfalls](../../memory/patterns/sql-joins-pitfalls.md) and [SQL Aggregation Pitfalls](../../memory/patterns/sql-aggregation-pitfalls.md) — map each concept to its ORM equivalent (`.select_related()` ~ JOIN, `.annotate()`/`.aggregate()` ~ GROUP BY pitfalls)
 - [ ] Read: migrations (`makemigrations`/`migrate`), what happens on conflicting/irreversible migrations
 - [ ] Build: a small schema (e.g., blog: authors, posts, tags — a many-to-many) and deliberately trigger, then fix, an N+1 query using Django's query logging or `django-debug-toolbar`
@@ -88,6 +94,7 @@ Check `memory/index.md` — these should be understood before starting:
 **Tasks**:
 - [ ] Read: function-based views vs. class-based views, generic CBVs (`ListView`, `DetailView`, `CreateView`, etc.)
 - [ ] Read: templates and context, `Form`/`ModelForm`, validation flow, CSRF protection
+- [ ] Read: how template auto-escaping limits XSS, how the ORM parameterizes queries, and when `raw()`, `extra()`, or `mark_safe` removes that protection
 - [ ] Read: Django's built-in auth system — `User` model, `login`/`logout`, permissions and groups
 - [ ] Read: custom user models (why you set this up *before* your first migration, not after) and session-based vs. token-based auth trade-offs
 - [ ] Review: [Server-Derived Authorization](../../memory/patterns/server-derived-authorization.md) — apply the same "never trust a client-supplied ownership/role field" lesson to a Django view/form
@@ -116,7 +123,9 @@ Check `memory/index.md` — these should be understood before starting:
 **Tasks**:
 - [ ] Read: the admin interface (registering models, customizing `ModelAdmin`), writing a custom management command, signals and their overuse pitfalls (when a signal is the wrong tool vs. an explicit method call)
 - [ ] Read: caching framework basics (per-view cache, low-level cache API) and what Django's async views (ASGI) do and don't change about the sync-by-default request-handling model
-- [ ] Read: testing with `TestCase`/`Client` for models and views, and DRF's `APITestCase`/`APIClient` for API endpoints
+- [ ] Read: background jobs with Celery: broker, worker, retries, and idempotent tasks. Explain why a task should be queued in `on_commit` rather than inside the transaction
+- [ ] Read: deployment basics: WSGI vs. ASGI servers (Gunicorn, Uvicorn), settings per environment, `collectstatic`, and `manage.py check --deploy`
+- [ ] Read: testing with `TestCase`/`Client` for models and views, fixtures vs. factories and when each gets in the way, and DRF's `APITestCase`/`APIClient` for API endpoints
 - [ ] Build: a test suite covering the Week 4 API (model tests, permission tests — including a negative test that a non-owner is correctly rejected, echoing the [Server-Derived Authorization](../../memory/patterns/server-derived-authorization.md) lesson)
 - [ ] Timed practical mock build: extend the running project with one new model + API endpoint + tests, live, within a time box — narrate query-efficiency and API-design decisions out loud as you go
 - [ ] Wrap-up: revisit the Week 4 comparison notes (Django/DRF vs. Express/Nest.js) and refine them with anything learned since

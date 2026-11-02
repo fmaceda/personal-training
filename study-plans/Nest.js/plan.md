@@ -39,6 +39,7 @@ Check `memory/index.md` — these should be understood before starting:
 - [ ] [OOP Principles](../../memory/concepts/oop-principles.md) — SOLID, especially dependency inversion — Nest's entire DI container and provider model is an applied instance of this
 - [ ] [Server-Derived Authorization](../../memory/patterns/server-derived-authorization.md) — directly relevant to writing Nest guards: never trust a client-supplied field for an authorization decision, derive it from the authenticated request context
 - [ ] [HTTP App Testability Pattern](../../memory/patterns/http-app-testability-pattern.md) — the app/server-construction split that makes Supertest e2e testing possible; Nest's `Test.createTestingModule().compile()` is this same idea applied through the DI container
+- [ ] [TypeScript plan](../TypeScript/plan.md) — decorators and generics are used throughout; useful if they aren't comfortable yet
 
 **Gap note**: There is no Nest.js-specific entry in `memory/` yet. As reusable concepts surface during this plan (e.g., "Nest request-pipeline ordering", "provider-scope decision rules", "DI testing-mock pattern"), add them to `memory/concepts/` or `memory/patterns/` and register them in `memory/index.md` so future plans (e.g., Angular, which shares the same DI/decorator ancestry) can reference them instead of re-deriving them.
 
@@ -73,6 +74,8 @@ Check `memory/index.md` — these should be understood before starting:
 
 ## Week-by-Week Plan
 
+**Cold recall every week**: open each week with 15 minutes of closed-book recall on earlier weeks, answered before looking anything up. Log a hint or miss in the tracker's "Active Weak Areas".
+
 ### Week 1: Core Architecture — Modules, Providers, Controllers & DI
 **Goal**: Articulate grasp of Nest's building blocks and how the DI container wires them together, plus how decorators/metadata make it work.
 **Tasks**:
@@ -92,6 +95,7 @@ Check `memory/index.md` — these should be understood before starting:
 **Tasks**:
 - [ ] Read: Nest Guards, Interceptors, Pipes, and Exception Filters guides together, specifically for **execution order**: middleware → guards → interceptors (before) → pipes → route handler → interceptors (after) → exception filters (on throw)
 - [ ] Practice: implement an auth guard (reuse the JWT-verification logic/reasoning from the Express plan, adapted to Nest's `CanActivate` interface and `ExecutionContext`) and apply it at the route and controller level
+- [ ] Read: `@nestjs/passport` strategies as an alternative to a hand-written guard, and `@nestjs/throttler`. Say what Passport adds and when your own guard is enough
 - [ ] Practice: implement an interceptor (e.g., a response-transform or logging interceptor using `NestInterceptor`/RxJS `tap`/`map`) and observe where it runs relative to the guard and handler
 - [ ] Read: `class-validator`/`class-transformer` docs; define DTOs with decorators (`@IsString()`, `@IsEmail()`, etc.) and wire the built-in `ValidationPipe` (globally and per-route); contrast with the Express plan's manual `zod` validation middleware
 - [ ] Practice: implement a custom exception filter (`@Catch()`) that normalizes thrown errors into a consistent JSON shape, mirroring the centralized-error-handling goal from the Express plan but through Nest's filter mechanism
@@ -106,6 +110,7 @@ Check `memory/index.md` — these should be understood before starting:
 **Tasks**:
 - [ ] Read: Nest Custom Providers guide — `useValue`, `useClass`, `useFactory`, injection tokens (including non-class tokens via `@Inject()`)
 - [ ] Practice: refactor a service to depend on an injection token (e.g., a config object or a swappable "notifier" provider) rather than a concrete class, and provide two different implementations for two contexts (e.g., dev vs. test)
+- [ ] Practice: use `@nestjs/config` with a validated schema, so the app stops at startup on a missing value, and compare it with the Express plan's fail-fast config module
 - [ ] Read: Nest Circular Dependency guide; deliberately construct a circular provider dependency, observe the failure, and resolve it (`forwardRef()`)
 - [ ] Read: Nest Testing guide; write unit tests for a provider in isolation using `Test.createTestingModule()` with a mocked dependency (no real DB/network)
 - [ ] Practice: write an e2e test for a full Nest app using Supertest against the compiled app (`app.getHttpAdapter()`/`app.init()`), covering a happy path, a validation-failure path, and a guard-rejection path
@@ -120,8 +125,11 @@ Check `memory/index.md` — these should be understood before starting:
 **Goal**: Speak credibly to Nest's advanced/alternative-transport features, compare Nest against the field, and demonstrate the whole stack under time pressure.
 **Tasks**:
 - [ ] Read: Nest Microservices overview; build a minimal microservice using one transport (TCP or Redis) with a message pattern handler, and a client that calls it via `ClientProxy`
+- [ ] Read: how transports such as TCP, Redis, and Kafka differ in delivery and ordering, at a comparison level
 - [ ] Read: Nest WebSockets Gateways guide; build a small gateway (`@WebSocketGateway()`) handling one event (e.g., a chat "join room" message) and explain how it fits the same DI/module model as HTTP controllers
 - [ ] Read (skim): Nest GraphQL quick start — code-first vs. schema-first, resolvers as just another DI-managed provider — enough to discuss trade-offs, not necessarily a full build
+- [ ] Practice: add one scheduled job with `@nestjs/schedule`, and explain what happens when the app runs on several instances
+- [ ] Read (skim): `@nestjs/swagger`: generate OpenAPI docs from one controller and its DTOs
 - [ ] Read (skim): Fastify and Koa docs at a comparison level, and revisit the Express plan's Session 7 comparison notes; extend the Nest side specifically — when the DI/decorator overhead is worth it vs. premature structure for a small service
 - [ ] Drill: teach-back — "Nest vs. Express vs. Fastify vs. Koa" in under 2 minutes, with a concrete scenario-based recommendation, going one level deeper than the Express plan's version (justify Nest specifically by team size/long-term maintainability/testability, not just "it's structured")
 - [ ] **Timed practical checkpoint** (~40–45 min): from a verbal API spec (e.g., "a small task-tracker API with auth and role-based access"), build it end-to-end in Nest — module/controller/service split, DTOs with `ValidationPipe`, an auth guard, a logging or transform interceptor, a custom exception filter, and both a unit test and an e2e test — narrating design decisions out loud

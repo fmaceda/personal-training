@@ -115,5 +115,13 @@ Check `memory/index.md` — these should be understood before starting:
 
 ---
 
+## Post-Plan Follow-Ups
+*(Optional gaps found in the 2026-11-01 review. These don't reopen the completed plan.)*
+- [ ] Graceful shutdown: handle `SIGTERM`, stop accepting connections, finish in-flight requests, and close database connections
+- [ ] Observability: structured logging (e.g., `pino`), request IDs, and health vs. readiness checks
+- [ ] Cancellation: `AbortController` with `fetch` and timers
+
+---
+
 ## Resources Used
 *(Track what actually helped)*

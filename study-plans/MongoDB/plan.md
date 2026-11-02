@@ -18,15 +18,15 @@ This plan covers MongoDB **specifically** — document modeling, Mongo's indexin
 ## Goals & Success Criteria
 By the end of this plan, I will be able to:
 - [x] Choose embedding vs. referencing for a given access pattern and justify it using one-to-few/one-to-many/many-to-many reasoning, including how the choice changes under high write frequency or unbounded array growth
-- [ ] Design schema validation (`$jsonSchema`) and reason about versioning a document shape over time in a flexible-schema store
-- [ ] Design single-field and compound indexes (with correct field order for a given query/sort combination), and know when a multikey, text, or geospatial index applies
-- [ ] Predict when a query *won't* use an index (e.g., leading `$regex`, negation operators, unindexed sort direction, low selectivity) and confirm it by reading `explain()` output
-- [ ] Write non-trivial aggregation pipelines (`$match`, `$group`, `$project`, `$sort`, `$lookup`, `$unwind`) and reason about pipeline stage ordering for performance (filter early, index-eligible `$match`/`$sort` first)
-- [ ] Explain MongoDB's multi-document transaction support, its cost, and the consistency guarantees it provides — and articulate when relying on document-level atomicity is a better design than reaching for a transaction
-- [ ] Explain replica set mechanics (primary/secondary, elections/failover), and choose a read preference and write concern deliberately for a given consistency/availability trade-off
-- [ ] Choose a shard key for a stated access pattern and reason about the resulting chunk distribution, including the classic failure modes (monotonically increasing keys → hot chunk, low-cardinality keys → unsplittable chunk)
-- [ ] Compare Atlas-managed vs. self-hosted MongoDB, and the native driver vs. an ODM (Mongoose) on the trade-offs that actually matter (schema enforcement, query builder ergonomics, performance overhead, escape hatches)
-- [ ] Take a realistic scenario end-to-end — schema, indexes, and an aggregation pipeline — under time pressure, narrating trade-offs out loud
+- [x] Design schema validation (`$jsonSchema`) and reason about versioning a document shape over time in a flexible-schema store
+- [x] Design single-field and compound indexes (with correct field order for a given query/sort combination), and know when a multikey, text, or geospatial index applies
+- [x] Predict when a query *won't* use an index (e.g., leading `$regex`, negation operators, unindexed sort direction, low selectivity) and confirm it by reading `explain()` output
+- [x] Write non-trivial aggregation pipelines (`$match`, `$group`, `$project`, `$sort`, `$lookup`, `$unwind`) and reason about pipeline stage ordering for performance (filter early, index-eligible `$match`/`$sort` first)
+- [x] Explain MongoDB's multi-document transaction support, its cost, and the consistency guarantees it provides — and articulate when relying on document-level atomicity is a better design than reaching for a transaction
+- [x] Explain replica set mechanics (primary/secondary, elections/failover), and choose a read preference and write concern deliberately for a given consistency/availability trade-off
+- [x] Choose a shard key for a stated access pattern and reason about the resulting chunk distribution, including the classic failure modes (monotonically increasing keys → hot chunk, low-cardinality keys → unsplittable chunk)
+- [x] Compare Atlas-managed vs. self-hosted MongoDB, and the native driver vs. an ODM (Mongoose) on the trade-offs that actually matter (schema enforcement, query builder ergonomics, performance overhead, escape hatches)
+- [x] Take a realistic scenario end-to-end — schema, indexes, and an aggregation pipeline — under time pressure, narrating trade-offs out loud
 
 **Definition of "ready"**: Given a new one-paragraph product scenario cold, I can design the MongoDB document schema (embed/reference decisions justified), specify the indexes it needs, write at least one non-trivial aggregation pipeline against it, and state the replication/sharding posture (read preference, write concern, shard key if relevant) I'd choose — all within about 20–30 minutes, the way a backend or system-design interview round would probe it.
 
@@ -62,7 +62,7 @@ Check `memory/index.md` — these should be understood before starting:
 | [MongoDB Atlas docs](https://www.mongodb.com/docs/atlas/) | Docs | Medium |
 | [Mongoose docs](https://mongoosejs.com/docs/) | Docs | Medium |
 | [MongoDB Node.js driver docs](https://www.mongodb.com/docs/drivers/node/current/) | Docs | Medium |
-| MongoDB shard-key selection guide (placeholder — find a solid recent writeup on hashed vs. ranged shard keys) | Article | Medium |
+| [MongoDB — Choose a Shard Key](https://www.mongodb.com/docs/manual/core/sharding-choose-a-shard-key/) | Docs | Medium |
 | Sample dataset for hands-on practice (e.g., Atlas's `sample_mflix` / `sample_analytics`) | Problem set | High |
 
 ---
@@ -128,6 +128,14 @@ Check `memory/index.md` — these should be understood before starting:
 - [x] Update `topics/MongoDB/README.md` "Notes" section and confirm its "Related Memory Files" list reflects anything newly added *(2026-09-22 Session 11)*
 
 **Checkpoint**: Given a new scenario cold, can I take it through schema → indexes → aggregation → replication/sharding posture end-to-end within the time box, explaining trade-offs at each step without hints? ✅ **Plan complete 2026-09-22** — all Week 4 tasks and the full mock interview (Session 10) satisfy this checkpoint.
+
+---
+
+## Post-Plan Follow-Ups
+*(Optional gaps found in the 2026-11-01 review. These don't reopen the completed plan.)*
+- [ ] Change streams: what they require, resume tokens, and when they fit better than polling
+- [ ] TTL indexes and partial indexes: how each works, and which queries can use a partial index
+- [ ] Time series collections, compared with the bucket pattern used in the capstone
 
 ---
 

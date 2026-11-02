@@ -19,6 +19,7 @@ By the end of this plan, I will be able to:
 - [ ] Handle follow-up questions, including "What would you do differently?", "What did the other person think?", and "How did you measure that?", without any invented detail.
 - [ ] Deliver "tell me about yourself" in 60–90 seconds, and give a specific "why this role" for a real posting.
 - [ ] Ask the interviewer questions I actually want answered, matched to who I'm speaking with.
+- [ ] Walk through one real project in technical depth for about 5 minutes, and answer "why X rather than Y" follow-ups truthfully.
 
 **Definition of "ready"**: I can answer any category question cold within about 2 minutes, using a specific story, my own actions, and a measurable result, and I can answer follow-ups truthfully without the story falling apart. I can also deliver "tell me about yourself" and "why this role" without notes, have questions ready for the interviewer, and have passed a timed `/mock behavioral`.
 
@@ -48,9 +49,9 @@ No coding concepts apply here, and this plan does not depend on any other plan.
 | Week | Focus | Estimate | What drives it |
 |---|---|---|---|
 | 1 | Inventory & First Stories | 6–7 h | Inventory and coverage grid; 4 stories drafted |
-| 2 | Full Story Bank, Openers & Closers | 6–7 h | Remaining stories; "tell me about yourself", "why this role", and questions to ask |
+| 2 | Full Story Bank, Openers & Closers | 7–8 h | Remaining stories; project deep dive; "tell me about yourself", "why this role", and questions to ask |
 | 3 | Cold Rehearsal & Mock | 5–6 h | Follow-up practice, the mock, and fixes |
-| **Total** | | **17–20 h** | 6–8 stories, plus openers and closers |
+| **Total** | | **18–21 h** | 6–8 stories, plus openers and closers |
 
 **What gets cut first, in order** (saves about 3 hours in total):
 1. Week 3: write 30-second versions for only your 4 strongest stories.
@@ -96,6 +97,9 @@ No coding concepts apply here, and this plan does not depend on any other plan.
 - [ ] Practice: draft "tell me about yourself" for 60–90 seconds: where you are now, the experience most relevant to the role, and what you're looking for next. Base it on the inventory, and rehearse it aloud with a timer until it no longer sounds memorized.
 - [ ] Practice: draft "why this role" and "why are you looking". There's no target role yet, so write down what you genuinely want from your next job, with a reason from your own experience for each. When you have a real posting, log it with `/add-offer`, connect at least two specifics to your experience, and fill the README's "Company-Specific Values" table. An answer that would fit any company isn't finished.
 - [ ] Practice: write 5–8 questions for the interviewer that you actually want answered, grouped by who you might be asking (engineer, manager, or leader). The answer shouldn't be on the company's website, and each should help you decide whether you want the job.
+- [ ] Practice: prepare a 5-minute walkthrough of 1–2 real projects: the problem, the architecture, the decisions you made, one trade-off, and what you'd change. Rehearse aloud, then answer "why did you choose that?" for each decision.
+- [ ] Practice: map a story to each of these common questions, even though the README doesn't list them: difficult feedback you received, and competing priorities under a deadline. Mark any you can't answer honestly as gaps.
+- [ ] Practice: prepare a truthful answer on salary expectations, based on ranges you've researched for the role and location. What employers may ask varies by location, so check that too.
 - [ ] Rehearse: each new story aloud, timed and recorded. Check every story against the answer standard, using the recording, and revise it to fix whatever fails. Don't revise a fact to make it stronger, only the delivery.
 
 **Checkpoint**: Given a question I haven't prepared, can I choose a story within 15 seconds, say why it fits, and answer in about 2 minutes to the answer standard? Are "tell me about yourself" and "why this role" specific enough that they couldn't be anyone else's answers? For one story, what did the other person want, and what would I do differently? Can I say that without inventing a detail?

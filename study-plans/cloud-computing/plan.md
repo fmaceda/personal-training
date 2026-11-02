@@ -19,6 +19,7 @@ By the end of this plan, I will be able to:
 - [ ] Select and justify a managed database choice under given constraints (consistency needs, scale, access patterns)
 - [ ] Apply IAM correctly: roles vs. policies, least privilege, resource-based vs. identity-based policies, and common IAM pitfalls
 - [ ] Design for scalability & resilience: auto-scaling policies, multi-AZ/multi-region architectures, and disaster recovery (RTO/RPO trade-offs)
+- [ ] Explain infrastructure as code, deployment strategies (rolling, blue/green, canary), observability (metrics, logs, traces, SLOs), and when to use queues, pub/sub, or event streams
 - [ ] Discuss cost trade-offs explicitly (reserved vs. on-demand vs. spot, storage tiering, data-transfer costs) as part of any design decision
 - [ ] Map equivalent services across AWS/Azure/GCP for compute, storage, networking, and databases without hesitation
 - [ ] Run the [system-design checklist](../../memory/patterns/system-design-checklist.md) end-to-end on the 4 classic cloud designs in `topics/cloud-computing/README.md` (serverless API backend, multi-region failover architecture, auto-scaling web tier, cloud-native CI/CD pipeline)
@@ -55,6 +56,8 @@ Check `memory/index.md` first — most of the scaffolding for this plan already 
 
 ## Week-by-Week Plan
 
+**Cold recall every week**: open each week with 15 minutes of closed-book recall on earlier weeks, answered before looking anything up. Log a hint or miss in the tracker's "Active Weak Areas".
+
 ### Week 1: Core Concepts & Compute
 **Goal**: Nail the vocabulary and mental model for "what is cloud computing" and compare compute options fluently.
 **Tasks**:
@@ -62,6 +65,7 @@ Check `memory/index.md` first — most of the scaffolding for this plan already 
 - [ ] Read: regions vs. availability zones vs. edge locations; why multi-AZ ≠ multi-region
 - [ ] Read: elasticity vs. scalability (they're often conflated — write a one-paragraph distinction in your own words)
 - [ ] Read/compare: VMs vs. containers vs. serverless/FaaS — startup time, cost model, statefulness, ops burden, scaling unit
+- [ ] Read: container orchestration concepts: why it exists, what Kubernetes' control plane and pods do, and when a managed container service is enough
 - [ ] Drill: for 4 sample workloads (batch job, spiky public API, long-running stateful service, steady-state internal tool), pick a compute option and justify it
 - [ ] Note any recurring confusion (e.g., "serverless is always cheaper") as a candidate weak area
 
@@ -89,6 +93,7 @@ Check `memory/index.md` first — most of the scaffolding for this plan already 
 - [ ] Review: SQL vs. NoSQL trade-off table in the [system-design checklist](../../memory/patterns/system-design-checklist.md), applied specifically to managed offerings (e.g., relational managed service vs. managed key-value/document store vs. managed wide-column store)
 - [ ] Read: managed database trade-offs — read replicas, multi-AZ failover, backups/point-in-time recovery, and when a managed cache sits in front
 - [ ] Read: IAM fundamentals — identity-based vs. resource-based policies, roles vs. users vs. service accounts, least privilege, common misconfigurations (overly broad wildcard policies, long-lived credentials)
+- [ ] Read: messaging categories: queues vs. pub/sub vs. event streams, with delivery guarantees, dead-letter queues, and event triggers for serverless
 - [ ] Read: cost trade-offs — on-demand vs. reserved/committed-use vs. spot/preemptible instances, storage tiering costs, data-transfer/egress costs
 - [ ] Drill: for 3 scenarios (read-heavy public app, write-heavy internal analytics pipeline, strict-compliance workload), pick a database + an IAM boundary + a cost posture and justify all three together
 - [ ] Note any IAM or cost misconception surfaced during drills as a weak area
@@ -103,6 +108,8 @@ Check `memory/index.md` first — most of the scaffolding for this plan already 
 - [ ] Read: auto-scaling policies (target tracking, step scaling, scheduled scaling) and how health checks feed into them
 - [ ] Read: multi-AZ vs. multi-region architectures — what each protects against, and the added complexity (data replication, consistency, cost) of going multi-region
 - [ ] Read: disaster recovery strategies (backup/restore, pilot light, warm standby, multi-site active/active) and RTO/RPO trade-offs for each
+- [ ] Read: infrastructure as code (declarative vs. imperative, state, drift), and deployment strategies (rolling, blue/green, canary) and how each rolls back
+- [ ] Read: observability: metrics, logs, and traces, plus SLIs, SLOs, and alerting on symptoms
 - [ ] Build: a provider service-mapping table (compute, storage, networking, database, IAM) across AWS/Azure/GCP — commit it to `topics/cloud-computing/README.md` or a subtopic note
 - [ ] Drill: given a DR requirement (e.g., "RTO < 1 hour, RPO < 5 minutes"), pick an appropriate DR strategy and justify the cost/complexity trade-off
 - [ ] Note any provider-mapping gaps (services you keep blanking on) as a weak area

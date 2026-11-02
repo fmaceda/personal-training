@@ -18,6 +18,7 @@ By the end of this plan, I will be able to:
 - [ ] Derive a divide-and-conquer recurrence and solve it with the Master Theorem or a recursion tree.
 - [ ] Justify a greedy choice with an exchange argument or a counterexample, rather than because it seems plausible.
 - [ ] Use BFS, DFS, and topological sort for graph problems, and choose among BFS, Dijkstra, and Bellman-Ford by the edge weights, explaining why each one's guarantee holds.
+- [ ] Use union-find with path compression and union by rank, and build a minimum spanning tree with Kruskal's algorithm, explaining why adding the cheapest safe edge works.
 - [ ] Solve DP problems by stating the state in words, the transition, the base cases, and the fill order, then move between top-down and bottom-up and reduce space.
 - [ ] Recognize the pattern in an unlabeled Medium, and state complexity without being asked.
 
@@ -25,7 +26,7 @@ By the end of this plan, I will be able to:
 - **Plan-end ready**: I solve at least 6 of Week 10's 8 fresh Mediums within 25 minutes with no hints, clean code, and correct complexity. I can also answer the checkpoints cold, stating the exact mechanism rather than just the general shape, and I have passed a timed `/mock algorithms` with no hints.
 - **Interview-speed ready**: I solve at least 8 of 10 consecutive fresh, unlabeled Mediums within 20 minutes. This comes after the plan.
 
-**How many problems the 20-minute target requires**: my estimate is roughly 100–150 Mediums in total, with at least the last 30 timed. That is coaching judgment, not measured data, and your own timed results should replace it. This plan has 49 Mediums, only 8 of them on a 20-minute clock, and Data Structures adds 22, for 71 in all. Expect about 30–80 more after this plan, from the NeetCode 150 or from postings' priorities, at about 35–40 minutes each including review. That is roughly 20–55 more hours, which the totals below do not include. Keep doing them timed and unlabeled, and stop when the benchmark is met.
+**How many problems the 20-minute target requires**: my estimate is roughly 100–150 Mediums in total, with at least the last 30 timed. That is coaching judgment, not measured data, and your own timed results should replace it. This plan has 51 Mediums, only 8 of them on a 20-minute clock, and Data Structures adds 22, for 73 in all. Expect about 30–75 more after this plan, from the NeetCode 150 or from postings' priorities, at about 35–40 minutes each including review. That is roughly 20–50 more hours, which the totals below do not include. Keep doing them timed and unlabeled, and stop when the benchmark is met.
 
 ---
 
@@ -65,13 +66,13 @@ Taught in this plan, so it doesn't need to be known beforehand:
 | 2 | Sorting & Divide and Conquer | 8–9 h | Above the usual range: several sorts from scratch, and the plan's required Hard |
 | 3 | Binary Search & Variants | 7–8 h | Invariant lab; 6 problems |
 | 4 | Greedy | 6–7 h | Counterexample lab; 5 Mediums |
-| 5 | Graph Traversal & Topological Sort | 7–8 h | Two topological sorts; 5 Mediums |
-| 6 | Shortest Paths | 7–8 h | Dijkstra and Bellman-Ford builds; 4 Mediums |
+| 5 | Graph Traversal & Topological Sort | 8–9 h | Two topological sorts; union-find; 6 Mediums |
+| 6 | Shortest Paths | 8–9 h | Dijkstra and Bellman-Ford builds; Kruskal; 5 Mediums |
 | 7 | DP I: From Recursion to Tables | 7–8 h | Learning to define state; 5 problems |
 | 8 | DP II: Grids & Knapsack | 7–8 h | Loop-direction lab; 5 Mediums |
 | 9 | DP III: Sequences & Intervals | 7–8 h | 2D state definitions; 4 Mediums |
 | 10 | Timed Mediums & Mock | 7–8 h | 8 timed Mediums with review, plus the mock |
-| **Total** | | **70–80 h** | 52 problems (2 Easy, 49 Medium, 1 Hard), plus optional Hards not counted in the hours |
+| **Total** | | **72–82 h** | 54 problems (2 Easy, 51 Medium, 1 Hard), plus optional Hards not counted in the hours |
 
 Estimates assume about 40–45 minutes per problem, including `/add-problem` logging and review. Post-plan practice toward the 20-minute target is separate.
 
@@ -82,6 +83,7 @@ Estimates assume about 40–45 minutes per problem, including `/add-problem` log
 4. Week 4: skip Gas Station.
 5. Week 8: skip Minimum Path Sum and Target Sum.
 6. Week 9: skip Longest Palindromic Substring.
+7. Week 6: Kruskal becomes explain-only, and skip Min Cost to Connect All Points.
 
 **Never cut**: weekly cold recall, the binary search invariant, the backtracking recursion tree, Dijkstra and why it fails on negative edges, DP state definitions, Week 10's timed set, and the mock.
 
@@ -160,6 +162,7 @@ Estimates assume about 40–45 minutes per problem, including `/add-problem` log
 - [ ] Implement: in `sandbox/algorithms/week-5/topo-sort/`, using your `Graph`, both Kahn's algorithm and DFS post-order. Test each on a DAG, a cyclic graph, and a disconnected graph.
 - [ ] Trace: in `sandbox/algorithms/week-5/traversal-lab/`, predict then run: the order of iterative vs. recursive DFS on a fresh graph, and why they can differ; and directed cycle detection with a two-state `visited` set vs. three states, on a diamond-shaped DAG that the two-state version wrongly reports as cyclic.
 - [ ] Trace: in the same folder, predict then run multi-source BFS against repeated single-source BFS on a fresh grid, comparing the cost and the distances.
+- [ ] Implement: in `sandbox/algorithms/week-5/union-find/`, union-find with path compression and union by rank, with tests. State what each optimization does to tree height, and solve Redundant Connection.
 - [ ] Solve: Max Area of Island, Rotting Oranges, Pacific Atlantic Water Flow, Course Schedule, and Course Schedule II, with complexity analysis. Optional: Word Ladder (Hard).
 
 **Checkpoint**: Why does BFS give shortest paths on an unweighted graph? State the property of the queue that makes it true. Why does directed cycle detection need three states when an undirected one needs only a parent check? How does Kahn's algorithm detect a cycle, and why does reversed DFS post-order give a valid order? Timed, 30 minutes: one fresh graph Medium, no hints, stating V and E for it.
@@ -176,6 +179,7 @@ Estimates assume about 40–45 minutes per problem, including `/add-problem` log
 - [ ] Trace: in `sandbox/algorithms/week-6/dijkstra-negative/`, construct a small graph with one negative edge where Dijkstra returns a wrong distance. Predict the wrong value first, then run both algorithms.
 - [ ] Trace: in the Bellman-Ford project, predict then run a limited-edge relaxation that updates in place against one that uses a copy of the previous round, on a graph where they differ.
 - [ ] Read: Floyd-Warshall, recognition level only: when all-pairs is the right question, and its O(V³) cost.
+- [ ] Implement: in `sandbox/algorithms/week-6/kruskal/`, Kruskal's algorithm using your union-find, derive O(E log E), and solve Min Cost to Connect All Points. Explain why a shortest-path tree and a minimum spanning tree can differ, on a small fresh graph.
 - [ ] Solve: Shortest Path in Binary Matrix, Network Delay Time, Path With Minimum Effort, and Cheapest Flights Within K Stops, with complexity analysis. Optional: Swim in Rising Water (Hard).
 
 **Checkpoint**: Why is a popped distance final in Dijkstra? Name the assumption, and show exactly where a negative edge breaks it. Given a fresh graph description, can I choose among BFS, Dijkstra, and Bellman-Ford, and state each cost? Why does Cheapest Flights Within K Stops need the previous round's distances, and what does in-place updating allow? Timed, 30 minutes: one fresh Medium, no hints.

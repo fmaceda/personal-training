@@ -47,7 +47,7 @@
 - **Prompt**: (1) DI demo — a root-provided `CounterService` (logging a unique instance id in its constructor), two components sharing the root instance, and a third with a component-level `providers` override rendered twice; predict the instance count and which counters are linked, then verify. (2) Leak drill — a deliberately leaky `subscribe` to a root-provided `interval` ticker, fixed two ways (`async` pipe, `takeUntilDestroyed`).
 - **Approach / Solution**: (1) predicted 3 instances (1 root, created on first injection + 2 scoped) and linked shared widgets; confirmed live. (2) V1 subscribe with no cleanup kept logging after **Hide**; V2 exposes `tick$` and renders `{{ ticks$ | async }}` (needs `AsyncPipe` in the component's `imports`); V3 `pipe(takeUntilDestroyed())` in the constructor stops on destroy, and needed a signal (`ticks = signal(0)`) to re-render in the zoneless app. Also fixed the NG05104 bootstrap mismatch (bootstrapped component's selector must match `index.html`).
 - **Complexity**: n/a (wiring/behavior exercise, not algorithmic).
-- **Code**: `sandbox/Angular/playground/src/app/di-demo/` and `.../leak-drill/`.
+- **Code**: `sandbox/Angular/week-2/playground/src/app/di-demo/` and `.../leak-drill/`.
 
 ---
 

@@ -26,6 +26,7 @@ Each MEAN technology now has its own canonical, deep-dive plan. This plan does *
 ## Goals & Success Criteria
 By the end of this plan, I will be able to:
 - [ ] Wire a full MEAN application end to end: Angular HTTP client → Express REST API → MongoDB, with a working auth flow (JWT or session-based), correct CORS configuration, and environment-based config for dev vs. prod
+- [ ] Choose where to store auth tokens and defend it, including refresh tokens and CSRF when cookies are used
 - [ ] Write meaningful tests across the stack: Jest/Mocha for the Express/Node layer, Jasmine/Karma or Jest for Angular components/services, and at least one integration test that exercises the full request path
 - [ ] Speak to deployment considerations for a MEAN app: build pipeline (Angular production build), environment/secrets configuration, and basic hosting trade-offs
 - [ ] Build a small full-stack feature (e.g., a CRUD resource with auth-gated write access) live, under time pressure, narrating design decisions at each layer
@@ -49,20 +50,23 @@ Check `memory/index.md` — these should be understood before starting:
 ## Resources
 | Resource | Type | Priority |
 |---|---|---|
-| JWT vs. session-based auth comparison (placeholder — find a solid writeup) | Article | High |
+| [OWASP Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) and [JSON Web Token Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html) | Website | High |
 | [OWASP Cheat Sheet — CORS / Authentication](https://cheatsheetseries.owasp.org/) | Website | High |
 | [MDN — CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) | Website | High |
-| MEAN stack full-project tutorial (placeholder — pick one recent, well-reviewed course, for seeing the integration pattern end to end) | Course | Medium |
-| GreatFrontEnd / BigFrontEnd-style full-stack question banks (placeholder) | Problem set | Medium |
+| `/mock mean-stack` for timed practice | Tool | Medium |
 
 ---
 
 ## Week-by-Week Plan
 
+**Cold recall every week**: open each week with 15 minutes of closed-book recall on earlier weeks, answered before looking anything up. Log a hint or miss in the tracker's "Active Weak Areas".
+
 ### Week 1: Full-Stack Integration (Auth & CORS)
 **Goal**: Connect the Angular front end to the Express/MongoDB backend with a working auth flow and correct CORS configuration — the piece no single prerequisite plan owns.
 **Tasks**:
 - [ ] Practice: implement an end-to-end auth flow — Express issues a JWT (or session) on login, Angular stores/attaches it (interceptor for the `Authorization` header), and a guard blocks unauthenticated access to a route
+- [ ] Read: token storage options (`httpOnly` cookie vs. memory vs. `localStorage`) and what each exposes to XSS and CSRF, then choose one and defend it
+- [ ] Practice: add a refresh-token flow with rotation, handling a 401 in an Angular interceptor and queuing concurrent requests during refresh. If you use cookies, add CSRF protection and explain what `SameSite` does and doesn't cover
 - [ ] Read: CORS — same-origin policy, preflight requests, and correct Express CORS middleware configuration for a separate Angular dev-server origin
 - [ ] Practice: deliberately misconfigure CORS, observe the browser error, then fix it — to build a real mental model rather than copy-pasting config
 
@@ -76,6 +80,7 @@ Check `memory/index.md` — these should be understood before starting:
 - [ ] Read: testing strategy per layer — Express/Node route and middleware tests (Jest/Mocha + Supertest), Angular component/service tests (Jasmine/Karma or Jest with Angular Testing Library), and where a thin integration test (hitting a real or in-memory Mongo instance) adds value over layer-by-layer mocking
 - [ ] Practice: write tests for the Week 1 auth flow — an Express test for the login endpoint, an Angular test for the guarded route/component, and one integration test covering the full path
 - [ ] Read: build pipeline and deployment basics — Angular production build (`ng build`, budgets, environment files), Express app configuration for prod (env vars, process management), and where MongoDB fits (Atlas vs. self-hosted) at a level appropriate for interview discussion
+- [ ] Practice: containerize the app with a multi-stage `Dockerfile` for Angular and one for Express, and run all three parts with Docker Compose. Explain why the API URL differs between the browser and the container network
 - [ ] Read (skim): [OWASP CORS/Auth cheat sheets](https://cheatsheetseries.owasp.org/) — sanity-check the Week 1 auth/CORS implementation against common pitfalls (token storage, secret handling, HTTPS assumptions)
 - [ ] Practice (timed, ~60-90 min): build one new small full-stack feature end to end from a verbal spec (e.g., "authenticated users can create and list their own notes") — schema → API → Angular UI → auth-gated access — narrating design decisions at each layer
 - [ ] Mock interview: 1 full timed full-stack build session (self-run or with a partner), covering design questions across all four technologies

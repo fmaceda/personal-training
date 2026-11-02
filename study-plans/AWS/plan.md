@@ -18,6 +18,7 @@ By the end of this plan, I will be able to:
 - [ ] Design a DynamoDB table (partition key, sort key, GSI/LSI, capacity mode) that avoids hot partitions for a stated access pattern, and know when to reach for RDS/Aurora/ElastiCache/Redshift instead
 - [ ] Write a correct, least-privilege IAM policy in JSON (Version/Statement/Effect/Action/Resource/Condition), explain policy evaluation order (explicit deny > allow), and use STS AssumeRole, KMS envelope encryption, and Secrets Manager rotation correctly
 - [ ] Choose between SQS/SNS/EventBridge/Step Functions for a given integration problem and explain DLQs, visibility timeouts, and fan-out patterns
+- [ ] Choose among API Gateway, Kinesis, and Cognito where they fit, and protect a design with WAF, Shield, and GuardDuty
 - [ ] Instrument a system with CloudWatch (metrics/alarms/Logs Insights), X-Ray tracing, and CloudTrail, and provision it via CloudFormation or CDK with a real deployment strategy (blue/green, canary) in CodeDeploy
 - [ ] Apply all 6 Well-Architected Framework pillars to a design and name concrete cost levers (Savings Plans vs. Reserved Instances vs. Spot, S3 tiering, egress costs)
 - [ ] Run the [system-design checklist](../../memory/patterns/system-design-checklist.md) end-to-end, at AWS-service depth, on the 5 classic AWS designs in `topics/AWS/README.md` (serverless REST API, static site + global delivery, event-driven data pipeline, multi-AZ web app, CI/CD pipeline)
@@ -62,6 +63,8 @@ Check `memory/index.md` first — most of the generic scaffolding for this plan 
 
 ## Week-by-Week Plan
 
+**Cold recall every week**: open each week with 15 minutes of closed-book recall on earlier weeks, answered before looking anything up. Log a hint or miss in the tracker's "Active Weak Areas".
+
 ### Week 1: Compute & Storage
 **Goal**: Move past "EC2/Lambda/containers exist" into exact mechanics, limits, and pricing knobs.
 **Tasks**:
@@ -85,8 +88,11 @@ Check `memory/index.md` first — most of the generic scaffolding for this plan 
 - [ ] Read: Route 53 routing policies — simple, weighted, latency-based, geolocation, failover, multivalue answer — and how health checks drive failover routing
 - [ ] Read: ELB types — ALB (L7, path/host-based routing, target groups, listener rules) vs. NLB (L4, static IP, ultra-low latency/high throughput) vs. legacy CLB; when each is the right (or only) choice
 - [ ] Read: CloudFront — origins (S3 vs. custom), cache behaviors, Origin Access Control (OAC, replacing OAI), invalidation costs/limits, signed URLs vs. signed cookies
+- [ ] Read: API Gateway: REST vs. HTTP APIs, stages, authorizers, throttling, and usage plans
+- [ ] Read: ACM certificates for CloudFront and ALB, including why CloudFront certificates must be in `us-east-1`
 - [ ] Read: Direct Connect vs. Site-to-Site VPN — latency/bandwidth/cost trade-offs, when a business needs Direct Connect over VPN
 - [ ] Read: RDS (Multi-AZ synchronous standby vs. read replicas — async, engine support) vs. Aurora (distributed storage architecture, Aurora Serverless v2 scaling) vs. DynamoDB (partition key design, GSI vs. LSI, on-demand vs. provisioned capacity, adaptive capacity/hot partition mitigation) vs. ElastiCache (Redis vs. Memcached — persistence, clustering, pub/sub) vs. Redshift (columnar storage, distribution styles — KEY/ALL/EVEN, sort keys)
+- [ ] Read: RDS Proxy: what connection problem it solves, especially with Lambda
 - [ ] Drill: design a DynamoDB table (partition key + sort key + at least one GSI) for a stated access pattern (e.g., "get all orders for a customer, sorted by date, and also look up orders by status") and explain why it avoids a hot partition
 - [ ] Drill: sketch a VPC with public/private subnets, NAT, an ALB, and a private-subnet RDS Multi-AZ instance for a 3-tier app — call out which route table each subnet uses
 
@@ -99,10 +105,14 @@ Check `memory/index.md` first — most of the generic scaffolding for this plan 
 **Tasks**:
 - [ ] Read: IAM policy JSON structure — `Version`, `Statement`, `Effect`, `Action`, `Resource`, `Condition`; identity-based vs. resource-based policies; policy evaluation logic (explicit Deny always wins > explicit Allow > implicit Deny by default)
 - [ ] Read: IAM roles & STS — trust policies, `AssumeRole`, temporary credentials, cross-account access patterns, instance profiles for EC2
+- [ ] Read: AWS Organizations, SCPs, and permissions boundaries, and how they limit what an identity policy can grant. Add both to your policy evaluation walkthrough
+- [ ] Read: Cognito user pools vs. identity pools: authentication vs. temporary AWS credentials
 - [ ] Read: KMS — customer-managed keys (CMKs) vs. AWS-managed keys, envelope encryption (data key wrapped by KMS key), key policies vs. IAM policies interaction, grants
 - [ ] Read: Secrets Manager vs. Systems Manager Parameter Store — automatic rotation, cost differences, when Parameter Store (free tier) is sufficient vs. when Secrets Manager's rotation Lambda is worth it
 - [ ] Read: Security Groups (stateful, allow-only, evaluated as a union) vs. NACLs (stateless, allow + deny rules, evaluated in numbered order) — exact evaluation order and why both exist together
+- [ ] Read: WAF, Shield, and GuardDuty: which layer each protects, and what each does not do
 - [ ] Read: SQS — standard (at-least-once, best-effort ordering) vs. FIFO (exactly-once processing, message groups), visibility timeout mechanics, dead-letter queues (maxReceiveCount), long polling vs. short polling
+- [ ] Read: Kinesis Data Streams vs. SQS: shards, ordering per partition key, retention and replay, and consumer scaling
 - [ ] Read: SNS — fan-out pattern (SNS topic → multiple SQS queues), message filtering policies
 - [ ] Read: EventBridge — event buses (default/custom/partner), rule pattern matching, schema registry, vs. SNS (routing complexity) vs. SQS (point-to-point)
 - [ ] Read: Step Functions — Standard (exactly-once, long-running, full history) vs. Express (at-least-once, high-volume, short-duration) workflows; retry/catch error handling in ASL
@@ -121,7 +131,7 @@ Check `memory/index.md` first — most of the generic scaffolding for this plan 
 - [ ] Read: CloudTrail — management events vs. data events (the latter cost extra and aren't on by default), log file integrity validation, multi-region trail setup
 - [ ] Read: CloudFormation — stacks, nested stacks, change sets (preview before apply), drift detection, intrinsic functions (`Fn::Sub`, `Fn::GetAtt`)
 - [ ] Read: CDK — construct levels (L1 CFN resources, L2 curated, L3 patterns), `cdk synth`/`cdk diff`/`cdk deploy` workflow, how CDK compiles down to CloudFormation
-- [ ] Read: CodePipeline/CodeDeploy deployment strategies — in-place vs. blue/green, canary vs. linear traffic shifting, automatic rollback on CloudWatch alarm
+- [ ] Read: CodeBuild and `buildspec.yml`, then CodePipeline/CodeDeploy deployment strategies — in-place vs. blue/green, canary vs. linear traffic shifting, automatic rollback on CloudWatch alarm
 - [ ] Read: Well-Architected Framework — all 6 pillars (operational excellence, security, reliability, performance efficiency, cost optimization, sustainability) and the kind of question each pillar's review asks
 - [ ] Read: Cost Explorer, Savings Plans (Compute SP vs. EC2 Instance SP — flexibility vs. discount depth) vs. Reserved Instances (standard vs. convertible, all/partial/no upfront), Spot instance interruption notice (2-minute warning) and interruption handling strategies
 - [ ] Drill: run a Well-Architected-style review (all 6 pillars, one question each) against the DynamoDB + VPC design from Week 2

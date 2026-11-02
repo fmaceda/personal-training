@@ -31,6 +31,7 @@ Check `memory/index.md` — these should be understood before starting. Check a 
 - [ ] [Complexity Analysis](../../memory/concepts/complexity-analysis.md) — required from Week 1. Its O(1) hash map row is the average case; this plan always names the case.
 - [ ] [Problem-Solving Framework](../../memory/concepts/problem-solving-framework.md) — use it on every problem.
 - [ ] [Recursion Fundamentals](../../memory/concepts/recursion-fundamentals.md) — needed for Weeks 4–6. Review it before Week 4 if the diagnostic's tree problem went badly.
+- [ ] [TypeScript plan](../TypeScript/plan.md) — this plan is written in TypeScript. Do it first if generics and narrowing aren't comfortable.
 
 These patterns are taught in this plan, so they don't need to be known beforehand:
 - [Two Pointers](../../memory/patterns/two-pointers.md) — Weeks 1–2
@@ -61,22 +62,23 @@ These patterns are taught in this plan, so they don't need to be known beforehan
 | Week | Focus | Estimate | What drives it |
 |---|---|---|---|
 | Start | Diagnostic | 2 h | 15 min of concepts, 70 min of timed problems, then scoring and logging |
-| 1 | Arrays & Strings | 7–8 h | Dynamic array build; 5 problems |
-| 2 | Linked Lists, Stacks & Queues | 7–8 h | Three structures to build; 6 problems |
+| 1 | Arrays & Strings | 8–9 h | Dynamic array build; prefix sums and bit operations; 8 problems |
+| 2 | Linked Lists, Stacks & Queues | 8–9 h | Three structures to build; 7 problems |
 | 3 | Hash Maps & Sets | 7–8 h | Hash table in two collision strategies; LRU Cache |
 | 4 | Binary Trees & BSTs | 7–8 h | BST deletion; 6 problems |
 | 5 | Heaps & Tries | 7–8 h | Two structures to build; 5 problems |
 | 6 | Graph Representations & Mock | 7–8 h | Two timed problems and the mock |
-| **Total** | | **44–50 h** | 35 problems (13 Easy, 22 Medium), plus 1 optional Hard not counted in the hours |
+| **Total** | | **46–52 h** | 39 problems (16 Easy, 22 Medium, 1 Hard), plus 1 optional Hard not counted in the hours |
 
 Estimates assume 30–45 minutes per problem, including `/add-problem` logging and review.
 
-**What gets cut first, in order** (saves about 4–5 hours in total):
+**What gets cut first, in order** (saves about 6–7 hours in total):
 1. Week 5: skip Design Add and Search Words Data Structure.
 2. Week 3: open addressing becomes explain-only, with no implementation.
 3. Weeks 1–2: skip Best Time to Buy and Sell Stock and Min Stack.
 4. Week 4: skip Diameter of Binary Tree and Kth Smallest Element in a BST.
 5. Week 6: the adjacency matrix becomes a complexity table with no code, and the timed set drops to one problem.
+6. Weeks 1–2: skip Number of 1 Bits and Sliding Window Maximum.
 
 **Never cut**: the diagnostic, weekly cold recall, the dynamic array's amortized argument, the chaining hash table with resizing, BST deletion, the binary heap, the adjacency list, and the final mock.
 
@@ -134,6 +136,8 @@ Estimates assume 30–45 minutes per problem, including `/add-problem` logging a
 - [ ] Trace: in `sandbox/data-structures/week-1/js-array-string-trace/`, predict then run: `"😀".length`, `"😀"[0]`, and `[..."😀"].length`; assigning `s[0] = "x"` in a module; `new Array(3).map(...)` over holes; and setting `arr[100]` on a short array. Say exactly why each result occurs.
 - [ ] Trace: in the same folder, predict then measure repeated `shift()` against an index pointer, and `+=` in a loop against `join`. The spec promises no complexity for these, so if a timing doesn't match the textbook cost, say which engine behavior could explain it rather than assuming.
 - [ ] Solve: Valid Palindrome, Best Time to Buy and Sell Stock, 3Sum, Longest Substring Without Repeating Characters, and Product of Array Except Self, with complexity analysis.
+- [ ] Practice: build a prefix sum array and answer range-sum queries (Range Sum Query - Immutable). State what it costs to build and to query, and why an update breaks it. Week 3's Subarray Sum Equals K builds on this.
+- [ ] Trace: in `sandbox/data-structures/week-1/bit-trace/`, predict then run `&`, `|`, `^`, `~`, `<<`, `>>`, and `>>>` on fresh values, including `1 << 31` and a negative number, and say why JS bitwise operators work on 32 bits. Then solve Single Number and Number of 1 Bits.
 
 **Checkpoint**: Given a fresh growth policy, such as ×1.5 or +k, can I calculate total copies over n appends and state the amortized cost? Given a fresh substring problem, can I explain why a variable window with a nested `while` is still O(n), by naming what each index can do at most once? Given a fresh string snippet with non-BMP characters, can I predict the lengths and index results and say what `length` counts?
 
@@ -150,6 +154,7 @@ Estimates assume 30–45 minutes per problem, including `/add-problem` logging a
 - [ ] Trace: in `sandbox/data-structures/week-2/pointer-trace/`, draw the pointers for each step of an in-place list reversal, predict the result of reordering two assignments, then run it. Predict what happens to the list when `next` is overwritten before being saved.
 - [ ] Trace: run Daily Temperatures by hand on a fresh array, writing out the stack after each element, and count total pushes and pops.
 - [ ] Solve: Reverse Linked List, Linked List Cycle, Remove Nth Node From End of List, Valid Parentheses, Min Stack, and Daily Temperatures, with complexity analysis.
+- [ ] Solve: Sliding Window Maximum (Hard) with your ring deque. State what the deque stores, its invariant, and why the total work is O(n).
 
 **Checkpoint**: Why is a monotonic stack O(n) despite the nested loop? Name exactly what is bounded. Why must a fast pointer moving at twice the speed meet a slow one inside a cycle, and why can't it jump over it? Given a fresh operation mix, can I choose among array, linked list, and ring deque, stating each cost and its case?
 

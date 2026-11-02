@@ -1,6 +1,6 @@
 # Progress Dashboard
 
-**Last updated**: 2026-11-01 (added Java, Data Structures, Algorithms, and Behavioral to backlog; moved plan-level weak-area logs here; workflow update: weak-area scheduling, backlog split)
+**Last updated**: 2026-11-01 (added Java, Data Structures, Algorithms, Behavioral, and TypeScript to backlog; filled plan gaps after a full review; moved plan-level weak-area logs here; workflow update: weak-area scheduling, backlog split)
 
 ---
 
@@ -38,6 +38,7 @@
 | Data Structures | 2026-11-01 | TBD | 0% | — | Not started |
 | Algorithms | 2026-11-01 | TBD | 0% | — | Not started |
 | Behavioral | 2026-11-01 | TBD | 0% | — | Not started |
+| TypeScript | 2026-11-01 | TBD | 0% | — | Not started |
 
 ---
 
@@ -59,6 +60,7 @@ Run `node scripts/session-status.js`. Counts come from the "Problems solved" tab
 | Express | 5 | Plan complete 2026-09-10. See Completed Plans and [progress.md](../study-plans/Express/progress.md) |
 | Angular | — | Week 2 in progress: DI and leak drill done; typeahead build and operator reading open. See [progress.md](../study-plans/Angular/progress.md) |
 | Behavioral | — | Not started |
+| TypeScript | — | Not started |
 
 ---
 
@@ -114,7 +116,7 @@ Run `node scripts/session-status.js`. Counts come from the "Problems solved" tab
 ---
 
 ## Notes
-- **Study order as of 2026-11-01** (user decision): finish Angular, then start Data Structures with its diagnostic, then Algorithms. Run Behavioral alongside either. This puts Data Structures ahead of step (4), MEAN Stack integration, in the 2026-08-24 sequencing below. Revisit once `job-market.md` has postings.
+- **Study order as of 2026-11-01** (user decision): finish Angular, then TypeScript (sooner if Angular's generics or decorators feel shaky), then start Data Structures with its diagnostic, then Algorithms. Run Behavioral alongside either. This puts Data Structures ahead of step (4), MEAN Stack integration, in the 2026-08-24 sequencing below. Revisit once `job-market.md` has postings.
 - **Nudging the imprecise-answer pattern** (moved from the Node.js plan log): expect one nudge, not a full explanation. Use a lighter prompt first, such as "you've done this before: what's the precise mechanism, not just the right shape?", and see whether naming the pattern speeds convergence.
 - **Priority as of 2026-11-01**: no target role yet; actively reviewing job offers. The 2026-08-24 sequencing below stays the default until `job-market.md` has enough postings to show otherwise.
 - \* Cloud Computing, AWS, and Azure all literally show the same placeholder window (2026-08-20 → 2026-09-24) for template consistency — hours/week and target role are still TBD for all three, and these dates are NOT meant to be read as concurrent. All three plans recommend sequencing: Cloud Computing (weeks 1-5) → AWS (weeks 1-5) → Azure (weeks 1-5). At a rough ~8-10 hrs/week pace that's ~15 weeks end-to-end (finishing roughly early December 2026), not 5. Rewrite these three rows with real sequential dates once actual hours/week and priority (e.g., "I only need AWS for an upcoming interview") are known.

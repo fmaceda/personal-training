@@ -29,7 +29,7 @@ Notes and resources for Azure-specific interview preparation (service depth, han
 | Serverless REST API | API Management, Azure Functions, Cosmos DB | Cold starts, managed identity for function-to-resource auth, throttling |
 | Static site + global delivery | Blob Storage (static website), Front Door/CDN, Azure DNS | Cache invalidation, custom domain + TLS |
 | Event-driven data pipeline | Event Hubs, Azure Functions, Data Lake Storage, Synapse | Partitioning/ordering, checkpointing, replay/dead-lettering |
-| Multi-region web application | Application Gateway, VM Scale Sets, Azure SQL (failover groups) | Failover behavior, health probes, session state externalization |
+| Multi-region web application | Front Door or Traffic Manager, regional Application Gateways, VM Scale Sets, Azure SQL (failover groups) | Failover behavior, health probes, session state externalization |
 | CI/CD pipeline | Azure DevOps Pipelines / GitHub Actions, ARM/Bicep | Environment promotion, approval gates, rollback strategy |
 
 ## Notes

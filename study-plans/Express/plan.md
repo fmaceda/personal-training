@@ -126,6 +126,14 @@ Check `memory/index.md` — these should be understood before starting:
 
 ---
 
+## Post-Plan Follow-Ups
+*(Optional gaps found in the 2026-11-01 review. These don't reopen the completed plan.)*
+- [ ] Add structured request logging and a health endpoint to the checkpoint API, and say where each belongs in the middleware order
+- [ ] Refresh-token rotation and reuse detection (MEAN Stack Week 1 also covers this)
+- [ ] File uploads with `multer`: size limits, type checks, and streaming vs. buffering
+
+---
+
 ## Resources Used
 *(Track what actually helped)*
 - `sandbox/Express.js/week-2/checkpoint/` — a complete, working reference implementation from the Week 2 timed checkpoint (event-RSVP API: routing, `zod` validation, centralized error handling, JWT auth, creator-only ownership guard). Left in place as a real example to reference for Week 3's practical checkpoint and for interview review. As of Session 3 (2026-09-08), also split into `app.js`/`server.js` and carries a real `tests/app.test.js` Supertest+Vitest suite (8 passing tests) — usable as a reference for the Week 3 practical checkpoint's own test-writing step.

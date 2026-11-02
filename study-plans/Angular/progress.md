@@ -45,7 +45,7 @@
 ---
 
 ### [2026-09-29] Session 3
-**Duration**: ~90 min (incl. scaffolding a scratch Angular CLI project at `sandbox/Angular/playground/`)
+**Duration**: ~90 min (incl. scaffolding a scratch Angular CLI project at `sandbox/Angular/week-2/playground/`)
 **Covered**:
 - Warm-up (on Session 2): (1) standalone `imports` scope — answered cold and correctly; (2) `ngOnChanges`/`changes['todo'].currentValue` correct cold, but the `ngOnInit` snippet omitted `this.` on the input (a previously-resolved slip, fixed on one prompt), and the "stale copy if the parent later passes a different object" consequence was skipped until asked directly, then answered correctly.
 - Week 2, DI (new topic, taught via guided prediction): `providedIn: 'root'` = one lazily-created instance per root injector, shared by all consumers (correct); sibling components sharing vs. a component-level `providers: [X]` giving one instance **per component instance** (correct); nearest-injector-wins resolution up the element tree, then environment injectors, then `NullInjectorError`; `InjectionToken` + `useValue`/`useClass`/`useFactory`/`useExisting`; multi-providers (`multi: true`). Misses: didn't know `InjectionToken` (guessed "use a class"); **conflated same-injector "last registration wins" with cross-injector "nearest wins"** on the APP_CONFIG override question (taught, then a fresh LOGGER scenario answered correctly); couldn't say whether a missing `multi: true` errors loudly or silently.

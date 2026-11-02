@@ -6,7 +6,7 @@
 **Hours/week available**: ?<br>
 **Target role/company**: ? (general SWE interviews with a data/backend component)<br>
 
-> **FYI — concurrent plans**: This plan runs alongside [SQL](../SQL/plan.md) (2026-08-07 → 2026-09-04), [React](../React/plan.md), and [Node.js](../Node.js/plan.md) (both 2026-08-13 → 2026-09-10). Four active plans in the same window is a lot — if hours/week turns out to be tight, prioritize this plan's Week 1–2 (schema design, ACID/transactions) since those concepts are load-bearing for system-design interviews too, and treat Week 4 as an optional buffer.
+> **FYI — concurrent plans**: This plan runs alongside [SQL](../SQL/plan.md) (2026-08-07 → 2026-09-04), [React](../React/plan.md), and [Node.js](../Node.js/plan.md) (both 2026-08-13 → 2026-09-10). Four active plans in the same window is a lot — if hours/week turns out to be tight, prioritize this plan's Week 1–2 (schema design, ACID/transactions) since those concepts are load-bearing for system-design interviews too, and move Week 4 later rather than dropping it, since it holds the scaling and distributed-data goals.
 
 ---
 
@@ -18,7 +18,7 @@ This plan covers the **conceptual/architectural** side of databases — normaliz
 ## Goals & Success Criteria
 By the end of this plan, I will be able to:
 - [ ] Normalize a schema to 3NF/BCNF from a vague requirements description, and articulate a deliberate reason to denormalize when asked
-- [ ] Explain ACID properties, the standard isolation levels (read uncommitted → serializable), and the concrete anomalies each one prevents/allows (dirty read, non-repeatable read, phantom read); reason about locking vs. MVCC and how deadlocks arise
+- [ ] Explain ACID properties, the standard isolation levels (read uncommitted → serializable), and the concrete anomalies each one prevents/allows (dirty read, non-repeatable read, phantom read, lost update, write skew); reason about locking vs. MVCC and how deadlocks arise
 - [ ] Explain how an index actually speeds up a query (B-tree vs. hash, composite index column order, covering indexes) and predict when an index *won't* be used, without needing to run `EXPLAIN` against a live engine
 - [ ] Describe how a storage engine physically stores and writes data (pages, B-trees vs. LSM-trees, write-ahead logs) at a level sufficient to explain read/write trade-offs
 - [ ] Reason about scaling choices — vertical vs. horizontal, replication (leader-follower vs. multi-leader), sharding/partitioning strategies, read replicas, connection pooling — and justify a choice for a given load pattern
@@ -59,6 +59,8 @@ Check `memory/index.md` — these should be understood before starting:
 
 ## Week-by-Week Plan
 
+**Cold recall every week**: open each week with 15 minutes of closed-book recall on earlier weeks, answered before looking anything up. Log a hint or miss in the tracker's "Active Weak Areas".
+
 ### Week 1: Normalization & Schema Design
 **Goal**: Confidently normalize a schema to 3NF/BCNF and know when a deliberate denormalization trade-off makes sense.
 **Tasks**:
@@ -77,6 +79,7 @@ Check `memory/index.md` — these should be understood before starting:
 **Tasks**:
 - [ ] Read: ACID properties with a concrete example failure for each (what breaks without atomicity, without isolation, etc.)
 - [ ] Read: isolation levels (read uncommitted, read committed, repeatable read, serializable) mapped to the anomalies each one prevents (dirty read, non-repeatable read, phantom read)
+- [ ] Read: snapshot isolation, lost updates, and write skew. Explain which levels prevent each, and how a write-skew example (e.g., two on-call doctors both going off call) gets through snapshot isolation
 - [ ] Read: pessimistic locking vs. optimistic concurrency control (OCC) vs. MVCC — how Postgres/MySQL implement MVCC in practice
 - [ ] Practice: write out 2 deadlock scenarios (e.g. two transactions locking rows in opposite order) and explain how a database detects/resolves them
 - [ ] Draft notes toward a future `memory/concepts/database-internals.md` entry on isolation levels + anomalies (don't duplicate SQL-plan content — this is engine behavior, not query syntax)
@@ -90,6 +93,8 @@ Check `memory/index.md` — these should be understood before starting:
 **Tasks**:
 - [ ] Read: B-tree vs. hash indexes; composite indexes and why column order matters; covering indexes
 - [ ] Read: when an index *won't* be used (leading wildcard `LIKE`, functions on indexed columns, low-selectivity columns, implicit type casts)
+- [ ] Read: the N+1 query problem: how it arises, how to spot it in a query log, and how a join or batched `IN` query fixes it
+- [ ] Practice: read `EXPLAIN` output for the queries below as a check on your predictions, using the [SQL plan](../SQL/plan.md)'s Week 4 for the syntax
 - [ ] Read: storage engine internals — pages, B-tree storage (e.g. InnoDB) vs. LSM-trees (e.g. RocksDB/Cassandra), write-ahead logs, and the write-amplification trade-off between them
 - [ ] Practice: for 5 example queries, predict which index (if any) would be used and why, then cross-check reasoning against [Use The Index, Luke](https://use-the-index-luke.com/)
 - [ ] Cross-reference: if this drifts into query syntax practice, use the [SQL plan](../SQL/plan.md)'s Week 4 (`EXPLAIN` reading) instead of duplicating here
@@ -99,11 +104,13 @@ Check `memory/index.md` — these should be understood before starting:
 
 ---
 
-### Week 4: Scaling, Distributed Trade-offs & Data-Store Design (buffer week)
+### Week 4: Scaling, Distributed Trade-offs & Data-Store Design
 **Goal**: Reason about replication/sharding/CAP trade-offs and apply everything in a design-style walkthrough.
 **Tasks**:
 - [ ] Read: vertical vs. horizontal scaling; replication topologies (leader-follower, multi-leader, leaderless) and read-replica/connection-pooling basics
 - [ ] Read: sharding/partitioning strategies (range, hash, directory-based) and rebalancing trade-offs
+- [ ] Read: online schema migrations (expand and contract), and why adding a `NOT NULL` column or building an index can lock a table on some databases
+- [ ] Read: backups, write-ahead-log archiving, and point-in-time recovery, in terms of RPO and RTO
 - [ ] Read: CAP theorem, strong vs. eventual consistency, quorum reads/writes — use 1–2 [Jepsen](https://jepsen.io/analyses) writeups as concrete failure cases
 - [ ] Read: SQL vs. NoSQL decision criteria (document/key-value/wide-column/graph) and caching patterns (cache-aside vs. write-through, invalidation)
 - [ ] Practice: run the [System Design Checklist](../../memory/patterns/system-design-checklist.md) end-to-end on 2 prompts that are data-layer-heavy (e.g. "design a URL shortener," "design a rate limiter") — focus on justifying schema, index, and partitioning choices out loud
