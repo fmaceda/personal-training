@@ -60,14 +60,5 @@ Check `memory/index.md` — these should be understood before starting:
 
 ---
 
-## Weak Areas Log
-*(Updated during sessions — things to revisit)*
-
-| Date | Concept/Problem | Why it was hard | Next action |
-|---|---|---|---|
-| | | | |
-
----
-
 ## Resources Used
 *(Track what actually helped)*

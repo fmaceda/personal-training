@@ -14,7 +14,7 @@
 ---
 
 ## 2. Warm-Up: Questions & Answers
-*(The recall questions asked at the start of the session, e.g. via quiz-master, with the answer actually discussed — for a cold self-test on re-read. Note briefly if the answer needed correction or a hint.)*
+*(The recall questions asked at the start of the session, with the answer actually discussed — for a cold self-test on re-read. Note briefly if the answer needed correction or a hint.)*
 
 - **Q**: <warm-up question>
   **A**: <answer as settled during the session> *(nailed cold / needed a hint / corrected — brief note)*
@@ -33,6 +33,6 @@
 ---
 
 ## Flagged for Recheck
-*(Carried over from progress.md's "To revisit" section, if any — link back with [progress.md](../../../study-plans/<topic>/progress.md))*
+*(This session's "To revisit" items, for re-reading. They are scheduled in the "Active Weak Areas" table in [tracker.md](../../../progress/tracker.md). Session log: [progress.md](../../../study-plans/<topic>/progress.md))*
 
 - ...

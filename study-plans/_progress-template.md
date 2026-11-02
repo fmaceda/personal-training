@@ -14,9 +14,10 @@
 |---|---|---|---|
 | | Easy/Med/Hard | ✅/⚠️/❌ | |
 
+**Warm-up recall**: X cold / Y hinted / Z corrected  
 **Self-rating** (1–5): ?  
 **Key takeaway**: ...  
-**To revisit**: ...
+**To revisit**: ... *(each item also gets a row in the tracker's "Active Weak Areas")*
 
 ---
 
@@ -29,10 +30,3 @@
 |---|---|---|
 | Week 1 complete | | [ ] |
 | Week 2 complete | | [ ] |
-
----
-
-## Quiz Results
-| Date | Score | Weak areas flagged |
-|---|---|---|
-| | | |

@@ -25,6 +25,8 @@ personal-training/
 ├── practice/                    # Solved problems and mock interviews
 │   ├── problems/                # Individual problem solutions
 │   └── mock-interviews/         # Mock interview transcripts/notes
+├── sandbox/                     # Runnable exercise code: sandbox/<plan>/week-<N>/<exercise>/
+├── scripts/                     # session-status.js: read-only status, also run at session start
 ├── notes/                       # Per-session quick-recall notes
 │   ├── _template.md             # Template for a session notes file
 │   └── <study-plan>/
@@ -32,6 +34,7 @@ personal-training/
 │           └── notes.md         # Concise topic list for that session, for later review
 └── progress/
     ├── tracker.md               # High-level progress dashboard
+    ├── job-market.md            # Skills requested by job postings; guides priorities
     └── weekly-reviews/          # Weekly retrospectives
 ```
 
@@ -39,8 +42,9 @@ personal-training/
 
 - **Every practice problem** in `practice/problems/` must include: problem statement, approach/thought process, solution code, time/space complexity, and lessons learned.
 - **Every study session** should append a brief log entry to the relevant `study-plans/<topic>/progress.md`.
-- **When a daily study session ends**, also create `notes/<study-plan>/session-<N>/notes.md` (matching that session's number in `progress.md`), following `notes/_template.md`, split into three sections: (1) **Concepts Reviewed** — a concise, scannable list of the topics/concepts touched that session, for quick recall later, not a copy of `progress.md`'s detailed narrative log, with a short example (code snippet, query, or concrete scenario) per concept whenever one would help it click, skipping it only for purely abstract/procedural items; (2) **Warm-Up: Questions & Answers** — the session's warm-up recall questions with the answers as settled during discussion; (3) **Practical Exercise** — the coding exercise or concrete question worked through that session, with its approach/solution (or a link to the problem if logged via `practice/problems/`).
+- **When a daily study session ends**, also create `notes/<study-plan>/session-<N>/notes.md` (matching that session's number in `progress.md`) from `notes/_template.md`, which defines its sections.
 - **Shared concepts** (e.g., Big-O analysis, recursion thinking) live in `memory/` so multiple study plans can reference them without duplication.
+- **Weak areas** are scheduled in the "Active Weak Areas" table in `progress/tracker.md`. An item is only resolved after 2 cold passes on fresh scenarios, at least 7 days apart.
 - **Weekly reviews** go in `progress/weekly-reviews/YYYY-WW.md`.
 
 ## Working with Claude
@@ -51,7 +55,7 @@ Invoke these with `@<agent-name>` or via `/` commands:
 | Agent | Purpose |
 |---|---|
 | `study-planner` | Create or update a study plan for a topic |
-| `quiz-master` | Generate practice questions for a topic |
+| `quiz-master` | Generate a batch of practice questions with answer keys (live quizzes run through `/quiz`) |
 | `solution-reviewer` | Review and critique a problem solution |
 | `progress-reporter` | Summarize overall study progress |
 
@@ -62,6 +66,9 @@ Invoke these with `@<agent-name>` or via `/` commands:
 | `/add-topic <name>` | Scaffold a new topic and study plan |
 | `/review-progress` | Generate a progress summary across all plans |
 | `/quiz <topic>` | Start an interactive quiz on a topic |
+| `/add-offer <posting>` | Log a job posting and update skill demand |
+| `/add-problem <title> [topic]` | Scaffold and log a solved practice problem |
+| `/mock <topic>` | Run a timed mock interview with no hints |
 
 ### How Claude Should Behave Here
 1. **Always check `memory/index.md`** before explaining a concept — if it's already documented, reference that file.
@@ -70,6 +77,11 @@ Invoke these with `@<agent-name>` or via `/` commands:
 4. **For study plans**, use the template at `study-plans/_template.md`.
 5. **Be a Socratic tutor**: ask guiding questions before giving answers, especially for algorithmic problems.
 6. **Track difficulty honestly** — if a concept was hard, note it in the session log so it gets revisited.
+
+## Learner Profile
+- No target role yet; actively reviewing job offers, so priorities come from `progress/job-market.md`.
+- Recurring pattern: first answers tend to have the right shape but an imprecise mechanism. Don't accept a directionally right answer; ask for the exact mechanism before moving on.
+- A concept explained successfully in one session often slips later, so trust cold retests over same-session success.
 
 ## Study Philosophy
 - Understand over memorize

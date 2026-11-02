@@ -1,3 +1,7 @@
+---
+description: Scaffold and log a solved practice problem
+argument-hint: "<short-title> [topic]"
+---
 Scaffold and log a solved practice problem into `practice/problems/`.
 
 Usage: /add-problem <short-title> [topic]
@@ -15,5 +19,5 @@ Steps:
    - Add its "Interview Communication" and "Follow-up" notes under "What I Got Wrong / Struggled With" if relevant
    - Use its "Lessons to Log" suggestion to fill the "Lessons Learned" section, including whether to suggest a `memory/` update
 7. If solution-reviewer suggests a new memory pattern/concept, surface that suggestion to the user per CLAUDE.md convention (suggest adding to `memory/concepts/` or `memory/patterns/` — don't add it unasked).
-8. Update `progress/tracker.md`'s "Problems Solved" table (increment the relevant difficulty count and "This Week" count) if this problem wasn't already counted there.
+8. Make sure the problem has a row in the "Problems solved" table of that session's block in `study-plans/<topic>/progress.md`; counts are calculated from those tables by `scripts/session-status.js`.
 9. Confirm: "Logged '<Problem Name>' to `practice/problems/<filename>.md`."
