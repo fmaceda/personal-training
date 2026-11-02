@@ -1,7 +1,7 @@
 # BFS / DFS Templates
 
 **Type**: Pattern  
-**Referenced by**: graphs, trees, dynamic-programming
+**Referenced by**: graphs, trees, algorithms, data-structures
 
 ---
 

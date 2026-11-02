@@ -123,20 +123,11 @@ Check `memory/index.md` — these should be understood before starting:
 - [x] Read: monitoring and diagnostics basics — `explain()` in more depth, the profiler (`db.setProfilingLevel`), and key Atlas/ops metrics (slow query log, index usage stats) *(2026-09-17 Session 8 — profiler levels 0/1/2, `system.profile`, slow query log, Atlas Performance Advisor covered. 2026-09-22 Session 11 — deeper `explain()`: verbosity modes (`queryPlanner`/`executionStats`/`allPlansExecution`), `totalKeysExamined` vs. `totalDocsExamined`, reading the nested `executionStages` tree, and `$indexStats` for per-index usage counts to find unused indexes)*
 - [x] Practice (timed, ~30-45 min): given a new realistic scenario (e.g., "design the data layer for a ride-sharing app's trip history and driver location tracking"), produce end-to-end: document schema with embed/reference justification, the indexes it needs, one non-trivial aggregation pipeline, and a read-preference/write-concern/shard-key recommendation — narrating trade-offs out loud *(2026-09-21 Session 9 — full ride-sharing scenario: bucket pattern + rollover pointer for GPS pings, ESR-compliant indexes incl. `2dsphere` GeoJSON shape, an index-backed dispute-trail aggregation pipeline, and a differentiated read-preference/write-concern/shard-key posture across both collections; one genuine misconception surfaced and corrected — read preference vs. primary write load)*
 - [x] Mock interview: 1 timed mock session on a MongoDB schema/design prompt (see `practice/mock-interviews/`) *(2026-09-22 Session 10 — full mock spanning schema design, indexing/aggregation, transactions, and replication/sharding across 4 fresh scenarios; see `practice/mock-interviews/mongodb-design-mock.md` and `progress.md` Session 10)*
-- [x] Review: consolidate all entries in the Weak Areas Log below; revisit anything flagged more than once *(2026-09-22 Session 11 — no MongoDB-specific weak areas remain open; the two items flagged in Session 10's mock interview were retested cold in this session's warm-up and confirmed resolved. The cross-plan "directionally-correct-but-imprecise" pattern is a standing watch-item, not MongoDB-specific, not closeable via review)*
+- [x] Review: consolidate all entries in this plan's former Weak Areas Log (now in the tracker's "Active Weak Areas"); revisit anything flagged more than once *(2026-09-22 Session 11 — no MongoDB-specific weak areas remain open; the two items flagged in Session 10's mock interview were retested cold in this session's warm-up and confirmed resolved. The cross-plan "directionally-correct-but-imprecise" pattern is a standing watch-item, not MongoDB-specific, not closeable via review)*
 - [x] Seed `memory/concepts/` or `memory/patterns/` with any recurring MongoDB-specific heuristics surfaced this month (e.g., an embedding-vs-referencing decision checklist, a shard-key-selection heuristics note) and register them in `memory/index.md` — this is the gap flagged in the Prerequisite Concepts section above *(2026-09-22 Session 11 — added [mongodb-embed-vs-reference.md](../../memory/patterns/mongodb-embed-vs-reference.md) and [mongodb-shard-key-selection.md](../../memory/patterns/mongodb-shard-key-selection.md), registered in `memory/index.md`)*
 - [x] Update `topics/MongoDB/README.md` "Notes" section and confirm its "Related Memory Files" list reflects anything newly added *(2026-09-22 Session 11)*
 
 **Checkpoint**: Given a new scenario cold, can I take it through schema → indexes → aggregation → replication/sharding posture end-to-end within the time box, explaining trade-offs at each step without hints? ✅ **Plan complete 2026-09-22** — all Week 4 tasks and the full mock interview (Session 10) satisfy this checkpoint.
-
----
-
-## Weak Areas Log
-*(Updated during sessions — things to revisit)*
-
-| Date | Concept/Problem | Why it was hard | Next action |
-|---|---|---|---|
-| | | | |
 
 ---
 

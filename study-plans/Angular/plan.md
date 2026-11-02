@@ -141,19 +141,10 @@ Check `memory/index.md` — these should be understood before starting:
 - [ ] Read: smart (container) vs. presentational (dumb) component pattern; apply it retroactively to one earlier component
 - [ ] Read (skim): state-management spectrum — plain service + RxJS `BehaviorSubject`, signals-based store, NgRx (actions/reducers/effects/selectors) or NgRx SignalStore — build a decision checklist for which to reach for and when
 - [ ] Mock interview / timed build (~30-40 min): build a searchable, paginated feature backed by a reactive form and an HTTP call, using signals or RxJS appropriately, `OnPush` change detection, and at least one test — narrate all decisions out loud
-- [ ] Review: consolidate all entries in the Weak Areas Log below; revisit anything flagged more than once
+- [ ] Review: this plan's rows in the tracker's "Active Weak Areas"; revisit anything flagged more than once
 - [ ] Add any recurring Angular/RxJS concepts or pitfalls surfaced this month to `memory/concepts/` or `memory/patterns/` and register them in `memory/index.md`
 
 **Checkpoint**: Can I take the timed build all the way from requirements to implementation to test to an architecture/state-management follow-up discussion, within the time box, without hints?
-
----
-
-## Weak Areas Log
-*(Updated during sessions — things to revisit)*
-
-| Date | Concept/Problem | Why it was hard | Next action |
-|---|---|---|---|
-| | | | |
 
 ---
 

@@ -162,18 +162,9 @@ Check `memory/index.md` first — most of the generic scaffolding for this plan 
 - [ ] For each: name the exact services and at least one real limit/config knob (not generic terms), and state one cost trade-off explicitly (e.g., Premium Functions plan cost vs. Consumption plan cold-start risk)
 - [ ] Run 1–2 timed (30–35 min) mock interviews narrating a design out loud (log in `practice/mock-interviews/`), mixing one design above with one unseen Azure-flavored prompt
 - [ ] Run 1 additional timed drill purely on **AWS↔Azure service equivalence** — rapid-fire naming the Azure equivalent for a list of AWS services (and vice versa) pulled from both plans' Goals sections, under 60 seconds per pair
-- [ ] Revisit every entry in the Weak Areas Log below and re-drill until resolved
+- [ ] Revisit this plan's rows in the tracker's "Active Weak Areas" and re-drill until resolved
 
 **Checkpoint**: Given a completely unseen Azure architecture prompt, can I run the full framework end-to-end in ~30–35 minutes, naming exact Azure services, real limits/config knobs, and RBAC/cost considerations, with no more than one clarifying nudge? Can I also name the AWS equivalent for any Azure service I use, on the spot?
-
----
-
-## Weak Areas Log
-*(Updated during sessions — things to revisit)*
-
-| Date | Concept/Problem | Why it was hard | Next action |
-|---|---|---|---|
-| | | | |
 
 ---
 

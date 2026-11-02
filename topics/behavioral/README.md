@@ -2,6 +2,8 @@
 
 Notes, story bank, and preparation for behavioral interview questions.
 
+**Study plan**: [study-plans/behavioral/plan.md](../../study-plans/behavioral/plan.md)
+
 ## Related Memory Files
 - [STAR Storytelling](../../memory/patterns/star-storytelling.md)
 

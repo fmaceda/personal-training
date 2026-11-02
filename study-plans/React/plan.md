@@ -100,19 +100,10 @@ Check `memory/index.md` — these should be understood before starting:
 - [ ] Practice: write RTL tests for two components built in Week 3 (interaction + async/loading state)
 - [ ] Read (skim): React Router basics (nested routes, loaders/actions if relevant) and SSR/SSG basics (Next.js) if relevant to target role
 - [ ] Mock interview: 1-2 full practical-coding + follow-up-questions sessions (self-run or with a partner), timed
-- [ ] Review: consolidate all entries in the Weak Areas Log below; revisit anything flagged more than once
+- [ ] Review: this plan's rows in the tracker's "Active Weak Areas"; revisit anything flagged more than once
 - [ ] Add any recurring React concepts/pitfalls surfaced this month to `memory/concepts/` or `memory/patterns/` and register them in `memory/index.md`
 
 **Checkpoint**: Can I take a component build through requirements → implementation → tests → performance/architecture follow-up questions in one continuous session, within time, without hints?
-
----
-
-## Weak Areas Log
-*(Updated during sessions — things to revisit)*
-
-| Date | Concept/Problem | Why it was hard | Next action |
-|---|---|---|---|
-| | | | |
 
 ---
 

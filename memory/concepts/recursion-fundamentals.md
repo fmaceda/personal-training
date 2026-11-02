@@ -1,7 +1,7 @@
 # Recursion Fundamentals
 
 **Type**: Concept  
-**Referenced by**: algorithms, trees, graphs, dynamic-programming
+**Referenced by**: algorithms, trees, graphs
 
 ---
 

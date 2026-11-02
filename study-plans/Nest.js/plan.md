@@ -125,19 +125,10 @@ Check `memory/index.md` — these should be understood before starting:
 - [ ] Read (skim): Fastify and Koa docs at a comparison level, and revisit the Express plan's Session 7 comparison notes; extend the Nest side specifically — when the DI/decorator overhead is worth it vs. premature structure for a small service
 - [ ] Drill: teach-back — "Nest vs. Express vs. Fastify vs. Koa" in under 2 minutes, with a concrete scenario-based recommendation, going one level deeper than the Express plan's version (justify Nest specifically by team size/long-term maintainability/testability, not just "it's structured")
 - [ ] **Timed practical checkpoint** (~40–45 min): from a verbal API spec (e.g., "a small task-tracker API with auth and role-based access"), build it end-to-end in Nest — module/controller/service split, DTOs with `ValidationPipe`, an auth guard, a logging or transform interceptor, a custom exception filter, and both a unit test and an e2e test — narrating design decisions out loud
-- [ ] Review: consolidate all entries in the Weak Areas Log below; revisit anything flagged more than once
+- [ ] Review: this plan's rows in the tracker's "Active Weak Areas"; revisit anything flagged more than once
 - [ ] Add any recurring Nest.js concepts/pitfalls surfaced this plan (request-pipeline ordering, provider-scope decision rules, DI testing-mock pattern, etc.) to `memory/concepts/` or `memory/patterns/` and register them in `memory/index.md`
 
 **Checkpoint**: Can I complete the timed practical checkpoint within the time box with clean, correct code — module structure, DI, validation, a guard, an interceptor, an exception filter, and tests all present — and answer a follow-up "why Nest over Express/Fastify here?" question credibly?
-
----
-
-## Weak Areas Log
-*(Updated during sessions — things to revisit)*
-
-| Date | Concept/Problem | Why it was hard | Next action |
-|---|---|---|---|
-| | | | |
 
 ---
 

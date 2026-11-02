@@ -88,20 +88,11 @@ Check `memory/index.md` — these should be understood before starting:
 **Tasks**:
 - [ ] Implement (timed, 15–20 min each): deep clone, a simple event emitter, a `Promise.all` polyfill (recap), a basic pub/sub
 - [ ] Review: memory leak scenarios — detached DOM nodes referenced by closures, uncleared `setInterval`/listeners — using the GC reachability model
-- [ ] Log: any weak areas surfaced this week in the Weak Areas Log below
+- [ ] Log: any weak areas surfaced this week in the tracker's "Active Weak Areas"
 - [ ] Mock interview: run a JS-focused mock session (see `practice/mock-interviews/`) covering a mix of trace questions + one live-coding utility
 - [ ] Log a session entry in `progress.md` and session notes under `notes/JavaScript/session-<N>/notes.md`
 
 **Checkpoint**: Can I complete two utility implementations within time limits with correct complexity analysis and no prompted hints?
-
----
-
-## Weak Areas Log
-*(Updated during sessions — things to revisit)*
-
-| Date | Concept/Problem | Why it was hard | Next action |
-|---|---|---|---|
-| | | | |
 
 ---
 

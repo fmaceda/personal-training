@@ -93,22 +93,15 @@ Check `memory/index.md` — these should be understood before starting:
 **Tasks**:
 - [ ] Read: Python docs / reputable references — the GIL, `threading` vs `multiprocessing` vs `asyncio`, when each applies (I/O-bound vs CPU-bound)
 - [ ] Practice: convert a blocking I/O-bound script to `asyncio`, and a CPU-bound script to `multiprocessing`, explaining why `threading` alone wouldn't help the CPU-bound case
+- [ ] Trace: a shared `count += 1` across threads. Explain from its separate read, add, and write steps why the GIL does not make it atomic, then fix it with `threading.Lock`. A run may not show lost updates, so don't treat a correct total as proof
+- [ ] Implement: `pytest` tests for one practice problem using a fixture, `parametrize`, and `monkeypatch`
 - [ ] Flag: propose a `memory/concepts/` entry for the GIL/concurrency model if it proves broadly reusable
 - [ ] Implement (timed, 15–20 min each): 2–3 algorithmic coding problems in Python with idiomatic built-in usage and correct complexity analysis
-- [ ] Log: any weak areas surfaced this week in the Weak Areas Log below
+- [ ] Log: any weak areas surfaced this week in the tracker's "Active Weak Areas"
 - [ ] Mock interview: run a Python-focused mock session (see `practice/mock-interviews/`) covering language-trace questions + one live-coding problem
 - [ ] Log a session entry in `progress.md` and session notes under `notes/Python/session-<N>/notes.md`
 
 **Checkpoint**: Can I correctly justify a concurrency model choice for a given workload and complete a live-coding problem within time limits with correct complexity analysis?
-
----
-
-## Weak Areas Log
-*(Updated during sessions — things to revisit)*
-
-| Date | Concept/Problem | Why it was hard | Next action |
-|---|---|---|---|
-| | | | |
 
 ---
 

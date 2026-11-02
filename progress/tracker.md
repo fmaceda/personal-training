@@ -1,6 +1,6 @@
 # Progress Dashboard
 
-**Last updated**: 2026-11-01 (workflow update: weak-area scheduling, backlog split)
+**Last updated**: 2026-11-01 (added Java, Data Structures, Algorithms, and Behavioral to backlog; moved plan-level weak-area logs here; workflow update: weak-area scheduling, backlog split)
 
 ---
 
@@ -34,6 +34,10 @@
 | JavaScript | 2026-09-28 | TBD | 0% | — | Not started |
 | C# | 2026-09-28 | TBD | 0% | — | Not started |
 | Python | 2026-09-28 | TBD | 0% | — | Not started |
+| Java | 2026-11-01 | TBD | 0% | — | Not started |
+| Data Structures | 2026-11-01 | TBD | 0% | — | Not started |
+| Algorithms | 2026-11-01 | TBD | 0% | — | Not started |
+| Behavioral | 2026-11-01 | TBD | 0% | — | Not started |
 
 ---
 
@@ -47,7 +51,8 @@ Run `node scripts/session-status.js`. Counts come from the "Problems solved" tab
 
 | Topic | Readiness (1–5) | Notes |
 |---|---|---|
-| Algorithms & DS | — | Not started |
+| Data Structures | — | Not started |
+| Algorithms | — | Not started |
 | System Design | 3 | Week 2 complete (SQL vs. NoSQL, sharding, replication, cache strategies, indexing) — next up: Week 3, classic designs (URL shortener, rate limiter, web crawler) |
 | Node.js | 4 | Plan complete 2026-09-03. See Completed Plans and [progress.md](../study-plans/Node.js/progress.md) |
 | MongoDB | 4 | Plan complete 2026-09-22. See Completed Plans and [progress.md](../study-plans/MongoDB/progress.md) |
@@ -88,6 +93,12 @@ Run `node scripts/session-status.js`. Counts come from the "Problems solved" tab
 | `takeUntilDestroyed()` injection-context requirement (`NG0203` in `ngOnInit`; pass an explicit `DestroyRef`) | 2026-09-29 | 1 | — | 0/2 | 2026-09-29 | 2026-10-06 |
 | `debounceTime` / `distinctUntilChanged` semantics — wrong emission count on a type/delete/retype trace | 2026-09-29 | 1 | — | 0/2 | 2026-09-29 | 2026-10-06 |
 | Promise executor runs eagerly at construction — predicted deferred | 2026-09-29 | 1 | — | 0/2 | 2026-09-29 | 2026-10-06 |
+| SQL `LEFT JOIN` fan-out: overcounting comes from a non-unique join key producing multiple matches per left row, so the fix is `COUNT(DISTINCT left_table.id)`. Also believed an *unmatched* row causes the overcount and proposed `INNER JOIN` or `COUNT(right_table.id)`, which undercount by dropping legitimate rows (moved from the SQL plan log) | 2026-08-07 | 2 | sql-joins-pitfalls | 1/2 | 2026-08-21 | 2026-08-28 |
+| SQL `NULL` comparison semantics: `NULL = NULL` is `UNKNOWN`, and one `NULL` in the column a `NOT IN` subquery returns poisons the whole result (moved from the SQL plan log) | 2026-08-07 | 1 | sql-joins-pitfalls | 1/2 | 2026-08-21 | 2026-08-28 |
+| SQL `HAVING` assumed to require its aggregate in `SELECT`; wrote a subquery plus `WHERE` instead of `HAVING COUNT(id) > 1` (moved from the SQL plan log) | 2026-08-21 | 1 | sql-aggregation-pitfalls | 1/2 | 2026-08-21 | 2026-08-28 |
+| Misattributing an experimental result: blamed a forced `gc()` that was identical across all readings, when the real cause was a change too small to register against the baseline (moved from the Node.js plan log) | 2026-09-02 | 1 | — | 0/2 | 2026-09-02 | 2026-09-09 |
+| Express error-middleware arity: Express identifies error middleware by `fn.length === 4`. Taught directly and never retested cold (moved from the Express plan log) | 2026-09-06 | 1 | — | 0/2 | 2026-09-06 | 2026-09-13 |
+| Design-phase trust-boundary bug: specified `createdBy` as a client-supplied field, instead of deriving ownership server-side from the authenticated identity. Self-diagnosed from a failing test plus one guiding question, not yet retested on a fresh design (moved from the Express plan log) | 2026-09-10 | 1 | server-derived-authorization | 0/2 | 2026-09-10 | 2026-09-17 |
 
 ---
 
@@ -103,6 +114,8 @@ Run `node scripts/session-status.js`. Counts come from the "Problems solved" tab
 ---
 
 ## Notes
+- **Study order as of 2026-11-01** (user decision): finish Angular, then start Data Structures with its diagnostic, then Algorithms. Run Behavioral alongside either. This puts Data Structures ahead of step (4), MEAN Stack integration, in the 2026-08-24 sequencing below. Revisit once `job-market.md` has postings.
+- **Nudging the imprecise-answer pattern** (moved from the Node.js plan log): expect one nudge, not a full explanation. Use a lighter prompt first, such as "you've done this before: what's the precise mechanism, not just the right shape?", and see whether naming the pattern speeds convergence.
 - **Priority as of 2026-11-01**: no target role yet; actively reviewing job offers. The 2026-08-24 sequencing below stays the default until `job-market.md` has enough postings to show otherwise.
 - \* Cloud Computing, AWS, and Azure all literally show the same placeholder window (2026-08-20 → 2026-09-24) for template consistency — hours/week and target role are still TBD for all three, and these dates are NOT meant to be read as concurrent. All three plans recommend sequencing: Cloud Computing (weeks 1-5) → AWS (weeks 1-5) → Azure (weeks 1-5). At a rough ~8-10 hrs/week pace that's ~15 weeks end-to-end (finishing roughly early December 2026), not 5. Rewrite these three rows with real sequential dates once actual hours/week and priority (e.g., "I only need AWS for an upcoming interview") are known.
 - \*\* MEAN Stack's 2026-09-04 target covers only its own 2 remaining integration-specific weeks (auth/CORS wiring; testing, deployment & mock build) — see [study-plans/mean-stack/plan.md](../study-plans/mean-stack/plan.md). It has been decomposed into four prerequisite plans (Node.js, Express, MongoDB, Angular, each with its own row/target above) that should be done or well underway first; treat 2026-09-04 as "2 weeks after those are ready," not as a standalone date from today.

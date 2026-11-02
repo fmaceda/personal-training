@@ -2,13 +2,16 @@
 
 Notes, resources, and problem solutions for algorithm interview preparation.
 
+**Study plan**: [study-plans/algorithms/plan.md](../../study-plans/algorithms/plan.md)
+
 ## Subtopics
 - Sorting (merge sort, quicksort, heapsort)
 - Searching (binary search and variants)
 - Recursion & Backtracking
-- Dynamic Programming → see [study-plans/dynamic-programming/](../../study-plans/)
+- Dynamic Programming
 - Greedy algorithms
 - Divide & Conquer
+- Graph traversal & shortest paths
 
 ## Related Memory Files
 - [Complexity Analysis](../../memory/concepts/complexity-analysis.md)

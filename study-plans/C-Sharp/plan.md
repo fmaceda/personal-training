@@ -109,6 +109,7 @@ Check `memory/index.md` — these should be understood before starting:
 - [ ] Read: Microsoft Learn — Async programming with async/await, `Task` vs. `Task<T>`, `ConfigureAwait`
 - [ ] Trace: 4–5 ordering/deadlock puzzles (e.g., blocking on `.Result`/`.Wait()` in a sync context vs. `await`)
 - [ ] Implement: a method using `CancellationToken` correctly, and one using `Task.WhenAll` for parallel awaits
+- [ ] Implement: reproduce a lost update on a shared counter across threads, then fix it with `lock` and `Interlocked`. Use `ConcurrentDictionary` for a check-then-act case, and explain why `GetOrAdd`'s factory can run more than once and why `await` is not allowed inside `lock`
 - [ ] Read: Microsoft Learn — exception handling, exception filters, custom exceptions
 - [ ] Practice: refactor a snippet with over-broad `catch` blocks into properly scoped, specific exception handling
 - [ ] Compare (informally): C#'s thread-pool-based `async`/`await` vs. [Event Loop Ordering](../../memory/concepts/event-loop-ordering.md)'s single-threaded model — where the mental models diverge
@@ -122,22 +123,14 @@ Check `memory/index.md` — these should be understood before starting:
 **Tasks**:
 - [ ] Read: Microsoft Learn — Dependency injection in .NET, ASP.NET Core middleware pipeline, EF Core getting started
 - [ ] Implement: a minimal ASP.NET Core endpoint with constructor-injected services and one custom middleware
-- [ ] Implement: a simple EF Core model with a query showing lazy vs. eager loading tradeoffs
+- [ ] Implement: a simple EF Core model with a query showing lazy vs. eager loading tradeoffs, then reproduce an N+1 query with SQL logging on and fix it with `Include`
+- [ ] Implement: an xUnit unit test and a `WebApplicationFactory` integration test for the endpoint, compared with [HTTP App Testability Pattern](../../memory/patterns/http-app-testability-pattern.md)
 - [ ] Implement (timed, 15–20 min each): 2–3 algorithm/data-structure problems idiomatically in C#, with correct complexity analysis
-- [ ] Log: any weak areas surfaced this week in the Weak Areas Log below
+- [ ] Log: any weak areas surfaced this week in the tracker's "Active Weak Areas"
 - [ ] Mock interview: run a C#-focused mock session (see `practice/mock-interviews/`) covering language/OOP questions plus one live-coding exercise
 - [ ] Log a session entry in `progress.md` and session notes under `notes/C-Sharp/session-<N>/notes.md`
 
 **Checkpoint**: Can I explain the ASP.NET Core request pipeline and DI lifetimes (transient/scoped/singleton) from memory, and complete a timed coding exercise cleanly?
-
----
-
-## Weak Areas Log
-*(Updated during sessions — things to revisit)*
-
-| Date | Concept/Problem | Why it was hard | Next action |
-|---|---|---|---|
-| | | | |
 
 ---
 

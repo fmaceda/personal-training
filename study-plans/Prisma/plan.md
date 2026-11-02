@@ -6,7 +6,7 @@
 **Hours/week available**: 8-12 (placeholder, consistent with the MongoDB/Node.js/Express pacing in `progress/tracker.md`)<br>
 **Target role/company**: ? (TBD — sequenced as the next MEAN/Node-stack-adjacent topic after Node.js, Express, and MongoDB)<br>
 
-> **Sequencing note**: Node.js and Express are both complete (`progress/tracker.md`), and MongoDB is in its final stretch (Week 3 in progress as of 2026-09-16, target 2026-09-18). Prisma is a natural next step — it's a TypeScript/Node ORM that can sit on top of either a relational database or MongoDB, so it directly builds on all three prior plans rather than starting from zero.
+> **Sequencing note**: Node.js and Express are both complete (`progress/tracker.md`), and MongoDB was completed on 2026-09-22. Prisma is a natural next step — it's a TypeScript/Node ORM that can sit on top of either a relational database or MongoDB, so it directly builds on all three prior plans rather than starting from zero.
 
 ---
 
@@ -110,20 +110,11 @@ Check `memory/index.md` — these should be understood before starting:
 - [ ] Read: Prisma Studio for local data browsing/editing, and seeding via `prisma db seed`
 - [ ] Read: testing strategies — a dedicated test database + transactional rollback per test vs. mocking Prisma Client (e.g., `prisma-mock` or manual mocking), and the trade-offs
 - [ ] Practice (timed, ~30-45 min): given a new realistic scenario (e.g., "design the data layer for a course-enrollment platform: students, courses, enrollments, grades"), produce end-to-end: `schema.prisma`, a migration, 4-5 Prisma Client queries (including one relation load and one transaction-worthy write), and a one-paragraph note on what would change if this ran on the MongoDB connector instead
-- [ ] Review: consolidate all entries in the Weak Areas Log below; revisit anything flagged more than once
+- [ ] Review: this plan's rows in the tracker's "Active Weak Areas"; revisit anything flagged more than once
 - [ ] Seed `memory/concepts/` or `memory/patterns/` with any recurring Prisma-specific heuristics surfaced this month (e.g., an N+1-detection checklist, a migration-safety checklist) and register them in `memory/index.md` — this is the gap flagged in the Prerequisite Concepts section above
 - [ ] Update `topics/Prisma/README.md` "Notes" section and confirm its "Related Memory Files" list reflects anything newly added
 
 **Checkpoint**: Given a new scenario cold, can I take it through schema → migration → Client queries → transaction decision end-to-end within the time box, and correctly reason about what would differ under the MongoDB connector, without hints?
-
----
-
-## Weak Areas Log
-*(Updated during sessions — things to revisit)*
-
-| Date | Concept/Problem | Why it was hard | Next action |
-|---|---|---|---|
-| | | | |
 
 ---
 

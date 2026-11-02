@@ -2,6 +2,8 @@
 
 Notes and problem solutions for data structure interview preparation.
 
+**Study plan**: [study-plans/data-structures/plan.md](../../study-plans/data-structures/plan.md)
+
 ## Subtopics
 - Arrays & Strings
 - Linked Lists

@@ -120,18 +120,9 @@ Check `memory/index.md` first — most of the scaffolding for this plan already 
 - [ ] Design: Cloud-native CI/CD pipeline — focus on build/deploy automation and environment promotion
 - [ ] For each: name concrete services (real provider names, not just generic terms) and state at least one cost trade-off explicitly
 - [ ] Run 1–2 timed (30–35 min) mock interviews narrating a design out loud (see `practice/mock-interviews/`), mixing a design above with one unseen prompt
-- [ ] Revisit every entry in the Weak Areas Log below and re-drill until resolved
+- [ ] Revisit this plan's rows in the tracker's "Active Weak Areas" and re-drill until resolved
 
 **Checkpoint**: Given a completely unseen cloud-architecture prompt, can I run the full framework end-to-end in ~30–35 minutes, naming concrete services and cost trade-offs, with no more than one clarifying nudge?
-
----
-
-## Weak Areas Log
-*(Updated during sessions — things to revisit)*
-
-| Date | Concept/Problem | Why it was hard | Next action |
-|---|---|---|---|
-| | | | |
 
 ---
 

@@ -101,20 +101,11 @@ Check `memory/index.md` — these are already tagged `Used By: system-design`, s
 **Goal**: Simulate real interview conditions and close remaining gaps.
 **Tasks**:
 - [ ] Run 2–3 timed (45 min) mock interviews narrating full designs out loud (see `practice/mock-interviews/`) — mix a system from Weeks 3–4 with one unseen prompt
-- [ ] Revisit every entry in the Weak Areas Log below and re-drill until resolved
+- [ ] Revisit this plan's rows in the tracker's "Active Weak Areas" and re-drill until resolved
 - [ ] Re-do capacity estimation drills cold to confirm speed hasn't degraded
 - [ ] Update `topics/system-design/README.md` with any new notes or memory-file candidates surfaced this month
 
 **Checkpoint**: Given a completely unseen prompt, can I run the full framework end-to-end in ~35–40 minutes with no more than one clarifying nudge?
-
----
-
-## Weak Areas Log
-*(Updated during sessions — things to revisit)*
-
-| Date | Concept/Problem | Why it was hard | Next action |
-|---|---|---|---|
-| | | | |
 
 ---
 

@@ -1,7 +1,7 @@
 # Dynamic Programming Patterns
 
 **Type**: Pattern  
-**Referenced by**: dynamic-programming, algorithms
+**Referenced by**: algorithms
 
 ---
 
@@ -30,8 +30,15 @@ Choosing items with constraints (weight/capacity).
 for i in range(n):          # items
     for w in range(W, weight[i]-1, -1):   # iterate backwards!
         dp[w] = max(dp[w], dp[w - weight[i]] + value[i])
+
+# Unbounded Knapsack (each item can be reused)
+for i in range(n):          # items
+    for w in range(weight[i], W+1):   # iterate forwards!
+        dp[w] = max(dp[w], dp[w - weight[i]] + value[i])
 ```
-Examples: 0/1 Knapsack, Partition Equal Subset Sum, Coin Change
+0/1 examples: 0/1 Knapsack, Partition Equal Subset Sum
+
+Unbounded examples: Coin Change, Coin Change II
 
 ### 3. Longest Common Subsequence (LCS) Family
 2D DP on two sequences.

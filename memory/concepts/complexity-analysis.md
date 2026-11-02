@@ -1,7 +1,7 @@
 # Complexity Analysis
 
 **Type**: Concept  
-**Referenced by**: algorithms, data-structures, dynamic-programming, all coding topics
+**Referenced by**: algorithms, data-structures, all coding topics
 
 ---
 
@@ -43,7 +43,8 @@ Describes the **upper bound** of growth rate as input size `n` → ∞. Ignores 
 | T(n) = T(n/2) + O(1) | O(log n) | Binary search |
 | T(n) = T(n-1) + O(1) | O(n) | Linear recursion |
 | T(n) = 2T(n/2) + O(n) | O(n log n) | Merge sort |
-| T(n) = 2T(n-1) + O(1) | O(2ⁿ) | Naive Fibonacci |
+| T(n) = 2T(n-1) + O(1) | O(2ⁿ) | Towers of Hanoi |
+| T(n) = T(n-1) + T(n-2) + O(1) | O(φⁿ) ≈ O(1.618ⁿ); O(2ⁿ) is a valid but loose upper bound | Naive Fibonacci |
 
 ---
 

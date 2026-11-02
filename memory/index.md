@@ -23,7 +23,7 @@ When starting a new study plan, check here first before writing new notes.
 | [two-pointers.md](patterns/two-pointers.md) | Two-pointer technique: when to use, template, variations | arrays, strings, linked-lists |
 | [sliding-window.md](patterns/sliding-window.md) | Fixed and variable sliding window patterns | arrays, strings |
 | [bfs-dfs-template.md](patterns/bfs-dfs-template.md) | BFS/DFS code templates and when to prefer each | graphs, trees |
-| [dp-patterns.md](patterns/dp-patterns.md) | DP problem identification, top-down vs bottom-up, common sub-patterns | dynamic-programming |
+| [dp-patterns.md](patterns/dp-patterns.md) | DP problem identification, top-down vs bottom-up, common sub-patterns | algorithms |
 | [system-design-checklist.md](patterns/system-design-checklist.md) | Step-by-step system design interview checklist | system-design |
 | [star-storytelling.md](patterns/star-storytelling.md) | STAR method for behavioral questions + story bank template | behavioral |
 | [sql-window-functions.md](patterns/sql-window-functions.md) | Window function syntax, ranking, LAG/LEAD, running totals, frame clauses | SQL |

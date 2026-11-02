@@ -79,20 +79,11 @@ Check `memory/index.md` — these should be understood before starting:
 - [ ] Read (skim): [OWASP CORS/Auth cheat sheets](https://cheatsheetseries.owasp.org/) — sanity-check the Week 1 auth/CORS implementation against common pitfalls (token storage, secret handling, HTTPS assumptions)
 - [ ] Practice (timed, ~60-90 min): build one new small full-stack feature end to end from a verbal spec (e.g., "authenticated users can create and list their own notes") — schema → API → Angular UI → auth-gated access — narrating design decisions at each layer
 - [ ] Mock interview: 1 full timed full-stack build session (self-run or with a partner), covering design questions across all four technologies
-- [ ] Review: consolidate all entries in the Weak Areas Log below; revisit anything flagged more than once
+- [ ] Review: this plan's rows in the tracker's "Active Weak Areas"; revisit anything flagged more than once
 - [ ] Add any recurring MEAN-stack integration concepts/pitfalls surfaced (JWT vs. session trade-offs, CORS mental model, cross-stack testing strategy) to `memory/concepts/` or `memory/patterns/` and register them in `memory/index.md`
 - [ ] Update `topics/mean-stack/README.md` with links to any new memory files created
 
 **Checkpoint**: Can I take a full-stack feature through schema design → API → Angular UI → auth → a couple of meaningful tests, within the time box, explaining trade-offs at each layer without hints?
-
----
-
-## Weak Areas Log
-*(Updated during sessions — things to revisit)*
-
-| Date | Concept/Problem | Why it was hard | Next action |
-|---|---|---|---|
-| | | | |
 
 ---
 

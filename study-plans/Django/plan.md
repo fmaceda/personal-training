@@ -33,7 +33,7 @@ Check `memory/index.md` — these should be understood before starting:
 - [ ] [SQL Aggregation Pitfalls](../../memory/patterns/sql-aggregation-pitfalls.md) — relevant once QuerySet `.annotate()`/`.aggregate()` come up
 - [ ] [Server-Derived Authorization](../../memory/patterns/server-derived-authorization.md) — directly applicable to DRF permission classes and ownership checks (the same trust-boundary lesson learned in Express applies to `IsOwner`-style DRF permissions)
 
-**Known gap — Python fundamentals**: this repo has no Python-fundamentals topic/memory file yet (everything so far — Node.js, Express, Nest.js, MongoDB, Angular, React, Next.js, Prisma — has been JS/TypeScript). If Python syntax and idioms (decorators, context managers, comprehensions, `*args`/`**kwargs`, class-based patterns like metaclasses/descriptors that Django leans on internally) feel shaky, treat that as a real prerequisite to shore up *before or alongside* Week 1 — don't assume Python fluency just because JS/TS is solid. Flag this explicitly in the first session's warm-up rather than discovering it mid-ORM-week.
+**Known gap — Python fundamentals**: the [Python plan](../Python/plan.md) covers this but has not started (everything studied so far — Node.js, Express, Nest.js, MongoDB, Angular, React, Next.js, Prisma — has been JS/TypeScript). If Python syntax and idioms (decorators, context managers, comprehensions, `*args`/`**kwargs`, class-based patterns like metaclasses/descriptors that Django leans on internally) feel shaky, treat that as a real prerequisite to shore up *before or alongside* Week 1 — don't assume Python fluency just because JS/TS is solid. Flag this explicitly in the first session's warm-up rather than discovering it mid-ORM-week.
 
 **Framing note**: unlike Prisma/Next.js/Nest.js in this repo, Django is not an extension of the Node.js/Express track — it's Python's own batteries-included framework, with its own ORM, admin, auth, and forms built in. Treat it as a **parallel stack for comparison**, not something that builds on the Node.js plans. Where a genuine concept transfers (ORM N+1 pitfalls, REST API design, auth/authorization trust boundaries), it's called out explicitly above and in the weeks below — everything else should be learned on its own terms rather than forced into an Express/Nest.js mental model.
 
@@ -122,15 +122,6 @@ Check `memory/index.md` — these should be understood before starting:
 - [ ] Wrap-up: revisit the Week 4 comparison notes (Django/DRF vs. Express/Nest.js) and refine them with anything learned since
 
 **Checkpoint**: Can I take a small, previously-unseen feature request and implement model + endpoint + tests end to end, live, while correctly reasoning about query cost and permission design without prompting?
-
----
-
-## Weak Areas Log
-*(Updated during sessions — things to revisit)*
-
-| Date | Concept/Problem | Why it was hard | Next action |
-|---|---|---|---|
-| | | | |
 
 ---
 

@@ -89,19 +89,10 @@ Check `memory/index.md` — these should be understood before starting:
 - [ ] Read (skim): Next.js docs — Deploying and Middleware; Vercel-specific features (edge functions, ISR on Vercel) vs. self-hosting considerations
 - [ ] Practice (timed, ~25-30 min): build a paginated/streamed list page or a form-with-Server-Action feature from a verbal spec, narrating requirements → rendering choice → data-fetching/caching plan → implementation → edge cases (empty/loading/error states) out loud
 - [ ] Mock interview: 1-2 full practical-coding + follow-up-questions sessions (self-run or with a partner), timed
-- [ ] Review: consolidate all entries in the Weak Areas Log below; revisit anything flagged more than once
+- [ ] Review: this plan's rows in the tracker's "Active Weak Areas"; revisit anything flagged more than once
 - [ ] Add any recurring Next.js concepts/pitfalls surfaced this plan to `memory/concepts/` or `memory/patterns/` and register them in `memory/index.md`
 
 **Checkpoint**: Can I take a feature build through requirements → rendering/caching decisions → implementation → performance/deployment follow-up questions in one continuous session, within time, without hints?
-
----
-
-## Weak Areas Log
-*(Updated during sessions — things to revisit)*
-
-| Date | Concept/Problem | Why it was hard | Next action |
-|---|---|---|---|
-| | | | |
 
 ---
 
