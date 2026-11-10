@@ -1,6 +1,6 @@
 # Progress Dashboard
 
-**Last updated**: 2026-11-01 (added Java, Data Structures, Algorithms, Behavioral, and TypeScript to backlog; filled plan gaps after a full review; moved plan-level weak-area logs here; workflow update: weak-area scheduling, backlog split)
+**Last updated**: 2026-11-10 (added Engineering Fundamentals to backlog); 2026-11-01 (added Java, Data Structures, Algorithms, Behavioral, and TypeScript to backlog; filled plan gaps after a full review; moved plan-level weak-area logs here; workflow update: weak-area scheduling, backlog split)
 
 ---
 
@@ -39,6 +39,7 @@
 | Algorithms | 2026-11-01 | TBD | 0% | — | Not started |
 | Behavioral | 2026-11-01 | TBD | 0% | — | Not started |
 | TypeScript | 2026-11-01 | TBD | 0% | — | Not started |
+| Engineering Fundamentals | 2026-11-10 | TBD | 0% | — | Not started |
 
 ---
 
