@@ -50,7 +50,7 @@ personal-training/
 ## Working with Claude
 
 ### Available Sub-Agents
-Invoke these with `@<agent-name>` or via `/` commands:
+Defined in `.claude/agents/`. The skills below invoke them; they can also be called directly with `@<agent-name>`:
 
 | Agent | Purpose |
 |---|---|
@@ -59,8 +59,10 @@ Invoke these with `@<agent-name>` or via `/` commands:
 | `solution-reviewer` | Review and critique a problem solution |
 | `progress-reporter` | Summarize overall study progress |
 
-### Custom Commands
-| Command | What it does |
+### Skills
+Defined in `.claude/skills/<name>/SKILL.md`. Run them with `/<name>`, or Claude picks one up when a request matches its description.
+
+| Skill | What it does |
 |---|---|
 | `/daily-session` | Start a structured daily study session |
 | `/add-topic <name>` | Scaffold a new topic and study plan |

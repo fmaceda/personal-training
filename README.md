@@ -29,7 +29,7 @@ A structured repository for tracking technical interview preparation — algorit
 | [practice/](practice/) | Solved problems and mock interview logs |
 | [progress/](progress/) | Dashboard and weekly reviews |
 | [.claude/agents/](.claude/agents/) | Claude sub-agents (study-planner, quiz-master, etc.) |
-| [.claude/commands/](.claude/commands/) | Custom slash commands |
+| [.claude/skills/](.claude/skills/) | Skills, run as slash commands (`/daily-session`, `/quiz`, etc.) |
 
 ## Memory Base
 The `memory/` folder is the knowledge hub. Concepts and patterns documented here are referenced by multiple study plans so knowledge isn't siloed or duplicated.
